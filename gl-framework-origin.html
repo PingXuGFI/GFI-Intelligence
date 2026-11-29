@@ -1,1378 +1,1392 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>The Origin of the GL Framework: Cut Waste First, Then Find Revenue · GL 框架的起源：先節流，再開源</title>
-    <meta name="description" content="Governance is resource allocation. 1 yuan in, 5 cents delivered. The GL Framework began as a tool to find where the other 95 cents burned up — and ended as a universal governance legitimacy diagnostic." />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet" />
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-        body {
-            background: #0d0a08;
-            color: #e0d6cc;
-            font-family: 'DM Sans', system-ui, sans-serif;
-            font-size: 16px;
-            line-height: 1.9;
-            min-height: 100vh;
-        }
-        .topbar {
-            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-            height: 60px; padding: 0 clamp(18px, 5vw, 48px);
-            display: flex; align-items: center; justify-content: space-between;
-            background: rgba(13, 10, 8, 0.92);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-        }
-        .logo {
-            font-family: 'DM Mono', monospace; font-size: 11px;
-            letter-spacing: 0.16em; text-transform: uppercase;
-            color: #b8aaa0; text-decoration: none;
-        }
-        .nav-right { display: flex; align-items: center; gap: 12px; }
-        .lang-grp { display: flex; gap: 4px; }
-        .lb-btn {
-            font-family: 'DM Mono', monospace; font-size: 10px;
-            letter-spacing: 0.06em; padding: 4px 10px;
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 4px; background: transparent;
-            color: #7a7068; cursor: pointer; transition: all 0.2s;
-        }
-        .lb-btn:hover { color: #e0d6cc; border-color: rgba(255, 255, 255, 0.2); }
-        .lb-btn.on { background: #b8aaa0; color: #0d0a08; border-color: #b8aaa0; }
-        .nav-links { display: flex; gap: 16px; align-items: center; }
-        .nav-links a {
-            font-family: 'DM Mono', monospace; font-size: 10px;
-            letter-spacing: 0.06em; color: #7a7068;
-            text-decoration: none; padding: 4px 8px;
-            border-radius: 4px; transition: all 0.2s;
-        }
-        .nav-links a:hover { color: #e0d6cc; background: rgba(255, 255, 255, 0.04); }
-        .lb { display: none; padding: 100px 40px 70px; max-width: 860px; margin: 0 auto; }
-        .lb.active { display: block; }
-        .page-header {
-            padding: 0 0 32px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-            margin-bottom: 32px;
-        }
-        .page-header .badge {
-            font-family: 'DM Mono', monospace; font-size: 10px;
-            letter-spacing: 0.22em; text-transform: uppercase;
-            color: #8a4a2a; margin-bottom: 12px;
-        }
-        .page-header .badge.dual { color: #7DD3FC; }
-        .page-header .title {
-            font-family: 'DM Serif Display', Georgia, serif;
-            font-size: clamp(28px, 3.6vw, 42px);
-            line-height: 1.15; color: #f0e6dc; margin-bottom: 8px;
-        }
-        .page-header .subtitle {
-            font-family: 'DM Serif Display', Georgia, serif;
-            font-style: italic; font-size: clamp(16px, 1.7vw, 20px);
-            color: #8a7a6a; margin-bottom: 12px;
-        }
-        .page-header .meta {
-            font-family: 'DM Mono', monospace; font-size: 0.7rem;
-            color: rgba(255, 255, 255, 0.2);
-        }
-        .content .part-label {
-            font-family: 'DM Mono', monospace;
-            font-size: 0.7rem;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-            color: #8a4a2a;
-            margin: 3rem 0 1rem 0;
-            padding-bottom: 0.5rem;
-            border-bottom: 1px solid rgba(138, 74, 42, 0.3);
-        }
-        .content .part-label:first-of-type { margin-top: 1rem; }
-        .content h2 {
-            font-family: 'DM Serif Display', Georgia, serif;
-            font-size: 1.4rem; color: #f0e6dc;
-            margin: 2rem 0 0.8rem 0;
-            padding-bottom: 0.3rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-        }
-        .content h3 {
-            font-size: 1.1rem; font-weight: 600;
-            color: #e0d6cc; margin: 1.6rem 0 0.5rem 0;
-        }
-        .content p { margin-bottom: 1.2rem; color: #d0c6bc; }
-        .content ul, .content ol { margin-bottom: 1.2rem; padding-left: 1.6rem; }
-        .content li { margin-bottom: 0.5rem; color: #d0c6bc; }
-        .content .highlight { color: #c47a4a; font-weight: 600; }
-        .content .formula-block {
-            background: #161210;
-            border-left: 4px solid #8a4a2a;
-            padding: 1.2rem 1.6rem;
-            margin: 1.5rem 0;
-            font-family: 'DM Mono', monospace;
-            font-size: 0.95rem;
-            color: #e0d6cc;
-            border-radius: 0 6px 6px 0;
-        }
-        .content .highlight-box {
-            background: rgba(138, 74, 42, 0.08);
-            border-left: 4px solid #8a4a2a;
-            padding: 1.2rem 1.8rem;
-            margin: 1.8rem 0;
-            border-radius: 0 6px 6px 0;
-        }
-        .content .highlight-box p { margin-bottom: 0.5rem; }
-        .content .highlight-box strong { color: #f0e6dc; }
-        .content .highlight-box.dual-box {
-            border-left-color: #7DD3FC;
-            background: rgba(125, 211, 252, 0.05);
-        }
-        .content .principle-box {
-            background: rgba(251, 191, 36, 0.06);
-            border-left: 6px solid #fbbf24;
-            padding: 1.4rem 1.8rem;
-            margin: 2rem 0;
-            border-radius: 0 8px 8px 0;
-        }
-        .content .principle-box p {
-            font-family: 'DM Serif Display', Georgia, serif;
-            font-size: 1.2rem;
-            color: #fde68a;
-            font-style: italic;
-            margin-bottom: 0.4rem;
-            line-height: 1.5;
-        }
-        .content .principle-box .attribution {
-            font-family: 'DM Mono', monospace;
-            font-size: 0.65rem;
-            color: rgba(255, 255, 255, 0.3);
-            text-align: right;
-            font-style: normal;
-            letter-spacing: 0.06em;
-        }
-        .content .arithmetic-box {
-            background: rgba(251, 191, 36, 0.08);
-            border: 1px solid rgba(251, 191, 36, 0.25);
-            border-radius: 12px;
-            padding: 1.5rem 2rem;
-            margin: 2rem 0;
-            text-align: center;
-        }
-        .content .arithmetic-box .big {
-            font-family: 'DM Mono', monospace;
-            font-size: 2rem;
-            color: #fbbf24;
-            font-weight: 700;
-            letter-spacing: 0.04em;
-            margin-bottom: 0.5rem;
-        }
-        .content .arithmetic-box .small {
-            font-family: 'DM Mono', monospace;
-            font-size: 0.7rem;
-            color: rgba(255, 255, 255, 0.4);
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-        .content .layer-card {
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            border-radius: 10px;
-            padding: 1.2rem 1.5rem;
-            margin: 1rem 0;
-            border-left: 4px solid #7DD3FC;
-        }
-        .content .layer-card .layer-label {
-            font-family: 'DM Mono', monospace;
-            font-size: 0.65rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: #7DD3FC;
-            margin-bottom: 6px;
-        }
-        .content .layer-card p {
-            font-size: 0.95rem;
-            color: #d0c6bc;
-            margin-bottom: 0.5rem;
-        }
-        .content .layer-card p:last-child { margin-bottom: 0; }
-        .signature {
-            margin-top: 40px; padding-top: 24px;
-            border-top: 1px solid rgba(255, 255, 255, 0.06);
-            font-family: 'DM Serif Display', Georgia, serif;
-            font-size: 1.05rem; color: #f0e6dc;
-        }
-        .signature .title {
-            font-family: 'DM Mono', monospace; font-size: 0.6rem;
-            color: rgba(255, 255, 255, 0.25);
-            letter-spacing: 0.06em; display: block; margin-top: 2px;
-        }
-        .footer {
-            text-align: center; padding: 28px 20px 36px;
-            font-family: 'DM Mono', monospace; font-size: 10px;
-            color: rgba(255, 255, 255, 0.18);
-            border-top: 1px solid rgba(255, 255, 255, 0.04);
-            margin-top: 48px; line-height: 2;
-        }
-        .footer a { color: #b8aaa0; text-decoration: none; margin: 0 8px; }
-        .footer a:hover { color: #e0d6cc; }
-        .footer .site { display: block; margin-bottom: 8px; color: rgba(255, 255, 255, 0.25); letter-spacing: 0.06em; }
-        .footer .links { display: block; margin-bottom: 8px; }
-        .footer .copyright { color: rgba(255, 255, 255, 0.12); display: block; }
-        @media (max-width: 640px) {
-            .lb { padding: 80px 20px 50px; }
-            .topbar { padding: 0 14px; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GL Framework · Origin Document</title>
+<meta name="description" content="The origin of the Governance Legitimacy Framework: 1 yuan in, 5 cents delivered. Cut waste first, then find revenue.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;600;700&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0a0c10;
+  --ink2: #111318;
+  --ink3: #1a1d23;
+  --paper: #f5f2ec;
+  --accent: #c84b2f;
+  --accent2: #2d6a9f;
+  --green: #2a7a4b;
+  --amber: #c47d15;
+  --muted: #6b6860;
+  --rule: #2a2d33;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background:var(--ink); color:var(--paper);
+  font-family:'Outfit',sans-serif; min-height:100vh; overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body::before {
+  content:''; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-image:
+    linear-gradient(rgba(245,242,236,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245,242,236,.025) 1px, transparent 1px);
+  background-size:48px 48px;
+}
+.wrapper { position:relative; z-index:1; }
+
+/* language switching */
+.lang { display:none; }
+.lang.active { display:block; }
+.lang[data-lang="tw"] p, .lang[data-lang="tw"] li, .lang[data-lang="tw"] .card-p,
+.lang[data-lang="cn"] p, .lang[data-lang="cn"] li, .lang[data-lang="cn"] .card-p,
+.lang[data-lang="tw"] .art-title, .lang[data-lang="cn"] .art-title,
+.lang[data-lang="tw"] .card-t, .lang[data-lang="cn"] .card-t {
+  font-family:'Noto Serif TC','Outfit',serif;
+  letter-spacing:.01em;
+}
+.lang[data-lang="tw"] p, .lang[data-lang="cn"] p,
+.lang[data-lang="tw"] li, .lang[data-lang="cn"] li { line-height:2.0; }
+
+#progress { position:fixed; top:0; left:0; height:2px; width:0; background:var(--accent); z-index:200; transition:width .1s linear; }
+
+nav {
+  display:flex; align-items:center; justify-content:space-between; gap:18px;
+  padding:18px clamp(20px,5vw,60px);
+  border-bottom:1px solid var(--rule);
+  position:sticky; top:0; z-index:100;
+  background:rgba(10,12,16,.95); backdrop-filter:blur(12px);
+}
+.nav-brand { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); text-decoration:none; transition:opacity .2s; white-space:nowrap; }
+.nav-brand:hover { opacity:.7; }
+.nav-right { display:flex; align-items:center; gap:26px; }
+.nav-links { display:flex; gap:20px; }
+.nav-links a { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); text-decoration:none; transition:color .2s; white-space:nowrap; }
+.nav-links a:hover, .nav-links a.on { color:var(--paper); }
+.lang-switch { display:flex; gap:3px; border:1px solid var(--rule); border-radius:3px; overflow:hidden; }
+.lang-switch button {
+  background:transparent; border:none; cursor:pointer;
+  font-family:'DM Mono',monospace; font-size:9.5px; letter-spacing:.06em;
+  color:var(--muted); padding:6px 9px; transition:all .18s;
+}
+.lang-switch button:hover { color:var(--paper); background:rgba(245,242,236,.05); }
+.lang-switch button.on { background:var(--accent); color:var(--paper); }
+
+/* hero */
+.hero { padding:clamp(56px,8vw,110px) clamp(20px,5vw,60px) clamp(36px,5vw,64px); max-width:840px; margin:0 auto; }
+.hero-eyebrow { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.26em; text-transform:uppercase; color:var(--accent); margin-bottom:24px; display:flex; align-items:center; gap:12px; }
+.hero-eyebrow::before { content:''; width:28px; height:1px; background:var(--accent); }
+h1 { font-family:'DM Serif Display',serif; font-size:clamp(28px,4.4vw,48px); line-height:1.12; letter-spacing:-.015em; font-weight:400; margin-bottom:18px; }
+.hero-sub { font-family:'DM Serif Display',serif; font-style:italic; font-size:clamp(16px,2.1vw,22px); color:var(--accent); margin-bottom:26px; }
+.hero-meta { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); padding-top:22px; border-top:1px solid var(--rule); display:flex; gap:16px; flex-wrap:wrap; }
+.hero-meta span { color:var(--paper); }
+
+/* layout */
+.page { max-width:840px; margin:0 auto; padding:0 clamp(20px,5vw,60px) 60px; }
+section { padding:clamp(34px,5vw,54px) 0; border-top:1px solid var(--rule); }
+section:first-of-type { border-top:none; }
+
+.part-head { margin-bottom:30px; }
+.part-label { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.26em; text-transform:uppercase; color:var(--accent); margin-bottom:10px; }
+.part-title { font-family:'DM Serif Display',serif; font-size:clamp(20px,2.8vw,29px); line-height:1.22; font-weight:400; }
+.lang[data-lang="tw"] .part-title, .lang[data-lang="cn"] .part-title { font-family:'Noto Serif TC',serif; letter-spacing:.02em; }
+
+.art { margin-bottom:42px; }
+.art:last-child { margin-bottom:0; }
+.art-h { display:flex; gap:14px; align-items:baseline; margin-bottom:16px; }
+.art-num { font-family:'DM Mono',monospace; font-size:11px; color:var(--accent); letter-spacing:.1em; flex-shrink:0; padding-top:3px; }
+.art-title { font-size:clamp(16px,1.9vw,18.5px); font-weight:600; line-height:1.4; letter-spacing:-.005em; }
+
+p { font-size:16px; line-height:1.85; color:#d8d4cc; margin-bottom:16px; }
+p:last-child { margin-bottom:0; }
+p strong { color:var(--paper); font-weight:600; }
+
+ul.plain { list-style:none; margin:18px 0; }
+ul.plain li { position:relative; padding-left:20px; font-size:15.5px; line-height:1.8; color:#d8d4cc; margin-bottom:10px; }
+ul.plain li::before { content:''; position:absolute; left:0; top:.75em; width:7px; height:1px; background:var(--accent); }
+ol.steps { list-style:none; counter-reset:s; margin:18px 0; }
+ol.steps li { counter-increment:s; position:relative; padding-left:34px; font-size:15.5px; line-height:1.8; color:#d8d4cc; margin-bottom:12px; }
+ol.steps li::before { content:counter(s); position:absolute; left:0; top:2px; font-family:'DM Mono',monospace; font-size:10px; color:var(--accent); border:1px solid rgba(200,75,47,.35); border-radius:50%; width:21px; height:21px; display:flex; align-items:center; justify-content:center; }
+
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:22px 0; }
+.grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:22px 0; }
+.card { padding:20px 18px; background:var(--ink2); border:1px solid var(--rule); border-radius:4px; }
+.card-h { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-bottom:10px; }
+.card-t { font-size:14.5px; font-weight:600; margin-bottom:8px; line-height:1.45; }
+.card-p { font-size:13.5px; line-height:1.7; color:var(--muted); margin:0; }
+
+.bigfact { margin:26px 0 22px; padding:28px 24px; background:rgba(200,75,47,.06); border:1px solid rgba(200,75,47,.22); border-left:3px solid var(--accent); border-radius:0 4px 4px 0; }
+.bigfact-num { font-family:'DM Serif Display',serif; font-size:clamp(24px,4vw,38px); color:var(--paper); line-height:1.15; margin-bottom:8px; }
+.bigfact-num .c { color:var(--accent); }
+.bigfact-label { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); }
+
+.formula { font-family:'DM Mono',monospace; font-size:clamp(15px,2.2vw,19px); padding:18px 22px; margin:22px 0; border-left:3px solid var(--accent); background:rgba(200,75,47,.06); border-radius:0 4px 4px 0; letter-spacing:.04em; }
+.formula .num { color:var(--green); }
+.formula .den { color:var(--accent); }
+
+.flow { display:flex; align-items:stretch; gap:8px; flex-wrap:wrap; margin:24px 0; }
+.flow-n { flex:1; min-width:104px; padding:14px 10px; background:var(--ink2); border:1px solid var(--rule); border-radius:4px; text-align:center; }
+.flow-n.miss { border:1px dashed var(--accent); background:rgba(200,75,47,.07); }
+.flow-t { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); line-height:1.5; }
+.flow-n.miss .flow-t { color:var(--accent); }
+.flow-a { display:flex; align-items:center; color:var(--rule); font-size:14px; }
+
+.pull { margin:28px 0; padding:24px 26px; background:var(--ink2); border:1px solid var(--rule); border-left:3px solid var(--accent); border-radius:0 4px 4px 0; }
+.pull-q { font-family:'DM Serif Display',serif; font-size:clamp(17px,2.4vw,23px); line-height:1.5; color:var(--paper); margin-bottom:12px; }
+.lang[data-lang="tw"] .pull-q, .lang[data-lang="cn"] .pull-q { font-family:'Noto Serif TC',serif; line-height:1.7; }
+.pull-s { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
+
+.stance { margin:26px 0; padding:26px 22px; background:linear-gradient(160deg,#12161d,#0b0e13); border:1px solid rgba(200,75,47,.28); border-radius:6px; }
+.stance-line { font-family:'DM Mono',monospace; font-size:clamp(12px,1.9vw,15px); letter-spacing:.14em; text-transform:uppercase; color:var(--paper); line-height:2.1; }
+.stance-line b { color:var(--accent); font-weight:500; }
+
+.tbl { width:100%; border-collapse:collapse; margin:22px 0; font-size:14px; }
+.tbl th { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); text-align:left; padding:9px 12px; border-bottom:1px solid var(--rule); background:rgba(245,242,236,.03); }
+.tbl td { padding:10px 12px; border-bottom:1px solid rgba(245,242,236,.06); color:#d8d4cc; line-height:1.65; vertical-align:top; }
+.tbl td:first-child { color:var(--paper); font-weight:600; white-space:nowrap; }
+.tbl tr:last-child td { border-bottom:none; }
+
+.toc-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:22px 0; }
+.toc-item { display:block; padding:16px 18px; background:var(--ink2); border:1px solid var(--rule); border-radius:4px; text-decoration:none; transition:all .2s; }
+.toc-item:hover { background:var(--ink3); border-color:rgba(200,75,47,.4); transform:translateX(3px); }
+.toc-p { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); margin-bottom:6px; }
+.toc-t { font-size:14px; font-weight:600; color:var(--paper); line-height:1.4; margin-bottom:4px; }
+.toc-r { font-family:'DM Mono',monospace; font-size:9px; color:var(--muted); }
+
+footer { padding:30px clamp(20px,5vw,60px) 50px; border-top:1px solid var(--rule); max-width:840px; margin:0 auto; }
+.foot-cta { display:flex; gap:12px; margin-bottom:26px; flex-wrap:wrap; }
+.btn-p { background:var(--accent); color:var(--paper); padding:11px 22px; border-radius:3px; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; font-family:'DM Mono',monospace; text-decoration:none; transition:all .2s; }
+.btn-p:hover { background:#a83a20; transform:translateY(-1px); }
+.btn-g { background:transparent; color:var(--paper); padding:11px 22px; border-radius:3px; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; font-family:'DM Mono',monospace; border:1px solid rgba(245,242,236,.2); text-decoration:none; transition:all .2s; }
+.btn-g:hover { border-color:var(--paper); }
+.foot-brand { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+
+@media(max-width:640px) {
+  .grid2, .grid3, .toc-grid { grid-template-columns:1fr; }
+  .nav-links { display:none; }
+  .nav-right { gap:0; }
+  .flow { flex-direction:column; }
+  .flow-a { justify-content:center; transform:rotate(90deg); }
+  .hero-meta { flex-direction:column; gap:6px; }
+  .lang-switch button { padding:6px 7px; font-size:9px; }
+}
+</style>
 </head>
 <body>
+<div id="progress"></div>
+<div class="wrapper">
 
-<div class="topbar">
-    <a href="/" class="logo">← Home</a>
-    <div class="nav-right">
-        <div class="nav-links">
-            <a href="/framework.html?lang=en" data-en="Framework" data-tw="框架" data-cn="框架" data-es="Marco">Framework</a>
-            <a href="/UBI_index.html?lang=en" data-en="UBI Series" data-tw="UBI 系列" data-cn="UBI 系列" data-es="Serie UBI">UBI Series</a>
-            <a href="/domestic-policy.html?lang=en" data-en="Domestic Policy" data-tw="內政篇" data-cn="内政篇" data-es="Política Interior">Domestic Policy</a>
-        </div>
-        <div class="lang-grp">
-            <button class="lb-btn on" data-lang="en">EN</button>
-            <button class="lb-btn" data-lang="tw">繁</button>
-            <button class="lb-btn" data-lang="cn">简</button>
-            <button class="lb-btn" data-lang="es">ES</button>
-        </div>
+<nav>
+  <a href="index.html" class="nav-brand">← GFI Flow Intelligence</a>
+  <div class="nav-right">
+    <div class="nav-links">
+      <a href="gl-framework-origin.html" class="on" data-nav="origin">Origin</a>
+      <a href="gl-demo.html#formula" data-nav="formula">Formula</a>
+      <a href="gl-demo.html#cases" data-nav="benchmark">Benchmark</a>
+      <a href="gl-demo.html#calculator" data-nav="calculator">Calculator</a>
+      <a href="gl-demo.html" data-nav="demo">Demo</a>
     </div>
+    <div class="lang-switch" id="langSwitch">
+      <button data-lang-btn="en" class="on">EN</button>
+      <button data-lang-btn="tw">繁</button>
+      <button data-lang-btn="cn">簡</button>
+      <button data-lang-btn="es">ES</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════ ENGLISH ══════════════ -->
+<div class="lang lang-en active" data-lang="en">
+<div class="hero">
+  <div class="hero-eyebrow">GL Framework · Origin Document</div>
+  <h1>The Origin of the GL Framework</h1>
+  <div class="hero-sub">Cut Waste First, Then Find Revenue</div>
+  <div class="hero-meta"><span>Ping Xu</span> · GFI Flow Intelligence · <span>2026</span></div>
+</div>
+<div class="page">
+<section id="prologue-en">
+  <div class="part-head"><div class="part-label">Prologue</div><div class="part-title">A Simple Analogy</div></div>
+  <p>When a client is in financial distress, the correct order is: <strong>cut waste first, then find revenue</strong>.</p>
+  <p>First, look at where the money is going. Find the waste, the duplication, the black holes. Cut the unnecessary spending. Before finding new revenue, protect what you already have.</p>
+  <p>Only after cutting waste, if it is still not enough, should you look for new income. Revenue is not the first step — because if you find new revenue while waste continues, the new money burns up too.</p>
+  <p><strong>Stop the bleeding first. Then transfuse.</strong></p>
+  <p>This order is the order of the GL Framework. This document is the full unfolding of that order.</p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">Contents</div><div class="part-title">Eight Parts</div></div>
+  <div class="toc-grid">
+    <a class="toc-item" href="#p1-en"><div class="toc-p">Part One</div><div class="toc-t">Governance Is Resource Allocation</div><div class="toc-r">§1–2</div></a>
+    <a class="toc-item" href="#p2-en"><div class="toc-p">Part Two</div><div class="toc-t">Cutting Waste — The Starting Point</div><div class="toc-r">§3–4</div></a>
+    <a class="toc-item" href="#p3-en"><div class="toc-p">Part Three</div><div class="toc-t">The Hidden Structure</div><div class="toc-r">§5–7</div></a>
+    <a class="toc-item" href="#p4-en"><div class="toc-p">Part Four</div><div class="toc-t">From Diagnosis to Elimination</div><div class="toc-r">§8–12</div></a>
+    <a class="toc-item" href="#p5-en"><div class="toc-p">Part Five</div><div class="toc-t">UBI, the Optimal Cut</div><div class="toc-r">§13–14</div></a>
+    <a class="toc-item" href="#p6-en"><div class="toc-p">Part Six</div><div class="toc-t">Finding Revenue — Land Value</div><div class="toc-r">§15–16</div></a>
+    <a class="toc-item" href="#p7-en"><div class="toc-p">Part Seven</div><div class="toc-t">From Cutting Waste to Legitimacy</div><div class="toc-r">§17–19</div></a>
+    <a class="toc-item" href="#p8-en"><div class="toc-p">Part Eight</div><div class="toc-t">The Framework's Position</div><div class="toc-r">§20–22</div></a>
+  </div>
+</section>
+
+<section id="p1-en">
+  <div class="part-head"><div class="part-label">Part One</div><div class="part-title">Governance Is Resource Allocation</div></div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">1</div><div class="art-title">The Three Things Governance Does</div></div>
+    <p>Any government does only three things:</p>
+    <ul class="plain">
+      <li>Collect resources (taxes, land revenue, state capital returns).</li>
+      <li>Allocate resources (welfare, education, healthcare, housing, infrastructure, defense).</li>
+      <li>Verify outcomes (did the money spent actually benefit the people?).</li>
+    </ul>
+    <p>Most governments do not have a problem with step one or step two. They have a problem with step three. <strong>The layer that verifies outcomes is the missing layer.</strong></p>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">2</div><div class="art-title">The Three Black Holes of Resource Waste</div></div>
+    <div class="grid3">
+      <div class="card"><div class="card-h">Black Hole One</div><div class="card-t">Consultant Outsourcing</div><p class="card-p">The system is too complex for the government to digest internally, so it is outsourced to consulting firms. The consultants design the system; government employees are trained to operate only a small part of it. No one understands the whole system. Any modification requires hiring consultants again. Resources flow to consulting firms, but the government loses control over its own system.</p></div>
+      <div class="card"><div class="card-h">Black Hole Two</div><div class="card-t">Procurement Without Delivery Verification</div><p class="card-p">The contract is signed, the money is disbursed, the system goes live. But no one asks: did this system actually improve anything? There is no independent third party verifying the delivery outcome. Resources flow toward the act of “going live,” not toward the outcome of “improvement.”</p></div>
+      <div class="card"><div class="card-h">Black Hole Three</div><div class="card-t">Rule Accumulation</div><p class="card-p">Every government, every department, every crisis adds new rules. Almost no one removes old rules. Old and new rules coexist, conflicting, overlapping, and canceling each other out. Resources are consumed by “complying with rules,” not by “solving problems.”</p></div>
+    </div>
+    <p>These three black holes share one characteristic: <strong>resources flow toward process, not toward outcome</strong>. And no one asks whether the people actually benefited.</p>
+  </div>
+</section>
+
+<section id="p2-en">
+  <div class="part-head"><div class="part-label">Part Two</div><div class="part-title">Cutting Waste — The Starting Point of the GL Framework</div></div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">3</div><div class="art-title">An Arithmetic Fact</div></div>
+    <p>The GL Framework did not begin as a grand theory of governance. It began with a simple, undeniable arithmetic fact:</p>
+    <div class="bigfact"><div class="bigfact-num">1 Yuan <span class="c">→</span> 5 Cents</div><div class="bigfact-label">The Weight of the Delivery Process</div></div>
+    <p>A government invests 1 unit of social welfare budget. After layers of bureaucratic process, only 5 cents reach the people. The other 95 cents burn up in the process.</p>
+    <p>This is not corruption. It is not waste. <strong>It is the weight of the process itself.</strong></p>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">4</div><div class="art-title">Quantifying the Weight</div></div>
+    <p>To diagnose this weight, four parameters were developed:</p>
+    <div class="formula">GL = ( <span class="num">Fs × Vn</span> ) ÷ ( <span class="den">Pd × Cf</span> )</div>
+    <ul class="plain">
+      <li><strong>Fs (Flow Success Rate):</strong> How many people actually complete the process and receive the benefit?</li>
+      <li><strong>Vn (Strategic Value):</strong> How much does this benefit actually contribute to the recipient's life?</li>
+      <li><strong>Pd (Process Duration):</strong> How much time do people spend waiting, queuing, and reapplying?</li>
+      <li><strong>Cf (Complexity Factor):</strong> How many layers, rules, and handoffs exist in the process?</li>
+    </ul>
+    <p>When Pd and Cf are extremely high, the GL value is extremely low. This is the mathematical expression of “1 yuan in, 5 cents delivered.”</p>
+    <p>The four parameters were later expanded into eight: waiting, repetition, collapse, information asymmetry, psychological cost, opportunity cost, transfer pathway, and closure degree.</p>
+  </div>
+</section>
+
+<section id="p3-en">
+  <div class="part-head"><div class="part-label">Part Three</div><div class="part-title">The Hidden Structure: Why the 95 Cents Burn Up</div></div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">5</div><div class="art-title">The Closed Loop of Rule Accumulation</div></div>
+    <ol class="steps">
+      <li>Policy rules only increase; they are never simplified.</li>
+      <li>The government outsources the system to consulting firms.</li>
+      <li>Government employees cannot understand the whole system.</li>
+      <li>After automation, the system becomes a low-efficiency, bloated monster.</li>
+      <li>The government becomes more dependent on consulting firms.</li>
+      <li>Rules continue to accumulate. The loop continues.</li>
+    </ol>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">6</div><div class="art-title">The Missing Layer</div></div>
+    <p>The process is: Procurement → Implementation → Go-Live.</p>
+    <p>But between “Go-Live” and “Public Outcomes,” there is a missing layer:</p>
+    <div class="flow">
+      <div class="flow-n"><div class="flow-t">Procurement</div></div>
+      <div class="flow-a">→</div>
+      <div class="flow-n"><div class="flow-t">Implementation</div></div>
+      <div class="flow-a">→</div>
+      <div class="flow-n"><div class="flow-t">Go-Live</div></div>
+      <div class="flow-a">→</div>
+      <div class="flow-n miss"><div class="flow-t">Outcome<br>Verification<br>(missing)</div></div>
+      <div class="flow-a">→</div>
+      <div class="flow-n"><div class="flow-t">Public<br>Outcomes</div></div>
+    </div>
+    <p>No clearly defined role is responsible for independently verifying whether outcomes actually improved.</p>
+    <p><strong>This is the missing layer. And it is precisely where the 95 cents burn up.</strong></p>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">7</div><div class="art-title">Why the Missing Layer Cannot Be Filled</div></div>
+    <p>The missing layer cannot be filled — not because no one thought of it, but because a self-protecting structure prevents it:</p>
+    <ul class="plain">
+      <li><strong>Procurement black hole:</strong> The system is too complex for anyone to evaluate whether the price is reasonable. The contract scope cannot be clearly defined. Every modification, upgrade, and maintenance becomes a new contract, a new black hole.</li>
+      <li><strong>Lack of independent third party:</strong> Who verifies the delivery outcome? Government employees do not understand the system. Other consulting firms have conflicts of interest. So “whether delivery happened” becomes an unverifiable question.</li>
+      <li><strong>Revolving door:</strong> Government IT officials retire or leave to join consulting firms. Consulting firm employees enter government IT departments. The same people move back and forth between two positions. Procurement decisions, contract design, and acceptance standards may all be influenced by this revolving door. Fraud does not require cash transactions — it only requires connections and tacit understanding.</li>
+      <li><strong>Privatization of governance power:</strong> The government no longer understands its own system. It no longer controls its own procurement. It can no longer verify its own delivery. Governance power is, in effect, outsourced to consulting firms — which are not subject to democratic accountability or public oversight.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="p4-en">
+  <div class="part-head"><div class="part-label">Part Four</div><div class="part-title">From Diagnosis to Elimination — AI and the Delivery System</div></div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">8</div><div class="art-title">The Fragmented Delivery System</div></div>
+    <p>Traditional social security systems operate on a model of “separate program application.” Childcare subsidies, pension subsidies, medical assistance, education subsidies, housing guarantees — each independent, each applied for, each approved.</p>
+    <p>This system is administratively feasible but disastrously inefficient. It produces a large population of “eligible but not served” and consumes enormous administrative resources. <strong>The weight of these processes falls systematically on the most vulnerable.</strong></p>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">9</div><div class="art-title">Three Forms of Adaptation Cost</div></div>
+    <p>When the system does not actively adapt to people, the cost is borne by individuals. This cost takes three forms:</p>
+    <div class="grid3">
+      <div class="card"><div class="card-h">Form One</div><div class="card-t">The Cost of Information</div><p class="card-p">The policy exists, but the individual does not know. Those who do not know the policy exists are excluded.</p></div>
+      <div class="card"><div class="card-h">Form Two</div><div class="card-t">The Cost of Procedure</div><p class="card-p">The policy exists, and the individual knows, but the process is too complex. Those unable to complete these procedures are excluded.</p></div>
+      <div class="card"><div class="card-h">Form Three</div><div class="card-t">The Cost of Dignity</div><p class="card-p">The individual must prove they are “poor enough,” “struggling enough,” “helpless enough.” Those unwilling to bear this dignity cost are excluded.</p></div>
+    </div>
+    <p>These three forms of adaptation constitute the weight of process. And <strong>this weight falls systematically on the most vulnerable</strong>.</p>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">10</div><div class="art-title">AI's Intervention: From Measurement to Elimination</div></div>
+    <p>Measuring the weight of process is the first step. Eliminating the weight of process is the second step. And AI makes the second step possible.</p>
+    <ol class="steps">
+      <li><strong>Identification cost → automatic identification.</strong> The traditional system requires individuals to declare. AI can integrate multi-source data — tax records, social security records, medical records, property records, consumption records — to automatically identify individual circumstances.</li>
+      <li><strong>Application cost → no-application processing.</strong> AI can replace paper proof with data comparison. Individuals do not need to fill out forms; the system completes automatically.</li>
+      <li><strong>Approval cost → automatic triggering.</strong> AI can automatically judge eligibility based on preset rules and automatically trigger disbursement. Manual review shifts from “mandatory step” to “exception handling.”</li>
+      <li><strong>Disbursement cost → direct-to-account.</strong> Digital payment infrastructure can achieve direct delivery from the fiscal system to the individual account. Intermediate layers are compressed by technology.</li>
+      <li><strong>Adjustment cost → dynamic delivery.</strong> AI can continuously monitor changes in individual circumstances and automatically adjust subsidy amounts and combinations.</li>
+    </ol>
+    <p>These five steps constitute a closed loop of <strong>“frictionless delivery.”</strong></p>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">11</div><div class="art-title">China's Practice: From “People Finding Policy” to “Policy Finding People”</div></div>
+    <div class="grid3">
+      <div class="card"><div class="card-h">Case One</div><div class="card-t">Feicheng, Shandong</div><p class="card-p">Automatic triggering of medical assistance. A low-income household member was hospitalized for leukemia. The medical insurance information platform obtained and compared her enrollment records, medical expenses, and low-income status in real time. The system automatically identified her eligibility for assistance. She did not need to apply or run errands; the system completed real-time settlement and disbursement, with funds arriving directly in her account.</p></div>
+      <div class="card"><div class="card-h">Case Two</div><div class="card-t">Yangtze River Delta</div><p class="card-p">“Policy finding people.” Shanghai, Jiangsu, Zhejiang, and Anhui passed coordinated legislation requiring “policy services without application” — upgrading from “people finding policy” to “policy finding people.”</p></div>
+      <div class="card"><div class="card-h">Case Three</div><div class="card-t">Digital Yuan</div><p class="card-p">The conditional triggering capability of the digital yuan. The digital yuan is not a payment tool; it is a distribution system. It possesses the ability to trigger conditions, disburse in a targeted manner, and trace the entire process.</p></div>
+    </div>
+    <p>The common feature of these practices: <strong>the individual did nothing; the system completed all the work.</strong></p>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">12</div><div class="art-title">Why China Is the Only Country with the Conditions</div></div>
+    <div class="grid3">
+      <div class="card"><div class="card-h">United States</div><p class="card-p">No unified identity system, no digital public payment infrastructure, land value captured privately, healthcare and housing are commodities.</p></div>
+      <div class="card"><div class="card-h">Europe</div><p class="card-p">Has a relatively good social security system, but land value is captured privately, and the fiscal foundation is weak. Digital payment infrastructure is fragmented, and cross-border coordination is difficult.</p></div>
+      <div class="card"><div class="card-h">Global South</div><p class="card-p">Has the late-mover advantage of digital payment, but land value is captured privately, basic living needs depend on imports, and the fiscal foundation is weak.</p></div>
+    </div>
+    <p>China is the only economy that simultaneously possesses “fiscal foundation channel + price control capability + delivery infrastructure + cross-cycle governance capability.”</p>
+    <p><strong>This is not a claim of institutional superiority. It is a statement of structural conditions.</strong></p>
+  </div>
+</section>
+
+<section id="p5-en">
+  <div class="part-head"><div class="part-label">Part Five</div><div class="part-title">The Optimal Solution to Cutting Waste — UBI</div></div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">13</div><div class="art-title">Why UBI Is the Extreme of Cutting Waste</div></div>
+    <p>The weight of traditional welfare comes from eligibility verification — verifying who qualifies, who truly needs it, who is not cheating. Each layer of verification adds Pd and Cf and burns more money.</p>
+    <p>UBI's logic: <strong>no verification, direct delivery.</strong> No eligibility verification means no multi-layer review. No multi-layer review means no burning of the 95 cents.</p>
+    <p>UBI's waste-cutting is not merely reducing process — it is canceling an entire power structure. No complex system design. No outsourcing to consulting firms. No procurement black hole. No revolving door. No independent third-party verification needed (because there is no complex delivery chain).</p>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">14</div><div class="art-title">But UBI Needs a Stable Fiscal Source</div></div>
+    <p>For UBI to be sustained, it needs a stable fiscal source.</p>
+    <ul class="plain">
+      <li><strong>Income tax:</strong> capital will flee.</li>
+      <li><strong>Consumption tax:</strong> regressive, crushing the poor.</li>
+      <li><strong>Wealth tax:</strong> assets will hide.</li>
+      <li><strong>Carbon tax:</strong> industry will relocate.</li>
+    </ul>
+    <p>Every tax base can be moved, hidden, or escaped. This is the structural obstacle to UBI — not “whether there is money,” but <strong>“whether the money can be reliably collected.”</strong></p>
+  </div>
+</section>
+
+<section id="p6-en">
+  <div class="part-head"><div class="part-label">Part Six</div><div class="part-title">Finding Revenue — Public Capture of Land Value</div></div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">15</div><div class="art-title">Why Only Land Value Cannot Be Escaped</div></div>
+    <ul class="plain">
+      <li>Land cannot move.</li>
+      <li>Value increment cannot be zeroed out.</li>
+      <li>The tax base cannot be hidden.</li>
+    </ul>
+    <p><strong>This is the only tax base among all factors of production that cannot be escaped by transnational capital.</strong></p>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">16</div><div class="art-title">Without Public Capture of Land Value, UBI Is Futile</div></div>
+    <p>Without public capture of land value, UBI has no stable fiscal source. Without a stable fiscal source, UBI is a one-time cash transfer, not a sustainable system. <strong>A UBI that cannot be sustained is futile even if delivered.</strong></p>
+  </div>
+</section>
+
+<section id="p7-en">
+  <div class="part-head"><div class="part-label">Part Seven</div><div class="part-title">From Cutting Waste to Legitimacy</div></div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">17</div><div class="art-title">The Legitimacy Criterion</div></div>
+    <p>If a system burns 95% of its resources in process and delivers only 5% to the people, it has lost the legitimacy to govern. Why? Because those 95 cents are transferred to those with no voice.</p>
+    <div class="pull"><div class="pull-q">Costs must not be transferred to the voiceless vulnerable.</div><div class="pull-s">The Legitimacy Criterion</div></div>
+    <div class="pull"><div class="pull-q">“A government that consumes its own citizens has lost the legitimacy to govern.”</div><div class="pull-s">First Principle · GL Framework</div></div>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">18</div><div class="art-title">Cross-Domain Diagnosis</div></div>
+    <p>The same diagnostic lens was applied to fiscal, education, healthcare, housing, employment, environmental, and aging policy. In every domain, the same failure appeared:</p>
+    <table class="tbl">
+      <thead><tr><th>Domain</th><th>The Same Failure</th></tr></thead>
+      <tbody>
+        <tr><td>Fiscal</td><td>Revenue is collected, but public services cannot be delivered.</td></tr>
+        <tr><td>Education</td><td>Schools are built, but graduates cannot find dignified work.</td></tr>
+        <tr><td>Healthcare</td><td>Hospitals exist, but people cannot afford care.</td></tr>
+        <tr><td>Housing</td><td>Buildings are constructed, but people cannot afford to live in them.</td></tr>
+        <tr><td>Employment</td><td>Jobs are created, but workers cannot achieve a dignified life.</td></tr>
+        <tr><td>Environment</td><td>Regulations are written, but pollution continues.</td></tr>
+        <tr><td>Aging</td><td>Policies are announced, but fertility rates keep falling.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">19</div><div class="art-title">The Common Structural Root</div></div>
+    <p>What is the common root of all these failures?</p>
+    <p><strong>Land value is captured privately, and the tax base is hollowed out by transnational capital.</strong></p>
+    <p>Governments lack the fiscal resources to protect the vulnerable. Because delivery systems are underfunded, they accumulate structural friction. The costs are transferred to those with no voice.</p>
+  </div>
+</section>
+
+<section id="p8-en">
+  <div class="part-head"><div class="part-label">Part Eight</div><div class="part-title">The Framework's Position</div></div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">20</div><div class="art-title">The Dual Positioning of the GL Framework</div></div>
+    <ul class="plain">
+      <li>It is a <strong>waste-cutting tool</strong>: quantifying process weight, identifying the 95 cents burned up.</li>
+      <li>It is a <strong>legitimacy diagnostic</strong>: judging whether a governance system can be trusted.</li>
+      <li>Its criterion: costs must not be transferred to the voiceless vulnerable.</li>
+      <li>Its conclusion: <strong>public capture of land value is the fiscal foundation of all governance legitimacy.</strong></li>
+    </ul>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">21</div><div class="art-title">Independence · Stance</div></div>
+    <div class="stance"><div class="stance-line">No Sponsor · <b>No Boss</b> · No Client · <b>No Debt</b> · No Dependents</div></div>
+    <p>No advertisers. No board. No review committee. No conflicts to manage. No one to please. No one to fundraise from.</p>
+    <p>One rule only: <strong>the data speaks.</strong></p>
+    <div class="pull"><div class="pull-q">“If your system returns value to the people, we write that. If your system shifts costs to the vulnerable, we write that too.”</div><div class="pull-s">The Only Rule</div></div>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">22</div><div class="art-title">Conclusion</div></div>
+    <p>The GL Framework began with an arithmetic fact: 1 yuan in, 5 cents delivered.</p>
+    <p>The extreme of cutting waste is UBI. But without public capture of land value, UBI is futile even if delivered.</p>
+    <p>This chain of reasoning upgraded the GL Framework from a waste-cutting tool to a universal governance legitimacy diagnostic framework.</p>
+    <p>It begins not with a political position, but with a question:</p>
+    <p><strong>Under the current system, are the real burdens on citizens decreasing or increasing year by year? And are those burdens being transferred to those with no voice?</strong></p>
+    <div class="pull"><div class="pull-q">“A government that consumes its own citizens has lost the legitimacy to govern.”</div><div class="pull-s">First Principle · GL Framework</div></div>
+    <p>It points to a structural fact: <strong>public capture of land value is the fiscal foundation of all governance legitimacy.</strong></p>
+  </div>
+</section>
+</div>
+<footer>
+  <div class="foot-cta">
+    <a class="btn-p" href="gl-demo.html">Run the Diagnostic Engine →</a>
+    <a class="btn-g" href="gl-demo.html#cases">See the Four-State Benchmark</a>
+  </div>
+  <div class="foot-brand"><span>Ping Xu · Creator of the Governance Legitimacy Framework</span><span>GFI Flow Intelligence · gfiintel.com</span></div>
+</footer>
 </div>
 
-<!-- ==================== 英文版 ==================== -->
-<div class="lb active" data-lang="en">
-    <div class="page-header">
-        <div class="badge dual">GL Framework · Origin Document</div>
-        <div class="title">The Origin of the GL Framework</div>
-        <div class="subtitle">Cut Waste First, Then Find Revenue</div>
-        <div class="meta">Ping Xu · GFI Flow Intelligence · 2026</div>
+<!-- ══════════════ 繁體中文 ══════════════ -->
+<div class="lang lang-tw" data-lang="tw">
+<div class="hero">
+  <div class="hero-eyebrow">GL 框架 · 起源文件</div>
+  <h1>GL 框架的起源</h1>
+  <div class="hero-sub">先砍浪費，再找收入</div>
+  <div class="hero-meta"><span>徐萍</span> · GFI Flow Intelligence · <span>2026</span></div>
+</div>
+<div class="page">
+<section id="prologue-tw">
+  <div class="part-head"><div class="part-label">序言</div><div class="part-title">一個簡單的類比</div></div>
+  <p>當一個客戶陷入財務困境，正確的順序是：<strong>先砍浪費，再找收入</strong>。</p>
+  <p>先看錢流到哪裡去了。找出浪費、重複、黑洞。砍掉不必要的支出。在開源之前，先守住已有的。</p>
+  <p>只有在砍完浪費、仍然不夠的時候，才該去找新的收入。收入不是第一步——因為如果在浪費還在的情況下找到新錢，新錢也會一起燒掉。</p>
+  <p><strong>先止血。再輸血。</strong></p>
+  <p>這個順序，就是 GL 框架的順序。這份文件，就是這個順序的完整展開。</p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">目錄</div><div class="part-title">八個部分</div></div>
+  <div class="toc-grid">
+    <a class="toc-item" href="#p1-tw"><div class="toc-p">第一部分</div><div class="toc-t">治理就是資源配置</div><div class="toc-r">§1–2</div></a>
+    <a class="toc-item" href="#p2-tw"><div class="toc-p">第二部分</div><div class="toc-t">砍浪費——GL 框架的起點</div><div class="toc-r">§3–4</div></a>
+    <a class="toc-item" href="#p3-tw"><div class="toc-p">第三部分</div><div class="toc-t">隱藏的結構</div><div class="toc-r">§5–7</div></a>
+    <a class="toc-item" href="#p4-tw"><div class="toc-p">第四部分</div><div class="toc-t">從診斷到消除</div><div class="toc-r">§8–12</div></a>
+    <a class="toc-item" href="#p5-tw"><div class="toc-p">第五部分</div><div class="toc-t">UBI——砍浪費的極致</div><div class="toc-r">§13–14</div></a>
+    <a class="toc-item" href="#p6-tw"><div class="toc-p">第六部分</div><div class="toc-t">找收入——土地價值</div><div class="toc-r">§15–16</div></a>
+    <a class="toc-item" href="#p7-tw"><div class="toc-p">第七部分</div><div class="toc-t">從砍浪費到正當性</div><div class="toc-r">§17–19</div></a>
+    <a class="toc-item" href="#p8-tw"><div class="toc-p">第八部分</div><div class="toc-t">框架的立場</div><div class="toc-r">§20–22</div></a>
+  </div>
+</section>
+
+<section id="p1-tw">
+  <div class="part-head"><div class="part-label">第一部分</div><div class="part-title">治理就是資源配置</div></div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">1</div><div class="art-title">治理只做三件事</div></div>
+    <p>任何政府只做三件事：</p>
+    <ul class="plain">
+      <li>收取資源（稅收、土地收入、國有資本回報）。</li>
+      <li>配置資源（福利、教育、醫療、住房、基建、國防）。</li>
+      <li>驗證結果（花掉的錢，是否真的到了人民手上？）。</li>
+    </ul>
+    <p>多數政府在第一步和第二步上沒有問題。問題出在第三步。<strong>驗證結果的那一層，就是缺失層。</strong></p>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">2</div><div class="art-title">資源浪費的三個黑洞</div></div>
+    <div class="grid3">
+      <div class="card"><div class="card-h">黑洞一</div><div class="card-t">顧問外包</div><p class="card-p">系統太複雜，政府自己消化不了，於是外包給顧問公司。顧問設計系統；政府員工被訓練成只會操作其中一小塊。沒有人理解整個系統。任何修改都要再請一次顧問。資源流向顧問公司，但政府失去了對自己系統的控制權。</p></div>
+      <div class="card"><div class="card-h">黑洞二</div><div class="card-t">採購而無交付驗證</div><p class="card-p">合約簽了，錢撥了，系統上線了。但沒有人問：這個系統真的改善了什麼嗎？沒有獨立的第三方驗證交付結果。資源流向「上線」這個動作，而不是「改善」這個結果。</p></div>
+      <div class="card"><div class="card-h">黑洞三</div><div class="card-t">規則堆積</div><p class="card-p">每一個政府、每一個部門、每一場危機，都在加新規則。幾乎沒有人刪舊規則。新舊規則並存，衝突、重疊、互相抵消。資源被消耗在「遵守規則」上，而不是「解決問題」上。</p></div>
     </div>
-
-    <div class="content">
-
-        <div class="part-label">Prologue · A Simple Analogy</div>
-        <p>When a client is in financial distress, the correct order is: <strong>cut waste first, then find revenue.</strong></p>
-        <p>First, look at where the money is going. Find the waste, the duplication, the black holes. Cut the unnecessary spending. <strong>Before finding new revenue, protect what you already have.</strong></p>
-        <p>Only after cutting waste, if it is still not enough, should you look for new income. Revenue is not the first step — because if you find new revenue while waste continues, the new money burns up too.</p>
-        <p><strong>Stop the bleeding first. Then transfuse.</strong></p>
-        <p>This order is the order of the GL Framework. This document is the full unfolding of that order.</p>
-
-        <div class="part-label">Part One · Governance Is Resource Allocation</div>
-
-        <h2>1. The Three Things Governance Does</h2>
-        <p>Any government does only three things:</p>
-        <ol>
-            <li><strong>Collect resources</strong> (taxes, land revenue, state capital returns).</li>
-            <li><strong>Allocate resources</strong> (welfare, education, healthcare, housing, infrastructure, defense).</li>
-            <li><strong>Verify outcomes</strong> (did the money spent actually benefit the people?).</li>
-        </ol>
-        <p>Most governments do not have a problem with step one or step two. They have a problem with <span class="highlight">step three</span>. The layer that verifies outcomes is the missing layer.</p>
-
-        <h2>2. The Three Black Holes of Resource Waste</h2>
-
-        <div class="layer-card">
-            <div class="layer-label">Black Hole One · Consultant Outsourcing</div>
-            <p>The system is too complex for the government to digest internally, so it is outsourced to consulting firms. The consultants design the system; government employees are trained to operate only a small part of it. No one understands the whole system. Any modification requires hiring consultants again. <strong>Resources flow to consulting firms, but the government loses control over its own system.</strong></p>
-        </div>
-
-        <div class="layer-card">
-            <div class="layer-label">Black Hole Two · Procurement Without Delivery Verification</div>
-            <p>The contract is signed, the money is disbursed, the system goes live. But no one asks: did this system actually improve anything? There is no independent third party verifying the delivery outcome. <strong>Resources flow toward the act of "going live," not toward the outcome of "improvement."</strong></p>
-        </div>
-
-        <div class="layer-card">
-            <div class="layer-label">Black Hole Three · Rule Accumulation</div>
-            <p>Every government, every department, every crisis adds new rules. Almost no one removes old rules. Old and new rules coexist, conflicting, overlapping, and canceling each other out. <strong>Resources are consumed by "complying with rules," not by "solving problems."</strong></p>
-        </div>
-
-        <p><strong>These three black holes share one characteristic: resources flow toward process, not toward outcome.</strong> And no one asks whether the people actually benefited.</p>
-
-        <div class="part-label">Part Two · Cutting Waste (The Starting Point of the GL Framework)</div>
-
-        <h2>3. An Arithmetic Fact</h2>
-        <p>The GL Framework did not begin as a grand theory of governance. It began with a simple, undeniable arithmetic fact:</p>
-
-        <div class="arithmetic-box">
-            <div class="big">1 Yuan → 5 Cents</div>
-            <div class="small">The Weight of the Delivery Process</div>
-        </div>
-
-        <p>A government invests 1 unit of social welfare budget. After layers of bureaucratic process, only 5 cents reach the people. <span class="highlight">The other 95 cents burn up in the process.</span></p>
-        <p>This is not corruption. It is not waste. It is the <strong>weight of the process itself</strong>.</p>
-
-        <h2>4. Quantifying the Weight</h2>
-        <p>To diagnose this weight, four parameters were developed:</p>
-
-        <div class="formula-block">
-            GL = ( Fs × Vn ) ÷ ( Pd × Cf )
-        </div>
-
-        <ul>
-            <li><strong>Fs (Flow Success Rate)</strong>: How many people actually complete the process and receive the benefit?</li>
-            <li><strong>Vn (Strategic Value)</strong>: How much does this benefit actually contribute to the recipient's life?</li>
-            <li><strong>Pd (Process Duration)</strong>: How much time do people spend waiting, queuing, and reapplying?</li>
-            <li><strong>Cf (Complexity Factor)</strong>: How many layers, rules, and handoffs exist in the process?</li>
-        </ul>
-
-        <p>When Pd and Cf are extremely high, the GL value is extremely low. <strong>This is the mathematical expression of "1 yuan in, 5 cents delivered."</strong></p>
-        <p>The four parameters were later expanded into eight: waiting, repetition, collapse, information asymmetry, psychological cost, opportunity cost, transfer pathway, and closure degree.</p>
-
-        <div class="part-label">Part Three · The Hidden Structure: Why the 95 Cents Burn Up</div>
-
-        <h2>5. The Closed Loop of Rule Accumulation</h2>
-        <ol>
-            <li>Policy rules only increase; they are never simplified.</li>
-            <li>The government outsources the system to consulting firms.</li>
-            <li>Government employees cannot understand the whole system.</li>
-            <li>After automation, the system becomes a low-efficiency, bloated monster.</li>
-            <li>The government becomes more dependent on consulting firms.</li>
-            <li>Rules continue to accumulate. The loop continues.</li>
-        </ol>
-
-        <h2>6. The Missing Layer</h2>
-        <p>The process is: <strong>Procurement → Implementation → Go-Live.</strong></p>
-        <p>But between "Go-Live" and "Public Outcomes," there is a missing layer:</p>
-
-        <div class="highlight-box">
-            <p><strong>Post-deployment Outcome Verification</strong></p>
-            <p>No clearly defined role is responsible for independently verifying whether outcomes actually improved.</p>
-        </div>
-
-        <p>This is the missing layer. And it is precisely where the 95 cents burn up.</p>
-
-        <h2>7. Why the Missing Layer Cannot Be Filled</h2>
-        <p>The missing layer cannot be filled — not because no one thought of it, but because a self-protecting structure prevents it:</p>
-        <ul>
-            <li><strong>Procurement black hole</strong>: The system is too complex for anyone to evaluate whether the price is reasonable. The contract scope cannot be clearly defined. Every modification, upgrade, and maintenance becomes a new contract, a new black hole.</li>
-            <li><strong>Lack of independent third party</strong>: Who verifies the delivery outcome? Government employees do not understand the system. Other consulting firms have conflicts of interest. So "whether delivery happened" becomes an unverifiable question.</li>
-            <li><strong>Revolving door</strong>: Government IT officials retire or leave to join consulting firms. Consulting firm employees enter government IT departments. The same people move back and forth between two positions. Procurement decisions, contract design, and acceptance standards may all be influenced by this revolving door. <strong>Fraud does not require cash transactions — it only requires connections and tacit understanding.</strong></li>
-            <li><strong>Privatization of governance power</strong>: The government no longer understands its own system. It no longer controls its own procurement. It can no longer verify its own delivery. <strong>Governance power is, in effect, outsourced to consulting firms</strong> — which are not subject to democratic accountability or public oversight.</li>
-        </ul>
-
-        <div class="part-label">Part Four · From Diagnosis to Elimination (AI and the Delivery System)</div>
-
-        <h2>8. The Fragmented Delivery System</h2>
-        <p>Traditional social security systems operate on a model of "separate program application." Childcare subsidies, pension subsidies, medical assistance, education subsidies, housing guarantees — each independent, each applied for, each approved.</p>
-        <p>This system is administratively feasible but disastrously inefficient. It produces a large population of "eligible but not served" and consumes enormous administrative resources. The weight of these processes falls systematically on the most vulnerable.</p>
-
-        <h2>9. Three Forms of Adaptation Cost</h2>
-        <p>When the system does not actively adapt to people, the cost is borne by individuals. This cost takes three forms:</p>
-        <ul>
-            <li><strong>The cost of information</strong>: The policy exists, but the individual does not know. Those who do not know the policy exists are excluded.</li>
-            <li><strong>The cost of procedure</strong>: The policy exists, and the individual knows, but the process is too complex. Those unable to complete these procedures are excluded.</li>
-            <li><strong>The cost of dignity</strong>: The individual must prove they are "poor enough," "struggling enough," "helpless enough." Those unwilling to bear this dignity cost are excluded.</li>
-        </ul>
-        <p><strong>These three forms of adaptation constitute the weight of process. And this weight falls systematically on the most vulnerable.</strong></p>
-
-        <h2>10. AI's Intervention: From Measurement to Elimination</h2>
-        <p>Measuring the weight of process is the first step. Eliminating the weight of process is the second step. And AI makes the second step possible.</p>
-
-        <p><strong>First, identification cost → automatic identification.</strong> The traditional system requires individuals to declare. AI can integrate multi-source data — tax records, social security records, medical records, property records, consumption records — to automatically identify individual circumstances.</p>
-
-        <p><strong>Second, application cost → no-application processing.</strong> AI can replace paper proof with data comparison. Individuals do not need to fill out forms; the system completes automatically.</p>
-
-        <p><strong>Third, approval cost → automatic triggering.</strong> AI can automatically judge eligibility based on preset rules and automatically trigger disbursement. Manual review shifts from "mandatory step" to "exception handling."</p>
-
-        <p><strong>Fourth, disbursement cost → direct-to-account.</strong> Digital payment infrastructure can achieve direct delivery from the fiscal system to the individual account. Intermediate layers are compressed by technology.</p>
-
-        <p><strong>Fifth, adjustment cost → dynamic delivery.</strong> AI can continuously monitor changes in individual circumstances and automatically adjust subsidy amounts and combinations.</p>
-
-        <p><strong>These five steps constitute a closed loop of "frictionless delivery."</strong></p>
-
-        <h2>11. China's Practice: From "People Finding Policy" to "Policy Finding People"</h2>
-
-        <p><strong>Case One: Automatic triggering of medical assistance in Feicheng, Shandong.</strong> A low-income household member was hospitalized for leukemia. The medical insurance information platform obtained and compared her enrollment records, medical expenses, and low-income status in real time. The system automatically identified her eligibility for assistance. She did not need to apply or run errands; the system completed real-time settlement and disbursement, with funds arriving directly in her account.</p>
-
-        <p><strong>Case Two: "Policy finding people" in the Yangtze River Delta.</strong> Shanghai, Jiangsu, Zhejiang, and Anhui passed coordinated legislation requiring "policy services without application" — upgrading from "people finding policy" to "policy finding people."</p>
-
-        <p><strong>Case Three: The conditional triggering capability of the digital yuan.</strong> The digital yuan is not a payment tool; it is a distribution system. It possesses the ability to trigger conditions, disburse in a targeted manner, and trace the entire process.</p>
-
-        <p>The common feature of these practices: <strong>the individual did nothing; the system completed all the work.</strong></p>
-
-        <h2>12. Why China Is the Only Country with the Conditions</h2>
-
-        <p><strong>United States</strong>: No unified identity system, no digital public payment infrastructure, land value captured privately, healthcare and housing are commodities.</p>
-
-        <p><strong>Europe</strong>: Has a relatively good social security system, but land value is captured privately, and the fiscal foundation is weak. Digital payment infrastructure is fragmented, and cross-border coordination is difficult.</p>
-
-        <p><strong>Global South</strong>: Has the late-mover advantage of digital payment, but land value is captured privately, basic living needs depend on imports, and the fiscal foundation is weak.</p>
-
-        <p><strong>China is the only economy that simultaneously possesses "fiscal foundation channel + price control capability + delivery infrastructure + cross-cycle governance capability."</strong></p>
-
-        <p>This is not a claim of institutional superiority. It is a statement of structural conditions.</p>
-
-        <div class="part-label">Part Five · The Optimal Solution to Cutting Waste (UBI)</div>
-
-        <h2>13. Why UBI Is the Extreme of Cutting Waste</h2>
-        <p>The weight of traditional welfare comes from eligibility verification — verifying who qualifies, who truly needs it, who is not cheating. Each layer of verification adds Pd and Cf and burns more money.</p>
-        <p>UBI's logic: <strong>no verification, direct delivery.</strong> No eligibility verification means no multi-layer review. No multi-layer review means no burning of the 95 cents.</p>
-
-        <div class="highlight-box">
-            <p><strong>UBI's waste-cutting is not merely reducing process — it is canceling an entire power structure.</strong></p>
-            <p>No complex system design. No outsourcing to consulting firms. No procurement black hole. No revolving door. No independent third-party verification needed (because there is no complex delivery chain).</p>
-        </div>
-
-        <h2>14. But UBI Needs a Stable Fiscal Source</h2>
-        <p>For UBI to be sustained, it needs a stable fiscal source.</p>
-        <ul>
-            <li>Income tax: capital will flee.</li>
-            <li>Consumption tax: regressive, crushing the poor.</li>
-            <li>Wealth tax: assets will hide.</li>
-            <li>Carbon tax: industry will relocate.</li>
-        </ul>
-        <p><strong>Every tax base can be moved, hidden, or escaped.</strong> This is the structural obstacle to UBI — not "whether there is money," but "whether the money can be reliably collected."</p>
-
-        <div class="part-label">Part Six · Finding Revenue (Public Capture of Land Value)</div>
-
-        <h2>15. Why Only Land Value Cannot Be Escaped</h2>
-        <ul>
-            <li>Land cannot move.</li>
-            <li>Value increment cannot be zeroed out.</li>
-            <li>The tax base cannot be hidden.</li>
-        </ul>
-        <p>This is the only tax base among all factors of production that cannot be escaped by transnational capital.</p>
-
-        <h2>16. Without Public Capture of Land Value, UBI Is Futile</h2>
-        <p>Without public capture of land value, UBI has no stable fiscal source. Without a stable fiscal source, UBI is a one-time cash transfer, not a sustainable system. <strong>A UBI that cannot be sustained is futile even if delivered.</strong></p>
-
-        <div class="part-label">Part Seven · From Cutting Waste to Legitimacy</div>
-
-        <h2>17. The Legitimacy Criterion</h2>
-        <p>If a system burns 95% of its resources in process and delivers only 5% to the people, it has lost the legitimacy to govern. Why? Because those 95 cents are transferred to those with no voice.</p>
-
-        <div class="highlight-box dual-box">
-            <p><strong>Costs must not be transferred to the voiceless vulnerable.</strong></p>
-            <p>— The Legitimacy Criterion</p>
-        </div>
-
-        <div class="principle-box">
-            <p>"A government that consumes its own citizens has lost the legitimacy to govern."</p>
-            <div class="attribution">— First Principle · GL Framework</div>
-        </div>
-
-        <h2>18. Cross-Domain Diagnosis</h2>
-        <p>The same diagnostic lens was applied to fiscal, education, healthcare, housing, employment, environmental, and aging policy. In every domain, the same failure appeared:</p>
-        <ul>
-            <li>Fiscal: revenue is collected, but public services cannot be delivered.</li>
-            <li>Education: schools are built, but graduates cannot find dignified work.</li>
-            <li>Healthcare: hospitals exist, but people cannot afford care.</li>
-            <li>Housing: buildings are constructed, but people cannot afford to live in them.</li>
-            <li>Employment: jobs are created, but workers cannot achieve a dignified life.</li>
-            <li>Environment: regulations are written, but pollution continues.</li>
-            <li>Aging: policies are announced, but fertility rates keep falling.</li>
-        </ul>
-
-        <h2>19. The Common Structural Root</h2>
-        <p>What is the common root of all these failures?</p>
-
-        <div class="highlight-box">
-            <p><strong>Land value is captured privately, and the tax base is hollowed out by transnational capital.</strong></p>
-            <p>Governments lack the fiscal resources to protect the vulnerable. Because delivery systems are underfunded, they accumulate structural friction. The costs are transferred to those with no voice.</p>
-        </div>
-
-        <div class="part-label">Part Eight · The Framework's Position</div>
-
-        <h2>20. The Dual Positioning of the GL Framework</h2>
-        <ul>
-            <li>It is a <strong>waste-cutting tool</strong>: quantifying process weight, identifying the 95 cents burned up.</li>
-            <li>It is a <strong>legitimacy diagnostic</strong>: judging whether a governance system can be trusted.</li>
-        </ul>
-        <p>Its criterion: costs must not be transferred to the voiceless vulnerable.</p>
-        <p>Its conclusion: <span class="highlight">public capture of land value is the fiscal foundation of all governance legitimacy.</span></p>
-
-        <h2>21. Independence · Stance</h2>
-
-        <div class="highlight-box dual-box">
-            <p><strong>No Sponsor · No Boss · No Client · No Debt · No Dependents</strong></p>
-            <p>No advertisers. No board. No review committee. No conflicts to manage. No one to please. No one to fundraise from.</p>
-            <p><strong>One rule only: the data speaks.</strong></p>
-            <p>"If your system returns value to the people, we write that. If your system shifts costs to the vulnerable, we write that too."</p>
-        </div>
-
-        <h2>22. Conclusion</h2>
-        <p>The GL Framework began with an arithmetic fact: <strong>1 yuan in, 5 cents delivered.</strong></p>
-        <p>The extreme of cutting waste is UBI. But without public capture of land value, UBI is futile even if delivered.</p>
-        <p>This chain of reasoning upgraded the GL Framework from a waste-cutting tool to a universal governance legitimacy diagnostic framework.</p>
-        <p>It begins not with a political position, but with a question:</p>
-
-        <div class="highlight-box dual-box">
-            <p><strong>Under the current system, are the real burdens on citizens decreasing or increasing year by year? And are those burdens being transferred to those with no voice?</strong></p>
-        </div>
-
-        <div class="principle-box">
-            <p>"A government that consumes its own citizens has lost the legitimacy to govern."</p>
-            <div class="attribution">— First Principle · GL Framework</div>
-        </div>
-
-        <p>It points to a structural fact: <span class="highlight">public capture of land value is the fiscal foundation of all governance legitimacy.</span></p>
-
-        <div class="signature">
-            Ping Xu
-            <span class="title">Creator of the Governance Legitimacy Framework · GFI Flow Intelligence</span>
-        </div>
+    <p>這三個黑洞有一個共同特徵：<strong>資源流向流程，而不是流向結果</strong>。而且沒有人問人民到底有沒有受益。</p>
+  </div>
+</section>
+
+<section id="p2-tw">
+  <div class="part-head"><div class="part-label">第二部分</div><div class="part-title">砍浪費——GL 框架的起點</div></div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">3</div><div class="art-title">一個算術事實</div></div>
+    <p>GL 框架並不是從什麼宏大的治理理論開始的。它從一個簡單、無法否認的算術事實開始：</p>
+    <div class="bigfact"><div class="bigfact-num">1 元 <span class="c">→</span> 5 分</div><div class="bigfact-label">交付流程的重量</div></div>
+    <p>政府投入 1 單位的社會福利預算。經過一層又一層的官僚流程，只有 5 分錢到達人民手上。其餘 95 分，在流程裡燒掉了。</p>
+    <p>這不是貪腐。這不是浪費。<strong>這是流程本身的重量。</strong></p>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">4</div><div class="art-title">把重量算出來</div></div>
+    <p>為了診斷這個重量，發展出四個參數：</p>
+    <div class="formula">GL = ( <span class="num">Fs × Vn</span> ) ÷ ( <span class="den">Pd × Cf</span> )</div>
+    <ul class="plain">
+      <li><strong>Fs（流程成功率）：</strong>有多少人真的走完流程、拿到給付？</li>
+      <li><strong>Vn（戰略價值）：</strong>這筆給付，對受領者的生活實際貢獻多少？</li>
+      <li><strong>Pd（流程時長）：</strong>人們花多少時間在等待、排隊、重複申請上？</li>
+      <li><strong>Cf（複雜度係數）：</strong>流程裡有多少層、多少規則、多少交接？</li>
+    </ul>
+    <p>當 Pd 與 Cf 極高，GL 值就極低。這就是「1 元進去，5 分出來」的數學表達。</p>
+    <p>這四個參數後來擴展為八個：等待、重複、崩潰、資訊不對稱、心理成本、機會成本、轉移路徑、閉合程度。</p>
+  </div>
+</section>
+
+<section id="p3-tw">
+  <div class="part-head"><div class="part-label">第三部分</div><div class="part-title">隱藏的結構：95 分是怎麼燒掉的</div></div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">5</div><div class="art-title">規則堆積的閉環</div></div>
+    <ol class="steps">
+      <li>政策規則只增不減，從不被簡化。</li>
+      <li>政府把系統外包給顧問公司。</li>
+      <li>政府員工無法理解整個系統。</li>
+      <li>自動化之後，系統變成一台低效率、臃腫的怪物。</li>
+      <li>政府對顧問公司更加依賴。</li>
+      <li>規則繼續堆積。閉環繼續轉。</li>
+    </ol>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">6</div><div class="art-title">缺失的那一層</div></div>
+    <p>流程是：採購 → 實施 → 上線。</p>
+    <p>但在「上線」與「公共結果」之間，有一層是缺失的：</p>
+    <div class="flow">
+      <div class="flow-n"><div class="flow-t">採購</div></div>
+      <div class="flow-a">→</div>
+      <div class="flow-n"><div class="flow-t">實施</div></div>
+      <div class="flow-a">→</div>
+      <div class="flow-n"><div class="flow-t">上線</div></div>
+      <div class="flow-a">→</div>
+      <div class="flow-n miss"><div class="flow-t">結果驗證<br>（缺失）</div></div>
+      <div class="flow-a">→</div>
+      <div class="flow-n"><div class="flow-t">公共結果</div></div>
     </div>
+    <p>沒有任何角色被明確指派，去獨立驗證結果是否真的改善了。</p>
+    <p><strong>這就是缺失層。而 95 分，正是在這裡燒掉的。</strong></p>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">7</div><div class="art-title">為什麼缺失層填不上</div></div>
+    <p>缺失層填不上，不是因為沒人想到，而是有一個自我保護的結構在阻止它：</p>
+    <ul class="plain">
+      <li><strong>採購黑洞：</strong>系統太複雜，沒有人能評估價格是否合理。合約範圍無法清楚界定。每一次修改、升級、維護，都變成一份新合約、一個新黑洞。</li>
+      <li><strong>缺乏獨立第三方：</strong>誰來驗證交付結果？政府員工不懂系統。其他顧問公司有利害衝突。於是「交付到底有沒有發生」變成一個無法驗證的問題。</li>
+      <li><strong>旋轉門：</strong>政府資訊官員退休或離職後進入顧問公司。顧問公司的員工進入政府資訊部門。同一批人在兩個位置之間來回。採購決策、合約設計、驗收標準，都可能受這扇旋轉門影響。舞弊不需要現金交易——只需要關係和默契。</li>
+      <li><strong>治理權力的私有化：</strong>政府不再理解自己的系統。不再控制自己的採購。不再能夠驗證自己的交付。治理權力實質上被外包給顧問公司——而這些公司既不受民主問責，也不受公共監督。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="p4-tw">
+  <div class="part-head"><div class="part-label">第四部分</div><div class="part-title">從診斷到消除——AI 與交付系統</div></div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">8</div><div class="art-title">破碎的交付系統</div></div>
+    <p>傳統社會保障系統，運作在「分項申請」的模式上。育兒補貼、養老補貼、醫療救助、教育補助、住房保障——各自獨立，各自申請，各自審批。</p>
+    <p>這套系統行政上可行，但效率上是一場災難。它製造出大量「符合資格卻未被服務」的人口，並消耗龐大的行政資源。<strong>這些流程的重量，系統性地落在最弱勢的人身上。</strong></p>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">9</div><div class="art-title">適應成本的三種形態</div></div>
+    <p>當系統不主動適應人，成本就由個人承擔。這個成本有三種形態：</p>
+    <div class="grid3">
+      <div class="card"><div class="card-h">形態一</div><div class="card-t">資訊成本</div><p class="card-p">政策存在，但個人不知道。不知道政策存在的人，被排除在外。</p></div>
+      <div class="card"><div class="card-h">形態二</div><div class="card-t">程序成本</div><p class="card-p">政策存在，個人也知道，但流程太複雜。無法完成這些程序的人，被排除在外。</p></div>
+      <div class="card"><div class="card-h">形態三</div><div class="card-t">尊嚴成本</div><p class="card-p">個人必須證明自己「夠窮」「夠慘」「夠無助」。不願意承擔這份尊嚴成本的人，被排除在外。</p></div>
+    </div>
+    <p>這三種適應，構成了流程的重量。而<strong>這個重量，系統性地落在最弱勢的人身上</strong>。</p>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">10</div><div class="art-title">AI 的介入：從測量到消除</div></div>
+    <p>測量流程的重量是第一步。消除流程的重量是第二步。而 AI 讓第二步成為可能。</p>
+    <ol class="steps">
+      <li><strong>識別成本 → 自動識別。</strong>傳統系統要求個人自行申報。AI 可以整合多源數據——稅務記錄、社保記錄、醫療記錄、財產記錄、消費記錄——自動識別個人狀況。</li>
+      <li><strong>申請成本 → 免申請辦理。</strong>AI 可以用數據比對取代紙本證明。個人不必填表，系統自動完成。</li>
+      <li><strong>審批成本 → 自動觸發。</strong>AI 可以依預設規則自動判定資格，自動觸發撥付。人工審核從「必經步驟」轉為「異常處理」。</li>
+      <li><strong>撥付成本 → 直達帳戶。</strong>數位支付基礎設施可以實現從財政系統到個人帳戶的直接交付。中間層被技術壓縮。</li>
+      <li><strong>調整成本 → 動態給付。</strong>AI 可以持續監測個人狀況變化，自動調整補助金額與組合。</li>
+    </ol>
+    <p>這五步，構成一個<strong>「無摩擦交付」</strong>的閉環。</p>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">11</div><div class="art-title">中國的實踐：從「人找政策」到「政策找人」</div></div>
+    <div class="grid3">
+      <div class="card"><div class="card-h">案例一</div><div class="card-t">山東肥城</div><p class="card-p">醫療救助的自動觸發。一名低收入家庭成員因白血病住院。醫保資訊平台即時取得並比對她的參保記錄、醫療費用與低收入身分。系統自動識別她符合救助資格。她不需要申請，不需要跑腿；系統完成即時結算與撥付，款項直接到帳。</p></div>
+      <div class="card"><div class="card-h">案例二</div><div class="card-t">長三角</div><p class="card-p">「政策找人」。上海、江蘇、浙江、安徽協同立法，要求「免申即享」——從「人找政策」升級為「政策找人」。</p></div>
+      <div class="card"><div class="card-h">案例三</div><div class="card-t">數位人民幣</div><p class="card-p">數位人民幣的條件觸發能力。數位人民幣不是支付工具，而是分配系統。它具備設定條件、定向撥付、全程溯源的能力。</p></div>
+    </div>
+    <p>這些實踐的共同特徵是：<strong>個人什麼都沒做，系統完成了全部工作。</strong></p>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">12</div><div class="art-title">為什麼只有中國具備條件</div></div>
+    <div class="grid3">
+      <div class="card"><div class="card-h">美國</div><p class="card-p">沒有統一的身分系統，沒有數位公共支付基礎設施，土地價值被私人捕獲，醫療與住房是商品。</p></div>
+      <div class="card"><div class="card-h">歐洲</div><p class="card-p">有相對完善的社會保障體系，但土地價值被私人捕獲，財政基礎薄弱。數位支付基礎設施碎片化，跨境協調困難。</p></div>
+      <div class="card"><div class="card-h">全球南方</div><p class="card-p">具有數位支付的後發優勢，但土地價值被私人捕獲，基本生活需求依賴進口，財政基礎薄弱。</p></div>
+    </div>
+    <p>中國是唯一同時具備「財政基礎通道 + 價格控制能力 + 交付基礎設施 + 跨週期治理能力」的經濟體。</p>
+    <p><strong>這不是制度優越性的主張。這是結構條件的陳述。</strong></p>
+  </div>
+</section>
+
+<section id="p5-tw">
+  <div class="part-head"><div class="part-label">第五部分</div><div class="part-title">砍浪費的最優解——UBI</div></div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">13</div><div class="art-title">為什麼 UBI 是砍浪費的極致</div></div>
+    <p>傳統福利的重量，來自資格驗證——驗證誰符合、誰真的需要、誰沒有作弊。每多一層驗證，就多一分 Pd 與 Cf，就多燒一點錢。</p>
+    <p>UBI 的邏輯是：<strong>不驗證，直接發。</strong>沒有資格驗證，就沒有多層審核。沒有多層審核，就不會燒掉那 95 分。</p>
+    <p>UBI 的砍浪費，不只是減少流程——它是取消一整套權力結構。沒有複雜的系統設計。沒有外包給顧問公司。沒有採購黑洞。沒有旋轉門。不需要獨立第三方驗證（因為沒有複雜的交付鏈）。</p>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">14</div><div class="art-title">但 UBI 需要穩定的財源</div></div>
+    <p>UBI 要持續，就需要一個穩定的財源。</p>
+    <ul class="plain">
+      <li><strong>所得稅：</strong>資本會跑。</li>
+      <li><strong>消費稅：</strong>累退，壓垮窮人。</li>
+      <li><strong>財富稅：</strong>資產會藏。</li>
+      <li><strong>碳稅：</strong>產業會移。</li>
+    </ul>
+    <p>每一種稅基都可以被搬走、藏起來、或逃掉。這才是 UBI 的結構性障礙——不是「有沒有錢」，而是<strong>「錢能不能被可靠地收到」</strong>。</p>
+  </div>
+</section>
+
+<section id="p6-tw">
+  <div class="part-head"><div class="part-label">第六部分</div><div class="part-title">找收入——土地價值的公共捕獲</div></div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">15</div><div class="art-title">為什麼只有土地價值逃不掉</div></div>
+    <ul class="plain">
+      <li>土地搬不走。</li>
+      <li>增值無法歸零。</li>
+      <li>稅基藏不住。</li>
+    </ul>
+    <p><strong>這是所有生產要素中，唯一一個跨國資本逃不掉的稅基。</strong></p>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">16</div><div class="art-title">沒有土地價值的公共捕獲，UBI 就是空的</div></div>
+    <p>沒有土地價值的公共捕獲，UBI 就沒有穩定財源。沒有穩定財源，UBI 就只是一次性的現金轉移，不是可持續的制度。<strong>一個無法持續的 UBI，就算發出去了，也是空的。</strong></p>
+  </div>
+</section>
+
+<section id="p7-tw">
+  <div class="part-head"><div class="part-label">第七部分</div><div class="part-title">從砍浪費到正當性</div></div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">17</div><div class="art-title">正當性判準</div></div>
+    <p>如果一個系統把 95% 的資源燒在流程裡，只有 5% 交到人民手上，它就已經失去了統治的正當性。為什麼？因為那 95 分，被轉移給了沒有聲音的人。</p>
+    <div class="pull"><div class="pull-q">成本，不得轉嫁給沒有聲音的弱勢者。</div><div class="pull-s">正當性判準</div></div>
+    <div class="pull"><div class="pull-q">「一個消耗自己人民的政府，已經失去了統治的正當性。」</div><div class="pull-s">第一原理 · GL 框架</div></div>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">18</div><div class="art-title">跨域診斷</div></div>
+    <p>同一副診斷透鏡，被用在財政、教育、醫療、住房、就業、環境、養老政策上。每一個領域，都出現同一種失敗：</p>
+    <table class="tbl">
+      <thead><tr><th>領域</th><th>同一種失敗</th></tr></thead>
+      <tbody>
+        <tr><td>財政</td><td>稅收到了，但公共服務交不出去。</td></tr>
+        <tr><td>教育</td><td>學校蓋了，但畢業生找不到有尊嚴的工作。</td></tr>
+        <tr><td>醫療</td><td>醫院有了，但人民看不起病。</td></tr>
+        <tr><td>住房</td><td>房子蓋了，但人民住不起。</td></tr>
+        <tr><td>就業</td><td>工作創造了，但勞動者換不到有尊嚴的生活。</td></tr>
+        <tr><td>環境</td><td>法規寫了，但污染照樣發生。</td></tr>
+        <tr><td>養老</td><td>政策公布了，但生育率繼續下滑。</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">19</div><div class="art-title">共同的結構根源</div></div>
+    <p>這些失敗的共同根源是什麼？</p>
+    <p><strong>土地價值被私人捕獲，稅基被跨國資本掏空。</strong></p>
+    <p>政府沒有足夠的財政資源去保護弱勢者。因為交付系統資金不足，於是累積出結構性摩擦。成本被轉嫁給沒有聲音的人。</p>
+  </div>
+</section>
+
+<section id="p8-tw">
+  <div class="part-head"><div class="part-label">第八部分</div><div class="part-title">框架的立場</div></div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">20</div><div class="art-title">GL 框架的雙重定位</div></div>
+    <ul class="plain">
+      <li>它是一把<strong>砍浪費的工具</strong>：量化流程重量，找出被燒掉的 95 分。</li>
+      <li>它是一套<strong>正當性診斷</strong>：判斷一個治理系統是否值得信任。</li>
+      <li>它的判準：成本不得轉嫁給沒有聲音的弱勢者。</li>
+      <li>它的結論：<strong>土地價值的公共捕獲，是一切治理正當性的財政基礎。</strong></li>
+    </ul>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">21</div><div class="art-title">獨立 · 立場</div></div>
+    <div class="stance"><div class="stance-line">沒有贊助 · <b>沒有老闆</b> · 沒有客戶 · <b>沒有負債</b> · 沒有牽掛</div></div>
+    <p>沒有廣告。沒有董事會。沒有評審委員會。沒有需要處理的利益衝突。沒有需要討好的人。沒有需要募款的對象。</p>
+    <p>只有一條規則：<strong>數據說話。</strong></p>
+    <div class="pull"><div class="pull-q">「如果你的系統把價值還給人民，我們照寫。如果你的系統把成本轉給弱勢者，我們也照寫。」</div><div class="pull-s">唯一的規則</div></div>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">22</div><div class="art-title">結論</div></div>
+    <p>GL 框架從一個算術事實開始：1 元進去，5 分出來。</p>
+    <p>砍浪費的極致是 UBI。但沒有土地價值的公共捕獲，UBI 就算發出去，也是空的。</p>
+    <p>這條推理鏈，把 GL 框架從一把砍浪費的工具，升級為一套普世的治理正當性診斷框架。</p>
+    <p>它的起點不是政治立場，而是一個問題：</p>
+    <p><strong>在現行制度下，人民真實的負擔，是逐年減輕還是逐年加重？而那些負擔，是否正被轉嫁給沒有聲音的人？</strong></p>
+    <div class="pull"><div class="pull-q">「一個消耗自己人民的政府，已經失去了統治的正當性。」</div><div class="pull-s">第一原理 · GL 框架</div></div>
+    <p>它指向一個結構事實：<strong>土地價值的公共捕獲，是一切治理正當性的財政基礎。</strong></p>
+  </div>
+</section>
+</div>
+<footer>
+  <div class="foot-cta">
+    <a class="btn-p" href="gl-demo.html?lang=tw">啟動診斷引擎 →</a>
+    <a class="btn-g" href="gl-demo.html?lang=tw#cases">看四州基準</a>
+  </div>
+  <div class="foot-brand"><span>徐萍 · 治理正當性框架創建者</span><span>GFI Flow Intelligence · gfiintel.com</span></div>
+</footer>
 </div>
 
-<!-- ==================== 繁體中文版 ==================== -->
-<div class="lb" data-lang="tw">
-    <div class="page-header">
-        <div class="badge dual">治理正當性框架 · 起源文檔</div>
-        <div class="title">GL 框架的起源</div>
-        <div class="subtitle">先節流，再開源</div>
-        <div class="meta">徐萍 · GFI Flow Intelligence · 2026</div>
+<!-- ══════════════ 简体中文 ══════════════ -->
+<div class="lang lang-cn" data-lang="cn">
+<div class="hero">
+  <div class="hero-eyebrow">GL 框架 · 起源文件</div>
+  <h1>GL 框架的起源</h1>
+  <div class="hero-sub">先砍浪费，再找收入</div>
+  <div class="hero-meta"><span>徐萍</span> · GFI Flow Intelligence · <span>2026</span></div>
+</div>
+<div class="page">
+<section id="prologue-cn">
+  <div class="part-head"><div class="part-label">序言</div><div class="part-title">一个简单的类比</div></div>
+  <p>当一个客户陷入财务困境，正确的顺序是：<strong>先砍浪费，再找收入</strong>。</p>
+  <p>先看钱流到哪里去了。找出浪费、重复、黑洞。砍掉不必要的支出。在开源之前，先守住已有的。</p>
+  <p>只有在砍完浪费、仍然不够的时候，才该去找新的收入。收入不是第一步——因为如果在浪费还在的情况下找到新钱，新钱也会一起烧掉。</p>
+  <p><strong>先止血。再输血。</strong></p>
+  <p>这个顺序，就是 GL 框架的顺序。这份文件，就是这个顺序的完整展开。</p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">目录</div><div class="part-title">八个部分</div></div>
+  <div class="toc-grid">
+    <a class="toc-item" href="#p1-cn"><div class="toc-p">第一部分</div><div class="toc-t">治理就是资源配置</div><div class="toc-r">§1–2</div></a>
+    <a class="toc-item" href="#p2-cn"><div class="toc-p">第二部分</div><div class="toc-t">砍浪费——GL 框架的起点</div><div class="toc-r">§3–4</div></a>
+    <a class="toc-item" href="#p3-cn"><div class="toc-p">第三部分</div><div class="toc-t">隐藏的结构</div><div class="toc-r">§5–7</div></a>
+    <a class="toc-item" href="#p4-cn"><div class="toc-p">第四部分</div><div class="toc-t">从诊断到消除</div><div class="toc-r">§8–12</div></a>
+    <a class="toc-item" href="#p5-cn"><div class="toc-p">第五部分</div><div class="toc-t">UBI——砍浪费的极致</div><div class="toc-r">§13–14</div></a>
+    <a class="toc-item" href="#p6-cn"><div class="toc-p">第六部分</div><div class="toc-t">找收入——土地价值</div><div class="toc-r">§15–16</div></a>
+    <a class="toc-item" href="#p7-cn"><div class="toc-p">第七部分</div><div class="toc-t">从砍浪费到正当性</div><div class="toc-r">§17–19</div></a>
+    <a class="toc-item" href="#p8-cn"><div class="toc-p">第八部分</div><div class="toc-t">框架的立场</div><div class="toc-r">§20–22</div></a>
+  </div>
+</section>
+
+<section id="p1-cn">
+  <div class="part-head"><div class="part-label">第一部分</div><div class="part-title">治理就是资源配置</div></div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">1</div><div class="art-title">治理只做三件事</div></div>
+    <p>任何政府只做三件事：</p>
+    <ul class="plain">
+      <li>收取资源（税收、土地收入、国有资本回报）。</li>
+      <li>配置资源（福利、教育、医疗、住房、基建、国防）。</li>
+      <li>验证结果（花掉的钱，是否真的到了人民手上？）。</li>
+    </ul>
+    <p>多数政府在第一步和第二步上没有问题。问题出在第三步。<strong>验证结果的那一层，就是缺失层。</strong></p>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">2</div><div class="art-title">资源浪费的三个黑洞</div></div>
+    <div class="grid3">
+      <div class="card"><div class="card-h">黑洞一</div><div class="card-t">顾问外包</div><p class="card-p">系统太复杂，政府自己消化不了，于是外包给顾问公司。顾问设计系统；政府员工被训练成只会操作其中一小块。没有人理解整个系统。任何修改都要再请一次顾问。资源流向顾问公司，但政府失去了对自己系统的控制权。</p></div>
+      <div class="card"><div class="card-h">黑洞二</div><div class="card-t">采购而无交付验证</div><p class="card-p">合同签了，钱拨了，系统上线了。但没有人问：这个系统真的改善了什么吗？没有独立的第三方验证交付结果。资源流向“上线”这个动作，而不是“改善”这个结果。</p></div>
+      <div class="card"><div class="card-h">黑洞三</div><div class="card-t">规则堆积</div><p class="card-p">每一个政府、每一个部门、每一场危机，都在加新规则。几乎没有人删旧规则。新旧规则并存，冲突、重叠、互相抵消。资源被消耗在“遵守规则”上，而不是“解决问题”上。</p></div>
     </div>
-
-    <div class="content">
-
-        <div class="part-label">引子 · 一個簡單的比喻</div>
-        <p>當一個客戶陷入財務困境，正確的順序是：<strong>先節流，再開源。</strong></p>
-        <p>先看錢花到哪裡去了。找出浪費、重複、黑洞。把不必要的支出砍掉。<strong>在開源之前，先把已經有的錢守住。</strong></p>
-        <p>節流之後，如果仍然不夠，才去尋找新的收入來源。開源不是第一步，因為如果一邊開源、一邊浪費，新的收入也會被浪費掉。</p>
-        <p><strong>先止血，再輸血。</strong></p>
-        <p>這個順序，正是 GL 框架的順序。這份文檔，就是這個順序的完整展開。</p>
-
-        <div class="part-label">第一部分 · 治理就是資源分配</div>
-
-        <h2>一、治理只做三件事</h2>
-        <p>任何政府，本質上只做三件事：</p>
-        <ol>
-            <li><strong>收資源</strong>（稅收、土地出讓、國有資本收益）。</li>
-            <li><strong>分資源</strong>（社福、教育、醫療、住房、基建、國防）。</li>
-            <li><strong>驗結果</strong>（錢花了，人民有沒有受益？）。</li>
-        </ol>
-        <p>大部分政府的問題，不在第一步，也不在第二步，而在<span class="highlight">第三步</span>。驗結果的那一層，是缺失的。</p>
-
-        <h2>二、資源浪費的三大黑洞</h2>
-
-        <div class="layer-card">
-            <div class="layer-label">黑洞一 · 顧問公司外包</div>
-            <p>系統太複雜，政府內部無法消化，外包給顧問公司。顧問公司設計系統，政府雇員只被訓練操作一小部分。沒有人理解整個系統，任何修改都必須再找顧問公司。<strong>資源流向顧問公司，但政府失去了對自己系統的控制權。</strong></p>
-        </div>
-
-        <div class="layer-card">
-            <div class="layer-label">黑洞二 · 採購不問交付結果</div>
-            <p>合約簽了，錢撥了，系統上線了。但沒有人問：這個系統到底改善了什麼？沒有獨立第三方驗證交付成果。<strong>資源流向了「上線」這個動作，而不是「改善」這個結果。</strong></p>
-        </div>
-
-        <div class="layer-card">
-            <div class="layer-label">黑洞三 · 規則疊加</div>
-            <p>每一屆政府、每一個部門、每一次危機，都會新增規則。幾乎沒有人會刪除舊規則。舊規則與新規則並存，互相衝突、互相重疊、互相抵消。<strong>資源被消耗在「遵守規則」上，而不是「解決問題」上。</strong></p>
-        </div>
-
-        <p><strong>這三個黑洞的共同特徵：資源流向了「過程」，而不是「結果」。</strong>而人民有沒有受益，沒有人問。</p>
-
-        <div class="part-label">第二部分 · 節流（GL 框架的起點）</div>
-
-        <h2>三、一個算術事實</h2>
-        <p>治理正當性框架不是一開始就作為一套宏大的治理理論出現的。它始於一個簡單、無法否認的算術事實：</p>
-
-        <div class="arithmetic-box">
-            <div class="big">1 元 → 5 分錢</div>
-            <div class="small">交付流程的重量</div>
-        </div>
-
-        <p>政府投入 1 元社會福利預算，經過重重官僚程序，真正到達人民手中的只有 5 分錢。<span class="highlight">其餘 95 分錢，在整個流程裡燒完了。</span></p>
-        <p>這不是貪污，不是浪費。這是<strong>流程本身的重量</strong>。</p>
-
-        <h2>四、量化這個重量</h2>
-        <p>為了診斷這個重量，四個參數被發展出來：</p>
-
-        <div class="formula-block">
-            GL = ( Fs × Vn ) ÷ ( Pd × Cf )
-        </div>
-
-        <ul>
-            <li><strong>Fs（流程成功率）</strong>：有多少人真正完成了流程、拿到了錢？</li>
-            <li><strong>Vn（策略價值）</strong>：這筆錢對受助者的生活實際貢獻了多少？</li>
-            <li><strong>Pd（時間負擔）</strong>：人民為了拿到錢，花了多少時間？</li>
-            <li><strong>Cf（結構性摩擦）</strong>：流程中有多少層級、多少規則、多少交接？</li>
-        </ul>
-
-        <p>當 Pd 和 Cf 極高時，GL 值極低。<strong>這就是「1 元投入、5 分錢交付」的數學表達。</strong></p>
-        <p>四個參數後來擴展為八個：等待、重複、崩潰、資訊不對稱、心理成本、機會成本、轉移路徑、閉環程度。</p>
-
-        <div class="part-label">第三部分 · 隱藏的結構：為什麼 95 分錢會燒掉</div>
-
-        <h2>五、規則疊加的閉環</h2>
-        <ol>
-            <li>政策規則只增無法精簡。</li>
-            <li>政府將系統外包給顧問公司。</li>
-            <li>政府雇員無從理解整個系統。</li>
-            <li>自動化後成為低效龐然怪物。</li>
-            <li>必須更依賴顧問公司。</li>
-            <li>規則繼續疊加，循環繼續。</li>
-        </ol>
-
-        <h2>六、缺失層</h2>
-        <p>流程是：<strong>採購 → 執行 → 上線。</strong></p>
-        <p>但在「上線」與「公共成果」之間，有一個缺失的層：</p>
-
-        <div class="highlight-box">
-            <p><strong>部署後的成果驗證（Post-deployment Outcome Verification）</strong></p>
-            <p>沒有明確的角色，負責獨立驗證成果是否真的改善了。</p>
-        </div>
-
-        <p>這就是缺失層。而這正是 95 分錢燒掉的地方。</p>
-
-        <h2>七、為什麼缺失層補不上</h2>
-        <p>缺失層之所以補不上，不是因為沒有人想到，而是因為一個自我保護的結構阻止了它：</p>
-        <ul>
-            <li><strong>採購黑洞</strong>：系統太複雜，沒有人能評估報價是否合理。合約範圍無法清楚界定。每一次修改、升級、維護，都是新的合約、新的黑洞。</li>
-            <li><strong>缺乏獨立第三方</strong>：誰來檢查交付成果？政府雇員不懂系統。其他顧問公司有利益衝突。於是「有沒有交付」變成一個無法驗證的問題。</li>
-            <li><strong>旋轉門</strong>：政府 IT 部門的官員，退休或離職後進入顧問公司。顧問公司的員工，進入政府 IT 部門任職。同一個人在兩個位置之間來回。採購決策、合約設計、驗收標準，都可能被這條旋轉門影響。<strong>舞弊不需要現金交易，它只需要人脈與默契。</strong></li>
-            <li><strong>治理權力私有化</strong>：政府不再理解自己的系統。政府不再控制自己的採購。政府不再能驗證自己的交付。<strong>治理權力，實質上被外包給了顧問公司</strong>——而顧問公司不受民主問責，不受公共監督。</li>
-        </ul>
-
-        <div class="part-label">第四部分 · 從診斷到消除（AI 與交付系統）</div>
-
-        <h2>八、碎片化的交付系統</h2>
-        <p>傳統的社會保障體系，以「分項目申請」為主要模式。育兒補貼、養老補貼、醫療救助、教育補助、住房保障——各自獨立，各自申請，各自審批。</p>
-        <p>這套體系在行政上可行，但在效率上災難。它產生了大量「應享未享」的人群，也消耗了大量行政資源。而這些流程的重量，系統性地壓在最脆弱的人身上。</p>
-
-        <h2>九、三種將就的代價</h2>
-        <p>當制度沒有主動適應人時，代價就由個人承擔。這種代價，有三種形式：</p>
-        <ul>
-            <li><strong>資訊的將就</strong>：政策存在，但個人不知道。那些不知道政策存在的人，就被排除在外。</li>
-            <li><strong>程序的將就</strong>：政策存在，個人也知道，但流程太複雜。那些無力完成這些程序的人，就被排除在外。</li>
-            <li><strong>尊嚴的將就</strong>：個人必須證明自己「足夠窮」、「足夠困難」、「足夠無助」。那些不願意承受這種尊嚴成本的人，就被排除在外。</li>
-        </ul>
-        <p><strong>這三種將就，構成了流程的重量。而這個重量，系統性地壓在最脆弱的人身上。</strong></p>
-
-        <h2>十、AI 的介入：從測量到消除</h2>
-        <p>測量流程的重量，是第一步。消除流程的重量，是第二步。而 AI 的介入，讓第二步變得可能。</p>
-
-        <p><strong>第一，識別成本 → 自動識別。</strong>傳統體系要求個人主動申報。AI 可以整合多源數據——稅務記錄、社保記錄、醫療記錄、房產記錄、消費記錄——自動識別個人狀況。</p>
-
-        <p><strong>第二，申請成本 → 免申辦。</strong>AI 可以通過數據比對，替代紙質證明。個人不需要填寫表格，系統自動完成。</p>
-
-        <p><strong>第三，審批成本 → 自動觸發。</strong>AI 可以根據預設規則，自動判斷是否符合條件，自動觸發發放流程。人工審核從「必經環節」變成「例外處理」。</p>
-
-        <p><strong>第四，發放成本 → 直達帳戶。</strong>數字支付基礎設施可以實現從財政系統到個人帳戶的直達。中間層級被技術壓縮。</p>
-
-        <p><strong>第五，調整成本 → 動態交付。</strong>AI 可以持續監測個人狀況變化，自動調整補助金額與組合。</p>
-
-        <p><strong>這五個環節，構成了一個「無摩擦交付」的閉環。</strong></p>
-
-        <h2>十一、中國實踐：從「人找政策」到「政策找人」</h2>
-
-        <p><strong>案例一：山東肥城的醫療救助自動觸發。</strong>一位低保戶患白血病住院。醫保信息平台實時獲取並比對了她的參保記錄、診療費用、低保身份等資訊，系統自動識別她符合救助條件。她出院時無需申請、無需跑腿，系統完成了實時結算與救助撥付，資金直接抵達帳戶。</p>
-
-        <p><strong>案例二：長三角的「政策找人」。</strong>上海、江蘇、浙江、安徽三省一市通過協同立法，要求「政策服務免申辦」——從「人找政策」升級為「政策找人」。</p>
-
-        <p><strong>案例三：數字人民幣的條件觸發能力。</strong>數字人民幣不是支付工具，是分配系統。它具備條件觸發、定向發放、全程可追溯的能力。</p>
-
-        <p>這些實踐的共同點是：<strong>個人沒有做任何事，系統完成了全部工作。</strong></p>
-
-        <h2>十二、為什麼中國是唯一具備條件的國家</h2>
-
-        <p><strong>美國</strong>：沒有統一身份系統，沒有數字公共支付基礎設施，土地增值被私人捕獲，醫療與住房是商品。</p>
-
-        <p><strong>歐洲</strong>：有較好的社保體系，但土地增值被私人捕獲，財政基礎不牢。數字支付基礎設施碎片化，跨國協調困難。</p>
-
-        <p><strong>全球南方</strong>：有數字支付的後發優勢，但土地增值被私人捕獲，基本生活需求依賴進口，財政基礎薄弱。</p>
-
-        <p><strong>中國是唯一一個同時具備「財政基礎通道 + 物價控制能力 + 交付基礎設施 + 跨週期治理能力」的經濟體。</strong></p>
-
-        <p>這不是制度優越性的宣稱。這是結構條件的陳述。</p>
-
-        <div class="part-label">第五部分 · 節流的最優解（UBI）</div>
-
-        <h2>十三、為什麼 UBI 是節流的極致</h2>
-        <p>傳統社福的流程重量，來自資格審查——審查誰符合資格、誰真的需要、誰沒有騙人。每一層審查，都增加 Pd 和 Cf，都燒掉更多錢。</p>
-        <p>UBI 的邏輯：<strong>不審查，直接發。</strong>沒有資格審查，就沒有多層審核。沒有多層審核，就沒有 95 分錢的燒毀。</p>
-
-        <div class="highlight-box">
-            <p><strong>UBI 的節流，不只是減少流程，而是取消整個權力結構。</strong></p>
-            <p>不需要複雜的系統設計。不需要外包給顧問公司。不需要採購黑洞。不需要旋轉門。不需要獨立第三方檢視（因為沒有複雜的交付鏈）。</p>
-        </div>
-
-        <h2>十四、但 UBI 需要穩定的財政來源</h2>
-        <p>UBI 要持續發放，就需要穩定的財政來源。</p>
-        <ul>
-            <li>所得稅：資本會逃。</li>
-            <li>消費稅：累退性壓垮窮人。</li>
-            <li>財富稅：資產會隱藏。</li>
-            <li>碳稅：產業會外移。</li>
-        </ul>
-        <p><strong>每一種稅基，都可以被移動、被隱藏、被逃避。</strong>這就是 UBI 的結構性障礙——不是「有沒有錢」，而是「錢能不能被穩定地收上來」。</p>
-
-        <div class="part-label">第六部分 · 開源（土地增值公共捕獲）</div>
-
-        <h2>十五、為什麼只有土地增值無法逃避</h2>
-        <ul>
-            <li>土地不能移動。</li>
-            <li>增值無法歸零。</li>
-            <li>稅基無法隱藏。</li>
-        </ul>
-        <p>這是所有生產要素中，唯一無法被跨國資本逃避的稅基。</p>
-
-        <h2>十六、沒有土地增值公共捕獲，UBI 發放也枉然</h2>
-        <p>沒有土地增值公共捕獲，UBI 就沒有穩定的財政來源。沒有穩定的財政來源，UBI 就只是一次性的現金發放，無法持續。<strong>無法持續的 UBI，發了也枉然。</strong></p>
-
-        <div class="part-label">第七部分 · 從節流到正當性</div>
-
-        <h2>十七、正當性判準</h2>
-        <p>如果一個系統把 95% 的資源燒在流程裡，只讓 5% 到達人民手中，它已經失去了統治的正當性。為什麼？因為這 95 分錢，被轉嫁給了沒有聲音的人。</p>
-
-        <div class="highlight-box dual-box">
-            <p><strong>成本不得轉嫁給沒有聲音的脆弱者。</strong></p>
-            <p>— 正當性判準</p>
-        </div>
-
-        <div class="principle-box">
-            <p>「一個消耗自己公民的政府，已經失去了統治的正當性。」</p>
-            <div class="attribution">— 第一原則 · 治理正當性框架</div>
-        </div>
-
-        <h2>十八、跨領域診斷</h2>
-        <p>同樣的診斷視角，被應用到財政、教育、醫療、住房、就業、環境、高齡化政策。在每一個領域，同樣的失靈出現：</p>
-        <ul>
-            <li>財政：錢收上來了，公共服務無法交付。</li>
-            <li>教育：學校蓋了，畢業生找不到有尊嚴的工作。</li>
-            <li>醫療：醫院有了，人民負擔不起。</li>
-            <li>住房：房子蓋了，人民住不起。</li>
-            <li>就業：工作有了，收入沒有尊嚴。</li>
-            <li>環境：法規寫了，污染繼續。</li>
-            <li>高齡化：政策宣布了，生育率繼續下降。</li>
-        </ul>
-
-        <h2>十九、共同的結構性根源</h2>
-        <p>這些失靈的共同根源是什麼？</p>
-
-        <div class="highlight-box">
-            <p><strong>土地增值被私人捕獲，稅基被跨國資本掏空。</strong></p>
-            <p>政府缺乏財政資源來保護脆弱者。而因為交付系統資金不足，它們累積結構性摩擦。成本被轉嫁給那些沒有聲音的人。</p>
-        </div>
-
-        <div class="part-label">第八部分 · 框架的定位</div>
-
-        <h2>二十、GL 框架的雙重定位</h2>
-        <ul>
-            <li>它是<strong>節流工具</strong>：量化流程重量，找出被燒掉的 95 分錢。</li>
-            <li>它是<strong>正當性診斷工具</strong>：判斷一個治理系統能不能被信任。</li>
-        </ul>
-        <p>它的判準：成本不得轉嫁給沒有聲音的脆弱者。</p>
-        <p>它的結論：<span class="highlight">土地增值被公共捕獲，是所有治理正當性的財政基礎。</span></p>
-
-        <h2>二十一、獨立 · 立場</h2>
-
-        <div class="highlight-box dual-box">
-            <p><strong>沒有金主 · 沒有上司 · 沒有客戶 · 沒有債務 · 沒有依附者</strong></p>
-            <p>沒有廣告主。沒有董事會。沒有審查委員會。沒有利益衝突要管理。沒有人要討好。沒有人要募款。</p>
-            <p><strong>只有一條規則：數據說話。</strong></p>
-            <p>「如果你的系統把價值還給人民，我們就寫下來。如果你的系統把成本轉嫁給脆弱者，我們也寫下來。」</p>
-        </div>
-
-        <h2>二十二、結論</h2>
-        <p>治理正當性框架始於一個算術事實：<strong>1 元投入，5 分錢交付。</strong></p>
-        <p>節流的極致是 UBI。但沒有土地增值公共捕獲，UBI 發放也枉然。</p>
-        <p>這條推演，讓 GL 框架從節流工具升級為普遍治理正當性診斷框架。</p>
-        <p>它不是從一個政治立場開始的。它是從一個問題開始的：</p>
-
-        <div class="highlight-box dual-box">
-            <p><strong>在現有制度下，人民的真實負擔是逐年降低，還是逐年升高？而這些負擔，是否被轉嫁給了那些沒有聲音的人？</strong></p>
-        </div>
-
-        <div class="principle-box">
-            <p>「一個消耗自己公民的政府，已經失去了統治的正當性。」</p>
-            <div class="attribution">— 第一原則 · 治理正當性框架</div>
-        </div>
-
-        <p>它指向一個結構性事實：<span class="highlight">土地增值被公共捕獲，是所有治理正當性的財政基礎。</span></p>
-
-        <div class="signature">
-            徐萍
-            <span class="title">治理正當性框架發明人 · GFI Flow Intelligence</span>
-        </div>
+    <p>这三个黑洞有一个共同特征：<strong>资源流向流程，而不是流向结果</strong>。而且没有人问人民到底有没有受益。</p>
+  </div>
+</section>
+
+<section id="p2-cn">
+  <div class="part-head"><div class="part-label">第二部分</div><div class="part-title">砍浪费——GL 框架的起点</div></div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">3</div><div class="art-title">一个算术事实</div></div>
+    <p>GL 框架并不是从什么宏大的治理理论开始的。它从一个简单、无法否认的算术事实开始：</p>
+    <div class="bigfact"><div class="bigfact-num">1 元 <span class="c">→</span> 5 分</div><div class="bigfact-label">交付流程的重量</div></div>
+    <p>政府投入 1 单位的社会福利预算。经过一层又一层的官僚流程，只有 5 分钱到达人民手上。其余 95 分，在流程里烧掉了。</p>
+    <p>这不是贪腐。这不是浪费。<strong>这是流程本身的重量。</strong></p>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">4</div><div class="art-title">把重量算出来</div></div>
+    <p>为了诊断这个重量，发展出四个参数：</p>
+    <div class="formula">GL = ( <span class="num">Fs × Vn</span> ) ÷ ( <span class="den">Pd × Cf</span> )</div>
+    <ul class="plain">
+      <li><strong>Fs（流程成功率）：</strong>有多少人真的走完流程、拿到给付？</li>
+      <li><strong>Vn（战略价值）：</strong>这笔给付，对受领者的生活实际贡献多少？</li>
+      <li><strong>Pd（流程时长）：</strong>人们花多少时间在等待、排队、重复申请上？</li>
+      <li><strong>Cf（复杂度系数）：</strong>流程里有多少层、多少规则、多少交接？</li>
+    </ul>
+    <p>当 Pd 与 Cf 极高，GL 值就极低。这就是“1 元进去，5 分出来”的数学表达。</p>
+    <p>这四个参数后来扩展为八个：等待、重复、崩溃、信息不对称、心理成本、机会成本、转移路径、闭合程度。</p>
+  </div>
+</section>
+
+<section id="p3-cn">
+  <div class="part-head"><div class="part-label">第三部分</div><div class="part-title">隐藏的结构：95 分是怎么烧掉的</div></div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">5</div><div class="art-title">规则堆积的闭环</div></div>
+    <ol class="steps">
+      <li>政策规则只增不减，从不被简化。</li>
+      <li>政府把系统外包给顾问公司。</li>
+      <li>政府员工无法理解整个系统。</li>
+      <li>自动化之后，系统变成一台低效率、臃肿的怪物。</li>
+      <li>政府对顾问公司更加依赖。</li>
+      <li>规则继续堆积。闭环继续转。</li>
+    </ol>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">6</div><div class="art-title">缺失的那一层</div></div>
+    <p>流程是：采购 → 实施 → 上线。</p>
+    <p>但在“上线”与“公共结果”之间，有一层是缺失的：</p>
+    <div class="flow">
+      <div class="flow-n"><div class="flow-t">采购</div></div>
+      <div class="flow-a">→</div>
+      <div class="flow-n"><div class="flow-t">实施</div></div>
+      <div class="flow-a">→</div>
+      <div class="flow-n"><div class="flow-t">上线</div></div>
+      <div class="flow-a">→</div>
+      <div class="flow-n miss"><div class="flow-t">结果验证<br>（缺失）</div></div>
+      <div class="flow-a">→</div>
+      <div class="flow-n"><div class="flow-t">公共结果</div></div>
     </div>
+    <p>没有任何角色被明确指派，去独立验证结果是否真的改善了。</p>
+    <p><strong>这就是缺失层。而 95 分，正是在这里烧掉的。</strong></p>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">7</div><div class="art-title">为什么缺失层填不上</div></div>
+    <p>缺失层填不上，不是因为没人想到，而是有一个自我保护的机制在阻止它：</p>
+    <ul class="plain">
+      <li><strong>采购黑洞：</strong>系统太复杂，没有人能评估价格是否合理。合同范围无法清楚界定。每一次修改、升级、维护，都变成一份新合同、一个新黑洞。</li>
+      <li><strong>缺乏独立第三方：</strong>谁来验证交付结果？政府员工不懂系统。其他顾问公司有利害冲突。于是“交付到底有没有发生”变成一个无法验证的问题。</li>
+      <li><strong>旋转门：</strong>政府信息官员退休或离职后进入顾问公司。顾问公司的员工进入政府信息部门。同一批人在两个位置之间来回。采购决策、合同设计、验收标准，都可能受这扇旋转门影响。舞弊不需要现金交易——只需要关系和默契。</li>
+      <li><strong>治理权力的私有化：</strong>政府不再理解自己的系统。不再控制自己的采购。不再能够验证自己的交付。治理权力实质上被外包给顾问公司——而这些公司既不受民主问责，也不受公共监督。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="p4-cn">
+  <div class="part-head"><div class="part-label">第四部分</div><div class="part-title">从诊断到消除——AI 与交付系统</div></div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">8</div><div class="art-title">破碎的交付系统</div></div>
+    <p>传统社会保障系统，运作在“分项申请”的模式上。育儿补贴、养老补贴、医疗救助、教育补助、住房保障——各自独立，各自申请，各自审批。</p>
+    <p>这套系统行政上可行，但效率上是一场灾难。它制造出大量“符合资格却未被服务”的人口，并消耗庞大的行政资源。<strong>这些流程的重量，系统性地落在最弱势的人身上。</strong></p>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">9</div><div class="art-title">适应成本的三种形态</div></div>
+    <p>当系统不主动适应人，成本就由个人承担。这个成本有三种形态：</p>
+    <div class="grid3">
+      <div class="card"><div class="card-h">形态一</div><div class="card-t">信息成本</div><p class="card-p">政策存在，但个人不知道。不知道政策存在的人，被排除在外。</p></div>
+      <div class="card"><div class="card-h">形态二</div><div class="card-t">程序成本</div><p class="card-p">政策存在，个人也知道，但流程太复杂。无法完成这些程序的人，被排除在外。</p></div>
+      <div class="card"><div class="card-h">形态三</div><div class="card-t">尊严成本</div><p class="card-p">个人必须证明自己“够穷”“够惨”“够无助”。不愿意承担这份尊严成本的人，被排除在外。</p></div>
+    </div>
+    <p>这三种适应，构成了流程的重量。而<strong>这个重量，系统性地落在最弱势的人身上</strong>。</p>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">10</div><div class="art-title">AI 的介入：从测量到消除</div></div>
+    <p>测量流程的重量是第一步。消除流程的重量是第二步。而 AI 让第二步成为可能。</p>
+    <ol class="steps">
+      <li><strong>识别成本 → 自动识别。</strong>传统系统要求个人自行申报。AI 可以整合多源数据——税务记录、社保记录、医疗记录、财产记录、消费记录——自动识别个人状况。</li>
+      <li><strong>申请成本 → 免申即办。</strong>AI 可以用数据比对替代纸本证明。个人不必填表，系统自动完成。</li>
+      <li><strong>审批成本 → 自动触发。</strong>AI 可以按预设规则自动判定资格，自动触发拨付。人工审核从“必经步骤”转为“异常处理”。</li>
+      <li><strong>拨付成本 → 直达账户。</strong>数字支付基础设施可以实现从财政系统到个人账户的直接交付。中间层被技术压缩。</li>
+      <li><strong>调整成本 → 动态给付。</strong>AI 可以持续监测个人状况变化，自动调整补助金额与组合。</li>
+    </ol>
+    <p>这五步，构成一个<strong>“无摩擦交付”</strong>的闭环。</p>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">11</div><div class="art-title">中国的实践：从“人找政策”到“政策找人”</div></div>
+    <div class="grid3">
+      <div class="card"><div class="card-h">案例一</div><div class="card-t">山东肥城</div><p class="card-p">医疗救助的自动触发。一名低收入家庭成员因白血病住院。医保信息平台实时获取并比对了她的参保记录、医疗费用与低收入身份。系统自动识别她符合救助资格。她不需要申请，不需要跑腿；系统完成实时结算与拨付，款项直接到账。</p></div>
+      <div class="card"><div class="card-h">案例二</div><div class="card-t">长三角</div><p class="card-p">“政策找人”。上海、江苏、浙江、安徽协同立法，要求“免申即享”——从“人找政策”升级为“政策找人”。</p></div>
+      <div class="card"><div class="card-h">案例三</div><div class="card-t">数字人民币</div><p class="card-p">数字人民币的智能合约能力。数字人民币不是支付工具，而是分配系统。它具备设定条件、定向拨付、全程溯源的能力。</p></div>
+    </div>
+    <p>这些实践的共同特征是：<strong>个人什么都没做，系统完成了全部工作。</strong></p>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">12</div><div class="art-title">为什么只有中国具备条件</div></div>
+    <div class="grid3">
+      <div class="card"><div class="card-h">美国</div><p class="card-p">没有统一身份系统，没有数字公共支付基础设施，土地价值被私人捕获，医疗与住房是商品。</p></div>
+      <div class="card"><div class="card-h">欧洲</div><p class="card-p">有相对完善的社会保障体系，但土地价值被私人捕获，财政基础薄弱。数字支付基础设施碎片化，跨境协调困难。</p></div>
+      <div class="card"><div class="card-h">全球南方</div><p class="card-p">具有数字支付的后发优势，但土地价值被私人捕获，基本生活需求依赖进口，财政基础薄弱。</p></div>
+    </div>
+    <p>中国是唯一同时具备“财政基础通道 + 价格控制能力 + 交付基础设施 + 跨周期治理能力”的大型经济体。</p>
+    <p><strong>这不是制度优越性的主张。这是结构条件的陈述。</strong></p>
+  </div>
+</section>
+
+<section id="p5-cn">
+  <div class="part-head"><div class="part-label">第五部分</div><div class="part-title">砍浪费的最优解——UBI</div></div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">13</div><div class="art-title">为什么 UBI 是砍浪费的极致</div></div>
+    <p>传统福利的重量，来自资格验证——验证谁符合、谁真的需要、谁没有作弊。每多一层验证，就多一分 Pd 与 Cf，就多烧一点钱。</p>
+    <p>UBI 的逻辑是：<strong>不验证，直接发。</strong>没有资格验证，就没有多层审核。没有多层审核，就不会烧掉那 95 分。</p>
+    <p>UBI 的砍浪费，不只是减少流程——它是取消一整套权力结构。没有复杂的系统设计。没有外包给顾问公司。没有采购黑洞。没有旋转门。不需要独立第三方验证（因为没有复杂交付链）。</p>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">14</div><div class="art-title">但 UBI 需要稳定的财源</div></div>
+    <p>UBI 要持续，就需要一个稳定的财源。</p>
+    <ul class="plain">
+      <li><strong>所得税：</strong>资本会跑。</li>
+      <li><strong>消费税：</strong>累退，压垮穷人。</li>
+      <li><strong>财富税：</strong>资产会藏。</li>
+      <li><strong>碳税：</strong>产业会移。</li>
+    </ul>
+    <p>每一种税基都可以被搬走、藏起来、或逃掉。这才是 UBI 的结构性障碍——不是“有没有钱”，而是<strong>“钱能不能被可靠地收到”</strong>。</p>
+  </div>
+</section>
+
+<section id="p6-cn">
+  <div class="part-head"><div class="part-label">第六部分</div><div class="part-title">找收入——土地价值的公共捕获</div></div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">15</div><div class="art-title">为什么只有土地价值逃不掉</div></div>
+    <ul class="plain">
+      <li>土地搬不走。</li>
+      <li>增值无法归零。</li>
+      <li>税基藏不住。</li>
+    </ul>
+    <p><strong>这是所有生产要素中，唯一一个跨国资本逃不掉的税基。</strong></p>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">16</div><div class="art-title">没有土地价值的公共捕获，UBI 就是空的</div></div>
+    <p>没有土地价值的公共捕获，UBI 就没有稳定财源。没有稳定财源，UBI 就只是一次性的现金转移，不是可持续的制度。<strong>一个无法持续的 UBI，就算发出去了，也是空的。</strong></p>
+  </div>
+</section>
+
+<section id="p7-cn">
+  <div class="part-head"><div class="part-label">第七部分</div><div class="part-title">从砍浪费到正当性</div></div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">17</div><div class="art-title">正当性判准</div></div>
+    <p>如果一个系统把 95% 的资源烧在流程里，只有 5% 交到人民手上，它就已经失去了统治的正当性。为什么？因为那 95 分，被转移给了没有声音的人。</p>
+    <div class="pull"><div class="pull-q">成本，不得转嫁给没有声音的弱势者。</div><div class="pull-s">正当性判准</div></div>
+    <div class="pull"><div class="pull-q">“一个消耗自己人民的政府，已经失去了统治的正当性。”</div><div class="pull-s">第一原理 · GL 框架</div></div>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">18</div><div class="art-title">跨域诊断</div></div>
+    <p>同一副诊断透镜，被用在财政、教育、医疗、住房、就业、环境、养老政策上。每一个领域，都出现同一种失败：</p>
+    <table class="tbl">
+      <thead><tr><th>领域</th><th>同一种失败</th></tr></thead>
+      <tbody>
+        <tr><td>财政</td><td>税收到了，但公共服务交不出去。</td></tr>
+        <tr><td>教育</td><td>学校盖了，但毕业生找不到有尊严的工作。</td></tr>
+        <tr><td>医疗</td><td>医院有了，但人民看不起病。</td></tr>
+        <tr><td>住房</td><td>房子盖了，但人民住不起。</td></tr>
+        <tr><td>就业</td><td>工作创造了，但劳动者换不到有尊严的生活。</td></tr>
+        <tr><td>环境</td><td>法规写了，但污染照样发生。</td></tr>
+        <tr><td>养老</td><td>政策公布了，但生育率继续下滑。</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">19</div><div class="art-title">共同的结构根源</div></div>
+    <p>这些失败的共同根源是什么？</p>
+    <p><strong>土地价值被私人捕获，税基被跨国资本掏空。</strong></p>
+    <p>政府没有足够的财政资源去保护弱势者。因为交付系统资金不足，于是累积出结构性摩擦。成本被转嫁给没有声音的人。</p>
+  </div>
+</section>
+
+<section id="p8-cn">
+  <div class="part-head"><div class="part-label">第八部分</div><div class="part-title">框架的立场</div></div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">20</div><div class="art-title">GL 框架的双重定位</div></div>
+    <ul class="plain">
+      <li>它是一把<strong>砍浪费的工具</strong>：量化流程重量，找出被烧掉的 95 分。</li>
+      <li>它是一套<strong>正当性诊断</strong>：判断一个治理系统是否值得信任。</li>
+      <li>它的判准：成本不得转嫁给没有声音的弱势者。</li>
+      <li>它的结论：<strong>土地价值的公共捕获，是一切治理正当性的财政基础。</strong></li>
+    </ul>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">21</div><div class="art-title">独立 · 立场</div></div>
+    <div class="stance"><div class="stance-line">没有赞助 · <b>没有老板</b> · 没有客户 · <b>没有负债</b> · 没有牵挂</div></div>
+    <p>没有广告。没有董事会。没有评审委员会。没有需要处理的利益冲突。没有需要讨好的人。没有需要募款的对象。</p>
+    <p>只有一条规则：<strong>数据说话。</strong></p>
+    <div class="pull"><div class="pull-q">“如果你的系统把价值还给人民，我们照写。如果你的系统把成本转给弱势者，我们也照写。”</div><div class="pull-s">唯一的规则</div></div>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">22</div><div class="art-title">结论</div></div>
+    <p>GL 框架从一个算术事实开始：1 元进去，5 分出来。</p>
+    <p>砍浪费的极致是 UBI。但没有土地价值的公共捕获，UBI 就算发出去了，也是空的。</p>
+    <p>这条推理链，把 GL 框架从一把砍浪费的工具，升级为一套普世的治理正当性诊断框架。</p>
+    <p>它的起点不是政治立场，而是一个问题：</p>
+    <p><strong>在现行制度下，人民真实的负担，是逐年减轻还是逐年加重？而那些负担，是否正被转嫁给没有声音的人？</strong></p>
+    <div class="pull"><div class="pull-q">“一个消耗自己人民的政府，已经失去了统治的正当性。”</div><div class="pull-s">第一原理 · GL 框架</div></div>
+    <p>它指向一个结构事实：<strong>土地价值的公共捕获，是一切治理正当性的财政基础。</strong></p>
+  </div>
+</section>
+</div>
+<footer>
+  <div class="foot-cta">
+    <a class="btn-p" href="gl-demo.html?lang=cn">启动诊断引擎 →</a>
+    <a class="btn-g" href="gl-demo.html?lang=cn#cases">看四州基准</a>
+  </div>
+  <div class="foot-brand"><span>徐萍 · 治理正当性框架创建者</span><span>GFI Flow Intelligence · gfiintel.com</span></div>
+</footer>
 </div>
 
-<!-- ==================== 簡體中文版 ==================== -->
-<div class="lb" data-lang="cn">
-    <div class="page-header">
-        <div class="badge dual">治理正当性框架 · 起源文档</div>
-        <div class="title">GL 框架的起源</div>
-        <div class="subtitle">先节流，再开源</div>
-        <div class="meta">徐萍 · GFI Flow Intelligence · 2026</div>
+<!-- ══════════════ ESPAÑOL ══════════════ -->
+<div class="lang lang-es" data-lang="es">
+<div class="hero">
+  <div class="hero-eyebrow">Marco GL · Documento de Origen</div>
+  <h1>El origen del Marco GL</h1>
+  <div class="hero-sub">Primero recortar el desperdicio, luego buscar ingresos</div>
+  <div class="hero-meta"><span>Ping Xu</span> · GFI Flow Intelligence · <span>2026</span></div>
+</div>
+<div class="page">
+<section id="prologue-es">
+  <div class="part-head"><div class="part-label">Prólogo</div><div class="part-title">Una analogía simple</div></div>
+  <p>Cuando un cliente está en dificultades financieras, el orden correcto es: <strong>primero recortar el desperdicio, luego buscar ingresos</strong>.</p>
+  <p>Primero, mirar a dónde va el dinero. Encontrar el desperdicio, la duplicación, los agujeros negros. Recortar el gasto innecesario. Antes de buscar nuevos ingresos, proteger lo que ya se tiene.</p>
+  <p>Solo después de recortar el desperdicio, si aún no alcanza, se debe buscar nuevo ingreso. El ingreso no es el primer paso — porque si se encuentra dinero nuevo mientras el desperdicio continúa, el dinero nuevo también se quema.</p>
+  <p><strong>Primero detener la hemorragia. Después transfundir.</strong></p>
+  <p>Este orden es el orden del Marco GL. Este documento es el despliegue completo de ese orden.</p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">Contenido</div><div class="part-title">Ocho partes</div></div>
+  <div class="toc-grid">
+    <a class="toc-item" href="#p1-es"><div class="toc-p">Parte Uno</div><div class="toc-t">Gobernar es asignar recursos</div><div class="toc-r">§1–2</div></a>
+    <a class="toc-item" href="#p2-es"><div class="toc-p">Parte Dos</div><div class="toc-t">Recortar el desperdicio — el punto de partida</div><div class="toc-r">§3–4</div></a>
+    <a class="toc-item" href="#p3-es"><div class="toc-p">Parte Tres</div><div class="toc-t">La estructura oculta</div><div class="toc-r">§5–7</div></a>
+    <a class="toc-item" href="#p4-es"><div class="toc-p">Parte Cuatro</div><div class="toc-t">Del diagnóstico a la eliminación</div><div class="toc-r">§8–12</div></a>
+    <a class="toc-item" href="#p5-es"><div class="toc-p">Parte Cinco</div><div class="toc-t">La UBI, el recorte óptimo</div><div class="toc-r">§13–14</div></a>
+    <a class="toc-item" href="#p6-es"><div class="toc-p">Parte Seis</div><div class="toc-t">Buscar ingresos — el valor del suelo</div><div class="toc-r">§15–16</div></a>
+    <a class="toc-item" href="#p7-es"><div class="toc-p">Parte Siete</div><div class="toc-t">Del recorte a la legitimidad</div><div class="toc-r">§17–19</div></a>
+    <a class="toc-item" href="#p8-es"><div class="toc-p">Parte Ocho</div><div class="toc-t">La posición del marco</div><div class="toc-r">§20–22</div></a>
+  </div>
+</section>
+
+<section id="p1-es">
+  <div class="part-head"><div class="part-label">Parte Uno</div><div class="part-title">Gobernar es asignar recursos</div></div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">1</div><div class="art-title">Las tres cosas que hace todo gobierno</div></div>
+    <p>Todo gobierno hace solo tres cosas:</p>
+    <ul class="plain">
+      <li>Recaudar recursos (impuestos, renta del suelo, retorno del capital estatal).</li>
+      <li>Asignar recursos (bienestar, educación, salud, vivienda, infraestructura, defensa).</li>
+      <li>Verificar resultados (¿el dinero gastado benefició realmente a la gente?).</li>
+    </ul>
+    <p>La mayoría de los gobiernos no tiene problemas con el primer paso ni con el segundo. Tiene problemas con el tercero. <strong>La capa que verifica resultados es la capa faltante.</strong></p>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">2</div><div class="art-title">Los tres agujeros negros del desperdicio</div></div>
+    <div class="grid3">
+      <div class="card"><div class="card-h">Agujero Uno</div><div class="card-t">Externalización a consultoras</div><p class="card-p">El sistema es demasiado complejo para que el gobierno lo digiera internamente, así que se externaliza a consultoras. Las consultoras diseñan el sistema; los funcionarios son entrenados para operar solo una pequeña parte. Nadie entiende el sistema completo. Cualquier modificación exige contratar consultoras otra vez. Los recursos fluyen hacia las consultoras, pero el gobierno pierde el control de su propio sistema.</p></div>
+      <div class="card"><div class="card-h">Agujero Dos</div><div class="card-t">Compra sin verificación de entrega</div><p class="card-p">Se firma el contrato, se desembolsa el dinero, el sistema entra en operación. Pero nadie pregunta: ¿este sistema mejoró algo realmente? No hay un tercero independiente que verifique el resultado. Los recursos fluyen hacia el acto de “entrar en operación”, no hacia el resultado de “mejorar”.</p></div>
+      <div class="card"><div class="card-h">Agujero Tres</div><div class="card-t">Acumulación de reglas</div><p class="card-p">Cada gobierno, cada departamento, cada crisis agrega reglas nuevas. Casi nadie elimina las viejas. Reglas viejas y nuevas coexisten, chocan, se superponen y se anulan unas a otras. Los recursos se consumen en “cumplir reglas”, no en “resolver problemas”.</p></div>
     </div>
-
-    <div class="content">
-
-        <div class="part-label">引子 · 一个简单的比喻</div>
-        <p>当一个客户陷入财务困境，正确的顺序是：<strong>先节流，再开源。</strong></p>
-        <p>先看钱花到哪里去了。找出浪费、重复、黑洞。把不必要的支出砍掉。<strong>在开源之前，先把已经有的钱守住。</strong></p>
-        <p>节流之后，如果仍然不够，才去寻找新的收入来源。开源不是第一步，因为如果一边开源、一边浪费，新的收入也会被浪费掉。</p>
-        <p><strong>先止血，再输血。</strong></p>
-        <p>这个顺序，正是 GL 框架的顺序。这份文档，就是这个顺序的完整展开。</p>
-
-        <div class="part-label">第一部分 · 治理就是资源分配</div>
-
-        <h2>一、治理只做三件事</h2>
-        <p>任何政府，本质上只做三件事：</p>
-        <ol>
-            <li><strong>收资源</strong>（税收、土地出让、国有资本收益）。</li>
-            <li><strong>分资源</strong>（社福、教育、医疗、住房、基建、国防）。</li>
-            <li><strong>验结果</strong>（钱花了，人民有没有受益？）。</li>
-        </ol>
-        <p>大部分政府的问题，不在第一步，也不在第二步，而在<span class="highlight">第三步</span>。验结果的那一层，是缺失的。</p>
-
-        <h2>二、资源浪费的三大黑洞</h2>
-
-        <div class="layer-card">
-            <div class="layer-label">黑洞一 · 顾问公司外包</div>
-            <p>系统太复杂，政府内部无法消化，外包给顾问公司。顾问公司设计系统，政府雇员只被训练操作一小部分。没有人理解整个系统，任何修改都必须再找顾问公司。<strong>资源流向顾问公司，但政府失去了对自己系统的控制权。</strong></p>
-        </div>
-
-        <div class="layer-card">
-            <div class="layer-label">黑洞二 · 采购不问交付结果</div>
-            <p>合约签了，钱拨了，系统上线了。但没有人问：这个系统到底改善了什么？没有独立第三方验证交付成果。<strong>资源流向了「上线」这个动作，而不是「改善」这个结果。</strong></p>
-        </div>
-
-        <div class="layer-card">
-            <div class="layer-label">黑洞三 · 规则叠加</div>
-            <p>每一届政府、每一个部门、每一次危机，都会新增规则。几乎没有人会删除旧规则。旧规则与新规则并存，互相冲突、互相重叠、互相抵消。<strong>资源被消耗在「遵守规则」上，而不是「解决问题」上。</strong></p>
-        </div>
-
-        <p><strong>这三个黑洞的共同特征：资源流向了「过程」，而不是「结果」。</strong>而人民有没有受益，没有人问。</p>
-
-        <div class="part-label">第二部分 · 节流（GL 框架的起点）</div>
-
-        <h2>三、一个算术事实</h2>
-        <p>治理正当性框架不是一开始就作为一套宏大的治理理论出现的。它始于一个简单、无法否认的算术事实：</p>
-
-        <div class="arithmetic-box">
-            <div class="big">1 元 → 5 分钱</div>
-            <div class="small">交付流程的重量</div>
-        </div>
-
-        <p>政府投入 1 元社会福利预算，经过重重官僚程序，真正到达人民手中的只有 5 分钱。<span class="highlight">其余 95 分钱，在整个流程里烧完了。</span></p>
-        <p>这不是贪污，不是浪费。这是<strong>流程本身的重量</strong>。</p>
-
-        <h2>四、量化这个重量</h2>
-        <p>为了诊断这个重量，四个参数被发展出来：</p>
-
-        <div class="formula-block">
-            GL = ( Fs × Vn ) ÷ ( Pd × Cf )
-        </div>
-
-        <ul>
-            <li><strong>Fs（流程成功率）</strong>：有多少人真正完成了流程、拿到了钱？</li>
-            <li><strong>Vn（策略价值）</strong>：这笔钱对受助者的生活实际贡献了多少？</li>
-            <li><strong>Pd（时间负担）</strong>：人民为了拿到钱，花了多少时间？</li>
-            <li><strong>Cf（结构性摩擦）</strong>：流程中有多少层级、多少规则、多少交接？</li>
-        </ul>
-
-        <p>当 Pd 和 Cf 极高时，GL 值极低。<strong>这就是「1 元投入、5 分钱交付」的数学表达。</strong></p>
-        <p>四个参数后来扩展为八个：等待、重复、崩溃、信息不对称、心理成本、机会成本、转移路径、闭环程度。</p>
-
-        <div class="part-label">第三部分 · 隐藏的结构：为什么 95 分钱会烧掉</div>
-
-        <h2>五、规则叠加的闭环</h2>
-        <ol>
-            <li>政策规则只增无法精简。</li>
-            <li>政府将系统外包给顾问公司。</li>
-            <li>政府雇员无从理解整个系统。</li>
-            <li>自动化后成为低效庞然怪物。</li>
-            <li>必须更依赖顾问公司。</li>
-            <li>规则继续叠加，循环继续。</li>
-        </ol>
-
-        <h2>六、缺失层</h2>
-        <p>流程是：<strong>采购 → 执行 → 上线。</strong></p>
-        <p>但在「上线」与「公共成果」之间，有一个缺失的层：</p>
-
-        <div class="highlight-box">
-            <p><strong>部署后的成果验证（Post-deployment Outcome Verification）</strong></p>
-            <p>没有明确的角色，负责独立验证成果是否真的改善了。</p>
-        </div>
-
-        <p>这就是缺失层。而这正是 95 分钱烧掉的地方。</p>
-
-        <h2>七、为什么缺失层补不上</h2>
-        <p>缺失层之所以补不上，不是因为没有人想到，而是因为一个自我保护的結構阻止了它：</p>
-        <ul>
-            <li><strong>采购黑洞</strong>：系统太复杂，没有人能评估报价是否合理。合约范围无法清楚界定。每一次修改、升级、维护，都是新的合约、新的黑洞。</li>
-            <li><strong>缺乏独立第三方</strong>：谁来检查交付成果？政府雇员不懂系统。其他顾问公司有利益冲突。于是「有没有交付」变成一个无法验证的问题。</li>
-            <li><strong>旋转门</strong>：政府 IT 部门的官员，退休或离职后进入顾问公司。顾问公司的员工，进入政府 IT 部门任职。同一个人在兩個位置之间来回。采购决策、合约设计、验收标准，都可能被这条旋转门影响。<strong>舞弊不需要现金交易，它只需要人脉与默契。</strong></li>
-            <li><strong>治理权力私有化</strong>：政府不再理解自己的系统。政府不再控制自己的采购。政府不再能验证自己的交付。<strong>治理权力，实质上被外包给了顾问公司</strong>——而顾问公司不受民主问责，不受公共监督。</li>
-        </ul>
-
-        <div class="part-label">第四部分 · 从诊断到消除（AI 与交付系统）</div>
-
-        <h2>八、碎片化的交付系统</h2>
-        <p>传统的社会保障体系，以「分项目申请」为主要模式。育儿补贴、养老补贴、医疗救助、教育补助、住房保障——各自独立，各自申请，各自审批。</p>
-        <p>这套体系在行政上可行，但在效率上灾难。它产生了大量「应享未享」的人群，也消耗了大量行政资源。而这些流程的重量，系统性地压在最脆弱的人身上。</p>
-
-        <h2>九、三种将就的代价</h2>
-        <p>当制度没有主动适应人时，代价就由个人承担。这种代价，有三种形式：</p>
-        <ul>
-            <li><strong>信息的将就</strong>：政策存在，但个人不知道。那些不知道政策存在的人，就被排除在外。</li>
-            <li><strong>程序的将就</strong>：政策存在，个人也知道，但流程太复杂。那些无力完成这些程序的人，就被排除在外。</li>
-            <li><strong>尊严的将就</strong>：个人必须证明自己「足够穷」、「足够困难」、「足够无助」。那些不愿意承受这种尊严成本的人，就被排除在外。</li>
-        </ul>
-        <p><strong>这三种将就，构成了流程的重量。而这个重量，系统性地压在最脆弱的人身上。</strong></p>
-
-        <h2>十、AI 的介入：从测量到消除</h2>
-        <p>测量流程的重量，是第一步。消除流程的重量，是第二步。而 AI 的介入，让第二步变得可能。</p>
-
-        <p><strong>第一，识别成本 → 自动识别。</strong>传统体系要求个人主动申报。AI 可以整合多源数据——税务记录、社保记录、医疗记录、房产记录、消费记录——自动识别个人状况。</p>
-
-        <p><strong>第二，申请成本 → 免申办。</strong>AI 可以通过数据比对，替代纸质证明。个人不需要填写表格，系统自动完成。</p>
-
-        <p><strong>第三，审批成本 → 自动触发。</strong>AI 可以根据预设规则，自动判断是否符合条件，自动触发发放流程。人工审核从「必经环节」变成「例外处理」。</p>
-
-        <p><strong>第四，发放成本 → 直达账户。</strong>数字支付基础设施可以实现从财政系统到个人账户的直达。中间层级被技术压缩。</p>
-
-        <p><strong>第五，调整成本 → 动态交付。</strong>AI 可以持续监测个人状况变化，自动调整补助金额与组合。</p>
-
-        <p><strong>这五个环节，构成了一个「无摩擦交付」的闭环。</strong></p>
-
-        <h2>十一、中国实践：从「人找政策」到「政策找人」</h2>
-
-        <p><strong>案例一：山东肥城的医疗救助自动触发。</strong>一位低保户患白血病住院。医保信息平台实时获取并比对了她的参保记录、诊疗费用、低保身份等信息，系统自动识别她符合救助条件。她出院时无需申请、无需跑腿，系统完成了实时结算与救助拨付，资金直接抵达账户。</p>
-
-        <p><strong>案例二：长三角的「政策找人」。</strong>上海、江苏、浙江、安徽三省一市通过协同立法，要求「政策服务免申办」——从「人找政策」升级为「政策找人」。</p>
-
-        <p><strong>案例三：数字人民币的条件触发能力。</strong>数字人民币不是支付工具，是分配系统。它具备条件触发、定向发放、全程可追溯的能力。</p>
-
-        <p>这些实践的共同点是：<strong>个人没有做任何事，系统完成了全部工作。</strong></p>
-
-        <h2>十二、为什么中国是唯一具备条件的国家</h2>
-
-        <p><strong>美国</strong>：没有统一身份系统，没有数字公共支付基础设施，土地增值被私人捕获，医疗与住房是商品。</p>
-
-        <p><strong>欧洲</strong>：有较好的社保体系，但土地增值被私人捕获，财政基础不牢。数字支付基础设施碎片化，跨国协调困难。</p>
-
-        <p><strong>全球南方</strong>：有数字支付的后发优势，但土地增值被私人捕获，基本生活需求依赖进口，财政基础薄弱。</p>
-
-        <p><strong>中国是唯一一个同时具备「财政基础通道 + 物价控制能力 + 交付基础设施 + 跨周期治理能力」的经济体。</strong></p>
-
-        <p>这不是制度优越性的宣称。这是结构条件的陈述。</p>
-
-        <div class="part-label">第五部分 · 节流的最优解（UBI）</div>
-
-        <h2>十三、为什么 UBI 是节流的极致</h2>
-        <p>传统社福的流程重量，来自资格审查——审查谁符合资格、谁真的需要、谁没有骗人。每一层审查，都增加 Pd 和 Cf，都烧掉更多钱。</p>
-        <p>UBI 的逻辑：<strong>不审查，直接发。</strong>没有资格审查，就没有多层审核。没有多层审核，就没有 95 分钱的烧毁。</p>
-
-        <div class="highlight-box">
-            <p><strong>UBI 的节流，不只是减少流程，而是取消整个权力结构。</strong></p>
-            <p>不需要复杂的系统设计。不需要外包给顾问公司。不需要采购黑洞。不需要旋转门。不需要独立第三方检视（因为没有复杂的交付链）。</p>
-        </div>
-
-        <h2>十四、但 UBI 需要稳定的财政来源</h2>
-        <p>UBI 要持续发放，就需要稳定的财政来源。</p>
-        <ul>
-            <li>所得税：资本会逃。</li>
-            <li>消费税：累退性压垮穷人。</li>
-            <li>财富税：资产会隐藏。</li>
-            <li>碳税：产业会外移。</li>
-        </ul>
-        <p><strong>每一种税基，都可以被移动、被隐藏、被逃避。</strong>这就是 UBI 的结构性障碍——不是「有没有钱」，而是「钱能不能被稳定地收上来」。</p>
-
-        <div class="part-label">第六部分 · 开源（土地增值公共捕获）</div>
-
-        <h2>十五、为什么只有土地增值无法逃避</h2>
-        <ul>
-            <li>土地不能移动。</li>
-            <li>增值无法归零。</li>
-            <li>税基无法隐藏。</li>
-        </ul>
-        <p>这是所有生产要素中，唯一无法被跨国资本逃避的税基。</p>
-
-        <h2>十六、没有土地增值公共捕获，UBI 发放也枉然</h2>
-        <p>没有土地增值公共捕获，UBI 就没有稳定的财政来源。没有稳定的财政来源，UBI 就只是一次性的现金发放，无法持续。<strong>无法持续的 UBI，发了也枉然。</strong></p>
-
-        <div class="part-label">第七部分 · 从节流到正当性</div>
-
-        <h2>十七、正当性判准</h2>
-        <p>如果一个系统把 95% 的资源烧在流程里，只让 5% 到达人民手中，它已经失去了统治的正当性。为什么？因为这 95 分钱，被转嫁给了没有声音的人。</p>
-
-        <div class="highlight-box dual-box">
-            <p><strong>成本不得转嫁给没有声音的脆弱者。</strong></p>
-            <p>— 正当性判准</p>
-        </div>
-
-        <div class="principle-box">
-            <p>「一个消耗自己公民的政府，已经失去了统治的正当性。」</p>
-            <div class="attribution">— 第一原则 · 治理正当性框架</div>
-        </div>
-
-        <h2>十八、跨领域诊断</h2>
-        <p>同样的诊断视角，被应用到财政、教育、医疗、住房、就业、环境、高龄化政策。在每一个领域，同样的失灵出现：</p>
-        <ul>
-            <li>财政：钱收上来了，公共服务无法交付。</li>
-            <li>教育：学校盖了，毕业生找不到有尊严的工作。</li>
-            <li>医疗：医院有了，人民负担不起。</li>
-            <li>住房：房子盖了，人民住不起。</li>
-            <li>就业：工作有了，收入没有尊严。</li>
-            <li>环境：法规写了，污染继续。</li>
-            <li>高龄化：政策宣布了，生育率继续下降。</li>
-        </ul>
-
-        <h2>十九、共同的结构性根源</h2>
-        <p>这些失灵的 common 根源是什么？</p>
-
-        <div class="highlight-box">
-            <p><strong>土地增值被私人捕获，税基被跨国资本掏空。</strong></p>
-            <p>政府缺乏财政资源来保护脆弱者。而因为交付系统资金不足，它们累积结构性摩擦。成本被转嫁给那些没有声音的人。</p>
-        </div>
-
-        <div class="part-label">第八部分 · 框架的定位</div>
-
-        <h2>二十、GL 框架的双重定位</h2>
-        <ul>
-            <li>它是<strong>节流工具</strong>：量化流程重量，找出被烧掉的 95 分钱。</li>
-            <li>它是<strong>正当性诊断工具</strong>：判断一个治理系统能不能被信任。</li>
-        </ul>
-        <p>它的判准：成本不得转嫁给没有声音的脆弱者。</p>
-        <p>它的结论：<span class="highlight">土地增值被公共捕获，是所有治理正当性的财政基础。</span></p>
-
-        <h2>二十一、独立 · 立场</h2>
-
-        <div class="highlight-box dual-box">
-            <p><strong>没有金主 · 没有上司 · 没有客户 · 没有债务 · 没有依附者</strong></p>
-            <p>没有广告主。没有董事会。没有审查委员会。没有利益冲突要管理。没有人要讨好。没有人要募款。</p>
-            <p><strong>只有一条规则：数据说话。</strong></p>
-            <p>「如果你的系统把价值还给人民，我们就写下来。如果你的系统把成本转嫁给脆弱者，我们也写下来。」</p>
-        </div>
-
-        <h2>二十二、结论</h2>
-        <p>治理正当性框架始于一个算术事实：<strong>1 元投入，5 分钱交付。</strong></p>
-        <p>节流的极致是 UBI。但没有土地增值公共捕获，UBI 发放也枉然。</p>
-        <p>这条推演，让 GL 框架从节流工具升级为普遍治理正当性诊断框架。</p>
-        <p>它不是从一个政治立场开始的。它是从一个问题开始的：</p>
-
-        <div class="highlight-box dual-box">
-            <p><strong>在现有制度下，人民的真实负担是逐年降低，还是逐年升高？而这些负担，是否被转嫁给了那些没有声音的人？</strong></p>
-        </div>
-
-        <div class="principle-box">
-            <p>「一个消耗自己公民的政府，已经失去了统治的正当性。」</p>
-            <div class="attribution">— 第一原则 · 治理正当性框架</div>
-        </div>
-
-        <p>它指向一个结构性事实：<span class="highlight">土地增值被公共捕获，是所有治理正当性的财政基础。</span></p>
-
-        <div class="signature">
-            徐萍
-            <span class="title">治理正当性框架发明人 · GFI Flow Intelligence</span>
-        </div>
+    <p>Estos tres agujeros comparten un rasgo: <strong>los recursos fluyen hacia el proceso, no hacia el resultado</strong>. Y nadie pregunta si la gente realmente se benefició.</p>
+  </div>
+</section>
+
+<section id="p2-es">
+  <div class="part-head"><div class="part-label">Parte Dos</div><div class="part-title">Recortar el desperdicio — el punto de partida del Marco GL</div></div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">3</div><div class="art-title">Un hecho aritmético</div></div>
+    <p>El Marco GL no nació como una gran teoría de la gobernanza. Nació de un hecho aritmético simple e innegable:</p>
+    <div class="bigfact"><div class="bigfact-num">1 yuan <span class="c">→</span> 5 centavos</div><div class="bigfact-label">El peso del proceso de entrega</div></div>
+    <p>Un gobierno invierte 1 unidad de presupuesto de bienestar social. Tras capas de proceso burocrático, solo 5 centavos llegan a la gente. Los otros 95 centavos se queman en el proceso.</p>
+    <p>Esto no es corrupción. No es desperdicio. <strong>Es el peso del proceso mismo.</strong></p>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">4</div><div class="art-title">Cuantificar el peso</div></div>
+    <p>Para diagnosticar ese peso se desarrollaron cuatro parámetros:</p>
+    <div class="formula">GL = ( <span class="num">Fs × Vn</span> ) ÷ ( <span class="den">Pd × Cf</span> )</div>
+    <ul class="plain">
+      <li><strong>Fs (Tasa de Éxito del Flujo):</strong> ¿cuántas personas completan realmente el proceso y reciben el beneficio?</li>
+      <li><strong>Vn (Valor Estratégico):</strong> ¿cuánto contribuye realmente ese beneficio a la vida del receptor?</li>
+      <li><strong>Pd (Duración del Proceso):</strong> ¿cuánto tiempo pasa la gente esperando, haciendo fila y volviendo a solicitar?</li>
+      <li><strong>Cf (Factor de Complejidad):</strong> ¿cuántas capas, reglas y traspasos tiene el proceso?</li>
+    </ul>
+    <p>Cuando Pd y Cf son extremadamente altos, el valor GL es extremadamente bajo. Esta es la expresión matemática de “1 yuan entra, 5 centavos salen”.</p>
+    <p>Los cuatro parámetros se ampliaron después a ocho: espera, repetición, colapso, asimetría de información, costo psicológico, costo de oportunidad, vía de transferencia y grado de cierre.</p>
+  </div>
+</section>
+
+<section id="p3-es">
+  <div class="part-head"><div class="part-label">Parte Tres</div><div class="part-title">La estructura oculta: por qué se queman los 95 centavos</div></div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">5</div><div class="art-title">El circuito cerrado de la acumulación de reglas</div></div>
+    <ol class="steps">
+      <li>Las reglas de política solo aumentan; nunca se simplifican.</li>
+      <li>El gobierno externaliza el sistema a consultoras.</li>
+      <li>Los funcionarios no pueden entender el sistema completo.</li>
+      <li>Tras la automatización, el sistema se vuelve un monstruo ineficiente e inflado.</li>
+      <li>El gobierno depende cada vez más de las consultoras.</li>
+      <li>Las reglas siguen acumulándose. El circuito continúa.</li>
+    </ol>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">6</div><div class="art-title">La capa faltante</div></div>
+    <p>El proceso es: Compra → Implementación → Entrada en operación.</p>
+    <p>Pero entre “entrada en operación” y “resultados públicos” hay una capa que falta:</p>
+    <div class="flow">
+      <div class="flow-n"><div class="flow-t">Compra</div></div>
+      <div class="flow-a">→</div>
+      <div class="flow-n"><div class="flow-t">Implementación</div></div>
+      <div class="flow-a">→</div>
+      <div class="flow-n"><div class="flow-t">Operación</div></div>
+      <div class="flow-a">→</div>
+      <div class="flow-n miss"><div class="flow-t">Verificación<br>de resultados<br>(faltante)</div></div>
+      <div class="flow-a">→</div>
+      <div class="flow-n"><div class="flow-t">Resultados<br>públicos</div></div>
     </div>
+    <p>Ningún rol definido es responsable de verificar de forma independiente si los resultados realmente mejoraron.</p>
+    <p><strong>Esta es la capa faltante. Y es exactamente donde se queman los 95 centavos.</strong></p>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">7</div><div class="art-title">Por qué la capa faltante no puede llenarse</div></div>
+    <p>La capa faltante no puede llenarse — no porque nadie lo haya pensado, sino porque una estructura autoprotectora lo impide:</p>
+    <ul class="plain">
+      <li><strong>Agujero negro de la compra:</strong> el sistema es demasiado complejo para que alguien evalúe si el precio es razonable. El alcance del contrato no puede definirse con claridad. Cada modificación, actualización y mantenimiento se convierte en un nuevo contrato, un nuevo agujero negro.</li>
+      <li><strong>Falta de un tercero independiente:</strong> ¿quién verifica el resultado de la entrega? Los funcionarios no entienden el sistema. Otras consultoras tienen conflictos de interés. Así, “si la entrega ocurrió” se vuelve una pregunta no verificable.</li>
+      <li><strong>Puerta giratoria:</strong> los cargos de informática del gobierno se jubilan o salen para unirse a consultoras. Empleados de consultoras entran en los departamentos de informática del gobierno. Las mismas personas van y vienen entre dos posiciones. Las decisiones de compra, el diseño de contratos y los criterios de aceptación pueden verse influidos por esta puerta giratoria. El fraude no requiere transacciones en efectivo — solo requiere relaciones y entendimiento tácito.</li>
+      <li><strong>Privatización del poder de gobernar:</strong> el gobierno ya no entiende su propio sistema. Ya no controla su propia compra. Ya no puede verificar su propia entrega. El poder de gobernar queda, en la práctica, externalizado a consultoras — que no están sujetas a rendición de cuentas democrática ni a supervisión pública.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="p4-es">
+  <div class="part-head"><div class="part-label">Parte Cuatro</div><div class="part-title">Del diagnóstico a la eliminación — la IA y el sistema de entrega</div></div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">8</div><div class="art-title">El sistema de entrega fragmentado</div></div>
+    <p>Los sistemas tradicionales de seguridad social operan con un modelo de “solicitud por programa separado”. Subsidios infantiles, subsidios de pensión, asistencia médica, ayudas educativas, garantías de vivienda — cada uno independiente, cada uno solicitado, cada uno aprobado.</p>
+    <p>El sistema es administrativamente viable pero desastrosamente ineficiente. Produce una gran población de “elegibles pero no atendidos” y consume enormes recursos administrativos. <strong>El peso de estos procesos recae sistemáticamente sobre los más vulnerables.</strong></p>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">9</div><div class="art-title">Tres formas del costo de adaptación</div></div>
+    <p>Cuando el sistema no se adapta activamente a las personas, el costo lo asume el individuo. Ese costo toma tres formas:</p>
+    <div class="grid3">
+      <div class="card"><div class="card-h">Forma Uno</div><div class="card-t">El costo de la información</div><p class="card-p">La política existe, pero el individuo no lo sabe. Quienes no saben que la política existe quedan excluidos.</p></div>
+      <div class="card"><div class="card-h">Forma Dos</div><div class="card-t">El costo del procedimiento</div><p class="card-p">La política existe y el individuo lo sabe, pero el proceso es demasiado complejo. Quienes no pueden completar esos trámites quedan excluidos.</p></div>
+      <div class="card"><div class="card-h">Forma Tres</div><div class="card-t">El costo de la dignidad</div><p class="card-p">El individuo debe probar que es “suficientemente pobre”, “suficientemente afectado”, “suficientemente indefenso”. Quienes no aceptan cargar ese costo de dignidad quedan excluidos.</p></div>
+    </div>
+    <p>Estas tres formas de adaptación constituyen el peso del proceso. Y <strong>ese peso recae sistemáticamente sobre los más vulnerables</strong>.</p>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">10</div><div class="art-title">La intervención de la IA: de medir a eliminar</div></div>
+    <p>Medir el peso del proceso es el primer paso. Eliminar el peso del proceso es el segundo. Y la IA hace posible el segundo.</p>
+    <ol class="steps">
+      <li><strong>Costo de identificación → identificación automática.</strong> El sistema tradicional exige que el individuo declare. La IA puede integrar datos de múltiples fuentes — registros fiscales, de seguridad social, médicos, de propiedad, de consumo — para identificar automáticamente la situación de cada persona.</li>
+      <li><strong>Costo de solicitud → tramitación sin solicitud.</strong> La IA puede reemplazar la prueba en papel por comparación de datos. El individuo no necesita llenar formularios; el sistema lo completa automáticamente.</li>
+      <li><strong>Costo de aprobación → activación automática.</strong> La IA puede determinar la elegibilidad según reglas predefinidas y activar el desembolso automáticamente. La revisión manual pasa de “paso obligatorio” a “manejo de excepciones”.</li>
+      <li><strong>Costo de desembolso → directo a la cuenta.</strong> La infraestructura de pago digital permite la entrega directa del sistema fiscal a la cuenta individual. Las capas intermedias se comprimen por la tecnología.</li>
+      <li><strong>Costo de ajuste → entrega dinámica.</strong> La IA puede monitorear continuamente los cambios en la situación individual y ajustar automáticamente montos y combinaciones de subsidios.</li>
+    </ol>
+    <p>Estos cinco pasos constituyen un circuito cerrado de <strong>“entrega sin fricción”</strong>.</p>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">11</div><div class="art-title">La práctica china: de “la gente busca la política” a “la política busca a la gente”</div></div>
+    <div class="grid3">
+      <div class="card"><div class="card-h">Caso Uno</div><div class="card-t">Feicheng, Shandong</div><p class="card-p">Activación automática de la asistencia médica. Un miembro de un hogar de bajos ingresos fue hospitalizado por leucemia. La plataforma de información del seguro médico obtuvo y comparó en tiempo real sus registros de afiliación, gastos médicos y estatus de bajos ingresos. El sistema identificó automáticamente su elegibilidad. No necesitó solicitar ni hacer trámites; el sistema completó la liquidación y el desembolso en tiempo real, con los fondos llegando directamente a su cuenta.</p></div>
+      <div class="card"><div class="card-h">Caso Dos</div><div class="card-t">Delta del Yangtsé</div><p class="card-p">“La política busca a la gente”. Shanghái, Jiangsu, Zhejiang y Anhui aprobaron legislación coordinada que exige “servicios de política sin solicitud” — pasando de “la gente busca la política” a “la política busca a la gente”.</p></div>
+      <div class="card"><div class="card-h">Caso Tres</div><div class="card-t">Yuan digital</div><p class="card-p">La capacidad de activación condicional del yuan digital. El yuan digital no es una herramienta de pago; es un sistema de distribución. Posee la capacidad de activar condiciones, desembolsar de forma dirigida y rastrear todo el proceso.</p></div>
+    </div>
+    <p>El rasgo común de estas prácticas: <strong>el individuo no hizo nada; el sistema hizo todo el trabajo.</strong></p>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">12</div><div class="art-title">Por qué solo China reúne las condiciones</div></div>
+    <div class="grid3">
+      <div class="card"><div class="card-h">Estados Unidos</div><p class="card-p">Sin sistema de identidad unificado, sin infraestructura pública digital de pagos, valor del suelo capturado privadamente, salud y vivienda como mercancías.</p></div>
+      <div class="card"><div class="card-h">Europa</div><p class="card-p">Tiene un sistema de seguridad social relativamente bueno, pero el valor del suelo está capturado privadamente y la base fiscal es débil. La infraestructura de pago digital está fragmentada y la coordinación transfronteriza es difícil.</p></div>
+      <div class="card"><div class="card-h">Sur Global</div><p class="card-p">Tiene la ventaja de la llegada tardía en pagos digitales, pero el valor del suelo está capturado privadamente, las necesidades básicas dependen de importaciones y la base fiscal es débil.</p></div>
+    </div>
+    <p>China es la única gran economía que reúne simultáneamente “canal de base fiscal + capacidad de control de precios + infraestructura de entrega + capacidad de gobernanza intercíclica”.</p>
+    <p><strong>Esto no es una afirmación de superioridad institucional. Es una constatación de condiciones estructurales.</strong></p>
+  </div>
+</section>
+
+<section id="p5-es">
+  <div class="part-head"><div class="part-label">Parte Cinco</div><div class="part-title">La solución óptima al desperdicio — la UBI</div></div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">13</div><div class="art-title">Por qué la UBI es el extremo del recorte</div></div>
+    <p>El peso del bienestar tradicional proviene de la verificación de elegibilidad — verificar quién califica, quién realmente lo necesita, quién no hace trampa. Cada capa de verificación añade Pd y Cf y quema más dinero.</p>
+    <p>La lógica de la UBI: <strong>sin verificación, entrega directa.</strong> Sin verificación de elegibilidad no hay revisión multicapa. Sin revisión multicapa no se queman los 95 centavos.</p>
+    <p>El recorte de la UBI no es solo reducir proceso — es cancelar toda una estructura de poder. Sin diseño complejo de sistemas. Sin externalización a consultoras. Sin agujero negro de compras. Sin puerta giratoria. Sin necesidad de verificación independiente de terceros (porque no hay una cadena de entrega compleja).</p>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">14</div><div class="art-title">Pero la UBI necesita una fuente fiscal estable</div></div>
+    <p>Para sostenerse, la UBI necesita una fuente fiscal estable.</p>
+    <ul class="plain">
+      <li><strong>Impuesto a la renta:</strong> el capital huirá.</li>
+      <li><strong>Impuesto al consumo:</strong> regresivo, aplasta a los pobres.</li>
+      <li><strong>Impuesto al patrimonio:</strong> los activos se esconderán.</li>
+      <li><strong>Impuesto al carbono:</strong> la industria se reubicará.</li>
+    </ul>
+    <p>Toda base imponible puede moverse, esconderse o escaparse. Este es el obstáculo estructural de la UBI — no “si hay dinero”, sino <strong>“si el dinero puede recaudarse de forma confiable”</strong>.</p>
+  </div>
+</section>
+
+<section id="p6-es">
+  <div class="part-head"><div class="part-label">Parte Seis</div><div class="part-title">Buscar ingresos — la captura pública del valor del suelo</div></div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">15</div><div class="art-title">Por qué solo el valor del suelo no puede escapar</div></div>
+    <ul class="plain">
+      <li>La tierra no puede moverse.</li>
+      <li>El incremento de valor no puede ponerse a cero.</li>
+      <li>La base imponible no puede esconderse.</li>
+    </ul>
+    <p><strong>Es la única base imponible, entre todos los factores de producción, que el capital transnacional no puede eludir.</strong></p>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">16</div><div class="art-title">Sin captura pública del valor del suelo, la UBI es inútil</div></div>
+    <p>Sin captura pública del valor del suelo, la UBI no tiene fuente fiscal estable. Sin fuente fiscal estable, la UBI es una transferencia única de efectivo, no un sistema sostenible. <strong>Una UBI que no puede sostenerse es inútil aunque se entregue.</strong></p>
+  </div>
+</section>
+
+<section id="p7-es">
+  <div class="part-head"><div class="part-label">Parte Siete</div><div class="part-title">Del recorte a la legitimidad</div></div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">17</div><div class="art-title">El criterio de legitimidad</div></div>
+    <p>Si un sistema quema el 95% de sus recursos en el proceso y entrega solo el 5% a la gente, ha perdido la legitimidad para gobernar. ¿Por qué? Porque esos 95 centavos se transfieren a quienes no tienen voz.</p>
+    <div class="pull"><div class="pull-q">Los costos no deben transferirse a los vulnerables sin voz.</div><div class="pull-s">El criterio de legitimidad</div></div>
+    <div class="pull"><div class="pull-q">“Un gobierno que consume a sus propios ciudadanos ha perdido la legitimidad para gobernar.”</div><div class="pull-s">Primer principio · Marco GL</div></div>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">18</div><div class="art-title">Diagnóstico transversal</div></div>
+    <p>La misma lente diagnóstica se aplicó a las políticas fiscal, educativa, sanitaria, de vivienda, de empleo, ambiental y de envejecimiento. En todos los ámbitos apareció el mismo fallo:</p>
+    <table class="tbl">
+      <thead><tr><th>Ámbito</th><th>El mismo fallo</th></tr></thead>
+      <tbody>
+        <tr><td>Fiscal</td><td>Se recauda, pero los servicios públicos no se entregan.</td></tr>
+        <tr><td>Educación</td><td>Se construyen escuelas, pero los graduados no encuentran trabajo digno.</td></tr>
+        <tr><td>Salud</td><td>Hay hospitales, pero la gente no puede costear la atención.</td></tr>
+        <tr><td>Vivienda</td><td>Se construyen edificios, pero la gente no puede vivir en ellos.</td></tr>
+        <tr><td>Empleo</td><td>Se crean puestos de trabajo, pero los trabajadores no alcanzan una vida digna.</td></tr>
+        <tr><td>Medio ambiente</td><td>Se escriben regulaciones, pero la contaminación continúa.</td></tr>
+        <tr><td>Envejecimiento</td><td>Se anuncian políticas, pero la fecundidad sigue cayendo.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">19</div><div class="art-title">La raíz estructural común</div></div>
+    <p>¿Cuál es la raíz común de todos estos fallos?</p>
+    <p><strong>El valor del suelo se captura privadamente y el capital transnacional vacía la base imponible.</strong></p>
+    <p>Los gobiernos carecen de recursos fiscales para proteger a los vulnerables. Como los sistemas de entrega están infrafinanciados, acumulan fricción estructural. Los costos se transfieren a quienes no tienen voz.</p>
+  </div>
+</section>
+
+<section id="p8-es">
+  <div class="part-head"><div class="part-label">Parte Ocho</div><div class="part-title">La posición del marco</div></div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">20</div><div class="art-title">La doble posición del Marco GL</div></div>
+    <ul class="plain">
+      <li>Es una <strong>herramienta de recorte</strong>: cuantifica el peso del proceso e identifica los 95 centavos quemados.</li>
+      <li>Es un <strong>diagnóstico de legitimidad</strong>: juzga si un sistema de gobernanza merece confianza.</li>
+      <li>Su criterio: los costos no deben transferirse a los vulnerables sin voz.</li>
+      <li>Su conclusión: <strong>la captura pública del valor del suelo es la base fiscal de toda legitimidad de gobernanza.</strong></li>
+    </ul>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">21</div><div class="art-title">Independencia · Postura</div></div>
+    <div class="stance"><div class="stance-line">Sin patrocinador · <b>Sin jefe</b> · Sin cliente · <b>Sin deuda</b> · Sin dependientes</div></div>
+    <p>Sin anunciantes. Sin consejo. Sin comité de revisión. Sin conflictos que gestionar. Nadie a quien complacer. Nadie a quien recaudar fondos.</p>
+    <p>Una sola regla: <strong>los datos hablan.</strong></p>
+    <div class="pull"><div class="pull-q">“Si tu sistema devuelve valor a la gente, lo escribimos. Si tu sistema traslada costos a los vulnerables, también lo escribimos.”</div><div class="pull-s">La única regla</div></div>
+  </div>
+  <div class="art">
+    <div class="art-h"><div class="art-num">22</div><div class="art-title">Conclusión</div></div>
+    <p>El Marco GL comenzó con un hecho aritmético: 1 yuan entra, 5 centavos salen.</p>
+    <p>El extremo del recorte es la UBI. Pero sin captura pública del valor del suelo, la UBI es inútil aunque se entregue.</p>
+    <p>Esta cadena de razonamiento elevó el Marco GL de herramienta de recorte a marco universal de diagnóstico de legitimidad de la gobernanza.</p>
+    <p>No comienza con una posición política, sino con una pregunta:</p>
+    <p><strong>Bajo el sistema actual, ¿las cargas reales sobre los ciudadanos disminuyen o aumentan año tras año? ¿Y esas cargas se están transfiriendo a quienes no tienen voz?</strong></p>
+    <div class="pull"><div class="pull-q">“Un gobierno que consume a sus propios ciudadanos ha perdido la legitimidad para gobernar.”</div><div class="pull-s">Primer principio · Marco GL</div></div>
+    <p>Señala un hecho estructural: <strong>la captura pública del valor del suelo es la base fiscal de toda legitimidad de gobernanza.</strong></p>
+  </div>
+</section>
+</div>
+<footer>
+  <div class="foot-cta">
+    <a class="btn-p" href="gl-demo.html?lang=es">Ejecutar el motor de diagnóstico →</a>
+    <a class="btn-g" href="gl-demo.html?lang=es#cases">Ver el referente de cuatro estados</a>
+  </div>
+  <div class="foot-brand"><span>Ping Xu · Creadora del Marco de Legitimidad de la Gobernanza</span><span>GFI Flow Intelligence · gfiintel.com</span></div>
+</footer>
 </div>
 
-<!-- ==================== 西班牙文版 ==================== -->
-<div class="lb" data-lang="es">
-    <div class="page-header">
-        <div class="badge dual">Marco de Legitimidad Gubernamental · Documento de Origen</div>
-        <div class="title">El Origen del Marco GL</div>
-        <div class="subtitle">Primero Cortar el Desperdicio, Luego Buscar Ingresos</div>
-        <div class="meta">Ping Xu · GFI Flow Intelligence · 2026</div>
-    </div>
-
-    <div class="content">
-
-        <div class="part-label">Prólogo · Una Analogía Simple</div>
-        <p>Cuando un cliente está en dificultades financieras, el orden correcto es: <strong>primero cortar el desperdicio, luego buscar ingresos.</strong></p>
-        <p>Primero, mira a dónde va el dinero. Encuentra el desperdicio, la duplicación, los agujeros negros. Corta el gasto innecesario. <strong>Antes de buscar nuevos ingresos, protege lo que ya tienes.</strong></p>
-        <p>Solo después de cortar el desperdicio, si aún no es suficiente, deberías buscar nuevos ingresos. Los ingresos no son el primer paso — porque si encuentras nuevos ingresos mientras el desperdicio continúa, el nuevo dinero también se quema.</p>
-        <p><strong>Primero detén la hemorragia. Luego transfunde.</strong></p>
-        <p>Este orden es el orden del Marco GL. Este documento es el despliegue completo de ese orden.</p>
-
-        <div class="part-label">Parte Uno · La Gobernanza Es Asignación de Recursos</div>
-
-        <h2>1. Las Tres Cosas que Hace la Gobernanza</h2>
-        <p>Cualquier gobierno solo hace tres cosas:</p>
-        <ol>
-            <li><strong>Recolectar recursos</strong> (impuestos, ingresos del suelo, retornos del capital estatal).</li>
-            <li><strong>Asignar recursos</strong> (bienestar, educación, sanidad, vivienda, infraestructura, defensa).</li>
-            <li><strong>Verificar resultados</strong> (¿el dinero gastado realmente benefició al pueblo?).</li>
-        </ol>
-        <p>La mayoría de los gobiernos no tienen un problema con el paso uno o el paso dos. Tienen un problema con el <span class="highlight">paso tres</span>. La capa que verifica resultados es la capa ausente.</p>
-
-        <h2>2. Los Tres Agujeros Negros del Desperdicio de Recursos</h2>
-
-        <div class="layer-card">
-            <div class="layer-label">Agujero Negro Uno · Externalización a Consultoras</div>
-            <p>El sistema es demasiado complejo para que el gobierno lo digiera internamente, así que se externaliza a consultoras. Los consultores diseñan el sistema; los empleados públicos solo son capacitados para operar una pequeña parte. Nadie entiende todo el sistema. Cualquier modificación requiere contratar consultores de nuevo. <strong>Los recursos fluyen a las consultoras, pero el gobierno pierde el control sobre su propio sistema.</strong></p>
-        </div>
-
-        <div class="layer-card">
-            <div class="layer-label">Agujero Negro Dos · Contratación Sin Verificación de Entrega</div>
-            <p>Se firma el contrato, se desembolsa el dinero, el sistema entra en funcionamiento. Pero nadie pregunta: ¿este sistema realmente mejoró algo? No hay un tercero independiente que verifique el resultado de la entrega. <strong>Los recursos fluyen hacia el acto de "entrar en funcionamiento", no hacia el resultado de "mejora".</strong></p>
-        </div>
-
-        <div class="layer-card">
-            <div class="layer-label">Agujero Negro Tres · Acumulación de Reglas</div>
-            <p>Cada gobierno, cada departamento, cada crisis añade nuevas reglas. Casi nadie elimina reglas antiguas. Reglas viejas y nuevas coexisten, en conflicto, superponiéndose y anulándose mutuamente. <strong>Los recursos se consumen en "cumplir reglas", no en "resolver problemas".</strong></p>
-        </div>
-
-        <p><strong>Estos tres agujeros negros comparten una característica: los recursos fluyen hacia el proceso, no hacia el resultado.</strong> Y nadie pregunta si el pueblo realmente se benefició.</p>
-
-        <div class="part-label">Parte Dos · Cortar el Desperdicio (El Punto de Partida del Marco GL)</div>
-
-        <h2>3. Un Hecho Aritmético</h2>
-        <p>El Marco GL no comenzó como una gran teoría de la gobernanza. Comenzó con un hecho aritmético simple e innegable:</p>
-
-        <div class="arithmetic-box">
-            <div class="big">1 Yuan → 5 Centavos</div>
-            <div class="small">El Peso del Proceso de Entrega</div>
-        </div>
-
-        <p>Un gobierno invierte 1 unidad de presupuesto de bienestar social. Después de capas de proceso burocrático, solo 5 centavos llegan a las personas. <span class="highlight">Los otros 95 centavos se queman en el proceso.</span></p>
-        <p>Esto no es corrupción. No es desperdicio. Es el <strong>peso del proceso mismo</strong>.</p>
-
-        <h2>4. Cuantificar el Peso</h2>
-        <p>Para diagnosticar este peso, se desarrollaron cuatro parámetros:</p>
-
-        <div class="formula-block">
-            GL = ( Fs × Vn ) ÷ ( Pd × Cf )
-        </div>
-
-        <ul>
-            <li><strong>Fs (Tasa de Éxito del Proceso)</strong>: ¿Cuántas personas completan realmente el proceso y reciben el beneficio?</li>
-            <li><strong>Vn (Valor Estratégico)</strong>: ¿Cuánto contribuye este beneficio realmente a la vida del receptor?</li>
-            <li><strong>Pd (Duración del Proceso)</strong>: ¿Cuánto tiempo pasan las personas esperando, haciendo cola y volviendo a solicitar?</li>
-            <li><strong>Cf (Factor de Complejidad)</strong>: ¿Cuántas capas, reglas y transferencias existen en el proceso?</li>
-        </ul>
-
-        <p>Cuando Pd y Cf son extremadamente altos, el valor GL es extremadamente bajo. <strong>Esta es la expresión matemática de "1 yuan entra, 5 centavos se entregan".</strong></p>
-        <p>Los cuatro parámetros se expandieron luego a ocho: espera, repetición, colapso, asimetría de información, coste psicológico, coste de oportunidad, vía de transferencia y grado de cierre.</p>
-
-        <div class="part-label">Parte Tres · La Estructura Oculta: Por Qué se Queman los 95 Centavos</div>
-
-        <h2>5. El Bucle Cerrado de la Acumulación de Reglas</h2>
-        <ol>
-            <li>Las reglas de política solo aumentan; nunca se simplifican.</li>
-            <li>El gobierno externaliza el sistema a consultoras.</li>
-            <li>Los empleados públicos no pueden entender todo el sistema.</li>
-            <li>Tras la automatización, el sistema se convierte en un monstruo inflado de baja eficiencia.</li>
-            <li>El gobierno se vuelve más dependiente de las consultoras.</li>
-            <li>Las reglas siguen acumulándose. El bucle continúa.</li>
-        </ol>
-
-        <h2>6. La Capa Ausente</h2>
-        <p>El proceso es: <strong>Contratación → Implementación → Puesta en Marcha.</strong></p>
-        <p>Pero entre "Puesta en Marcha" y "Resultados Públicos", hay una capa ausente:</p>
-
-        <div class="highlight-box">
-            <p><strong>Verificación de Resultados Post-Despliegue</strong></p>
-            <p>Ningún rol claramente definido es responsable de verificar independientemente si los resultados realmente mejoraron.</p>
-        </div>
-
-        <p>Esta es la capa ausente. Y es precisamente donde se queman los 95 centavos.</p>
-
-        <h2>7. Por Qué la Capa Ausente No Puede Llenarse</h2>
-        <p>La capa ausente no puede llenarse — no porque nadie haya pensado en ello, sino porque una estructura autoprotectora lo impide:</p>
-        <ul>
-            <li><strong>Agujero negro de contratación</strong>: El sistema es demasiado complejo para que nadie evalúe si el precio es razonable. El alcance del contrato no puede definirse claramente. Cada modificación, actualización y mantenimiento se convierte en un nuevo contrato, un nuevo agujero negro.</li>
-            <li><strong>Falta de tercero independiente</strong>: ¿Quién verifica el resultado de la entrega? Los empleados públicos no entienden el sistema. Otras consultoras tienen conflictos de interés. Así, "si hubo entrega" se convierte en una pregunta inverificable.</li>
-            <li><strong>Puerta giratoria</strong>: Los funcionarios de TI del gobierno se jubilan o se van para unirse a consultoras. Los empleados de consultoras entran en los departamentos de TI del gobierno. Las mismas personas se mueven entre dos posiciones. Las decisiones de contratación, el diseño de contratos y los estándares de aceptación pueden verse influenciados por esta puerta giratoria. <strong>El fraude no requiere transacciones en efectivo — solo requiere conexiones y entendimiento tácito.</strong></li>
-            <li><strong>Privatización del poder de gobernanza</strong>: El gobierno ya no entiende su propio sistema. Ya no controla su propia contratación. Ya no puede verificar su propia entrega. <strong>El poder de gobernanza está, en efecto, externalizado a consultoras</strong> — que no están sujetas a rendición de cuentas democrática ni supervisión pública.</li>
-        </ul>
-
-        <div class="part-label">Parte Cuatro · De la Medición a la Eliminación (IA y el Sistema de Entrega)</div>
-
-        <h2>8. El Sistema de Entrega Fragmentado</h2>
-        <p>Los sistemas tradicionales de seguridad social operan con un modelo de "solicitud de programa separado". Subsidios de guardería, subsidios de pensión, asistencia médica, subsidios educativos, garantías de vivienda — cada uno independiente, cada uno solicitado, cada uno aprobado.</p>
-        <p>Este sistema es administrativamente factible pero desastrosamente ineficiente. Produce una gran población de "elegibles pero no atendidos" y consume enormes recursos administrativos. El peso de estos procesos recae sistemáticamente sobre los más vulnerables.</p>
-
-        <h2>9. Tres Formas de Coste de Adaptación</h2>
-        <p>Cuando el sistema no se adapta activamente a las personas, el coste lo asumen los individuos. Este coste adopta tres formas:</p>
-        <ul>
-            <li><strong>El coste de la información</strong>: La política existe, pero el individuo no lo sabe. Quienes no saben que la política existe quedan excluidos.</li>
-            <li><strong>El coste del procedimiento</strong>: La política existe y el individuo lo sabe, pero el proceso es demasiado complejo. Quienes no pueden completar estos procedimientos quedan excluidos.</li>
-            <li><strong>El coste de la dignidad</strong>: El individuo debe demostrar que es "suficientemente pobre", "suficientemente difícil", "suficientemente indefenso". Quienes no están dispuestos a soportar este coste de dignidad quedan excluidos.</li>
-        </ul>
-        <p><strong>Estas tres formas de adaptación constituyen el peso del proceso. Y este peso recae sistemáticamente sobre los más vulnerables.</strong></p>
-
-        <h2>10. La Intervención de la IA: De la Medición a la Eliminación</h2>
-        <p>Medir el peso del proceso es el primer paso. Eliminar el peso del proceso es el segundo paso. Y la IA hace posible el segundo paso.</p>
-
-        <p><strong>Primero, coste de identificación → identificación automática.</strong> El sistema tradicional requiere que los individuos declaren. La IA puede integrar datos de múltiples fuentes — registros fiscales, registros de seguridad social, registros médicos, registros de propiedad, registros de consumo — para identificar automáticamente las circunstancias individuales.</p>
-
-        <p><strong>Segundo, coste de solicitud → procesamiento sin solicitud.</strong> La IA puede reemplazar la prueba en papel con comparación de datos. Los individuos no necesitan completar formularios; el sistema lo completa automáticamente.</p>
-
-        <p><strong>Tercero, coste de aprobación → activación automática.</strong> La IA puede juzgar automáticamente la elegibilidad según reglas preestablecidas y activar automáticamente el proceso de desembolso. La revisión manual pasa de "paso obligatorio" a "manejo de excepciones".</p>
-
-        <p><strong>Cuarto, coste de desembolso → directo a la cuenta.</strong> La infraestructura de pago digital puede lograr la entrega directa desde el sistema fiscal a la cuenta individual. Las capas intermedias se comprimen mediante tecnología.</p>
-
-        <p><strong>Quinto, coste de ajuste → entrega dinámica.</strong> La IA puede monitorear continuamente los cambios en las circunstancias individuales y ajustar automáticamente los montos y combinaciones de subsidios.</p>
-
-        <p><strong>Estos cinco pasos constituyen un circuito cerrado de "entrega sin fricción".</strong></p>
-
-        <h2>11. La Práctica de China: De "Las Personas Buscan la Política" a "La Política Busca a las Personas"</h2>
-
-        <p><strong>Caso uno: Activación automática de asistencia médica en Feicheng, Shandong.</strong> Un miembro de un hogar de bajos ingresos fue hospitalizado por leucemia. La plataforma de información del seguro médico obtuvo y comparó en tiempo real sus registros de inscripción, gastos médicos y estatus de bajos ingresos. El sistema identificó automáticamente su elegibilidad para asistencia. No necesitó solicitar ni hacer trámites; el sistema completó la liquidación y el desembolso en tiempo real, con los fondos llegando directamente a su cuenta.</p>
-
-        <p><strong>Caso dos: "La política busca a las personas" en el Delta del Río Yangtze.</strong> Shanghái, Jiangsu, Zhejiang y Anhui aprobaron legislación coordinada que exige "servicios de política sin solicitud", actualizando de "las personas buscan la política" a "la política busca a las personas".</p>
-
-        <p><strong>Caso tres: La capacidad de activación condicional del yuan digital.</strong> El yuan digital no es una herramienta de pago; es un sistema de distribución. Posee la capacidad de activar condiciones, desembolsar de manera dirigida y rastrear todo el proceso.</p>
-
-        <p>La característica común de estas prácticas: <strong>el individuo no hizo nada; el sistema completó todo el trabajo.</strong></p>
-
-        <h2>12. Por Qué China Es el Único País con las Condiciones</h2>
-
-        <p><strong>Estados Unidos</strong>: Sin sistema de identidad unificado, sin infraestructura de pago público digital, valor del suelo capturado privadamente, atención médica y vivienda son mercancías.</p>
-
-        <p><strong>Europa</strong>: Tiene un sistema de seguridad social relativamente bueno, pero el valor del suelo es capturado privadamente y la base fiscal es débil. La infraestructura de pago digital está fragmentada y la coordinación transfronteriza es difícil.</p>
-
-        <p><strong>Sur Global</strong>: Tiene la ventaja del rezago en pagos digitales, pero el valor del suelo es capturado privadamente, las necesidades básicas de vida dependen de las importaciones y la base fiscal es débil.</p>
-
-        <p><strong>China es la única economía que posee simultáneamente "canal de base fiscal + capacidad de control de precios + infraestructura de entrega + capacidad de gobernanza trans-cíclica".</strong></p>
-
-        <p>Esto no es una afirmación de superioridad institucional. Es una declaración de condiciones estructurales.</p>
-
-        <div class="part-label">Parte Cinco · La Solución Óptima para Cortar el Desperdicio (UBI)</div>
-
-        <h2>13. Por Qué la UBI Es el Extremo de Cortar el Desperdicio</h2>
-        <p>El peso del bienestar tradicional proviene de la verificación de elegibilidad — verificar quién califica, quién realmente lo necesita, quién no está haciendo trampa. Cada capa de verificación añade Pd y Cf y quema más dinero.</p>
-        <p>La lógica de la UBI: <strong>sin verificación, entrega directa.</strong> Sin verificación de elegibilidad no hay revisión de múltiples capas. Sin revisión de múltiples capas no hay quema de los 95 centavos.</p>
-
-        <div class="highlight-box">
-            <p><strong>El corte de desperdicio de la UBI no es meramente reducir el proceso — es cancelar toda una estructura de poder.</strong></p>
-            <p>Sin diseño complejo de sistemas. Sin externalización a consultoras. Sin agujero negro de contratación. Sin puerta giratoria. Sin necesidad de verificación independiente de terceros (porque no hay cadena de entrega compleja).</p>
-        </div>
-
-        <h2>14. Pero la UBI Necesita una Fuente Fiscal Estable</h2>
-        <p>Para que la UBI se sostenga, necesita una fuente fiscal estable.</p>
-        <ul>
-            <li>Impuesto sobre la renta: el capital huirá.</li>
-            <li>Impuesto al consumo: regresivo, aplasta a los pobres.</li>
-            <li>Impuesto a la riqueza: los activos se ocultarán.</li>
-            <li>Impuesto al carbono: la industria se trasladará.</li>
-        </ul>
-        <p><strong>Cada base imponible puede moverse, ocultarse o escaparse.</strong> Este es el obstáculo estructural de la UBI — no "si hay dinero", sino "si el dinero puede recolectarse de manera confiable".</p>
-
-        <div class="part-label">Parte Seis · Buscar Ingresos (Captura Pública del Valor del Suelo)</div>
-
-        <h2>15. Por Qué Solo el Valor del Suelo No Puede Escaparse</h2>
-        <ul>
-            <li>La tierra no puede moverse.</li>
-            <li>El incremento de valor no puede reducirse a cero.</li>
-            <li>La base imponible no puede ocultarse.</li>
-        </ul>
-        <p>Esta es la única base imponible entre todos los factores de producción que no puede ser evadida por el capital transnacional.</p>
-
-        <h2>16. Sin Captura Pública del Valor del Suelo, la UBI Es Inútil</h2>
-        <p>Sin captura pública del valor del suelo, la UBI no tiene fuente fiscal estable. Sin fuente fiscal estable, la UBI es una transferencia de efectivo única, no un sistema sostenible. <strong>Una UBI que no puede sostenerse es inútil incluso si se entrega.</strong></p>
-
-        <div class="part-label">Parte Siete · De Cortar el Desperdicio a la Legitimidad</div>
-
-        <h2>17. El Criterio de Legitimidad</h2>
-        <p>Si un sistema quema el 95% de sus recursos en el proceso y solo entrega el 5% a las personas, ha perdido la legitimidad para gobernar. ¿Por qué? Porque esos 95 centavos se transfieren a quienes no tienen voz.</p>
-
-        <div class="highlight-box dual-box">
-            <p><strong>Los costes no deben transferirse a los vulnerables sin voz.</strong></p>
-            <p>— El Criterio de Legitimidad</p>
-        </div>
-
-        <div class="principle-box">
-            <p>"Un gobierno que consume a sus propios ciudadanos ha perdido la legitimidad para gobernar."</p>
-            <div class="attribution">— Primer Principio · Marco GL</div>
-        </div>
-
-        <h2>18. Diagnóstico Transversal</h2>
-        <p>La misma lente de diagnóstico se aplicó a políticas fiscal, educativa, sanitaria, de vivienda, empleo, ambiental y de envejecimiento. En todos los dominios apareció el mismo fallo:</p>
-        <ul>
-            <li>Fiscal: se recaudan ingresos, pero los servicios públicos no pueden entregarse.</li>
-            <li>Educación: se construyen escuelas, pero los graduados no encuentran trabajo digno.</li>
-            <li>Sanidad: existen hospitales, pero las personas no pueden pagar la atención.</li>
-            <li>Vivienda: se construyen edificios, pero las personas no pueden permitirse vivir en ellos.</li>
-            <li>Empleo: se crean empleos, pero los trabajadores no alcanzan una vida digna.</li>
-            <li>Medio ambiente: se escriben regulaciones, pero la contaminación continúa.</li>
-            <li>Envejecimiento: se anuncian políticas, pero las tasas de fertilidad siguen cayendo.</li>
-        </ul>
-
-        <h2>19. La Raíz Estructural Común</h2>
-        <p>¿Cuál es la raíz común de todos estos fallos?</p>
-
-        <div class="highlight-box">
-            <p><strong>El valor del suelo es capturado privadamente, y la base imponible es vaciada por el capital transnacional.</strong></p>
-            <p>Los gobiernos carecen de los recursos fiscales para proteger a los vulnerables. Porque los sistemas de entrega están infrafinanciados, acumulan fricción estructural. Los costes se transfieren a quienes no tienen voz.</p>
-        </div>
-
-        <div class="part-label">Parte Ocho · La Posición del Marco</div>
-
-        <h2>20. El Doble Posicionamiento del Marco GL</h2>
-        <ul>
-            <li>Es una <strong>herramienta para cortar el desperdicio</strong>: cuantificar el peso del proceso, identificar los 95 centavos quemados.</li>
-            <li>Es un <strong>diagnóstico de legitimidad</strong>: juzgar si un sistema de gobernanza puede ser confiable.</li>
-        </ul>
-        <p>Su criterio: los costes no deben transferirse a los vulnerables sin voz.</p>
-        <p>Su conclusión: <span class="highlight">la captura pública del valor del suelo es la base fiscal de toda legitimidad de gobernanza.</span></p>
-
-        <h2>21. Independencia · Postura</h2>
-
-        <div class="highlight-box dual-box">
-            <p><strong>Sin Patrocinador · Sin Jefe · Sin Cliente · Sin Deuda · Sin Dependientes</strong></p>
-            <p>Sin anunciantes. Sin junta. Sin comité de revisión. Sin conflictos que gestionar. Nadie a quien complacer. Nadie de quien recaudar fondos.</p>
-            <p><strong>Una sola regla: los datos hablan.</strong></p>
-            <p>"Si tu sistema devuelve valor al pueblo, lo escribimos. Si tu sistema traslada costes a los vulnerables, también lo escribimos."</p>
-        </div>
-
-        <h2>22. Conclusión</h2>
-        <p>El Marco GL comenzó con un hecho aritmético: <strong>1 yuan entra, 5 centavos se entregan.</strong></p>
-        <p>El extremo de cortar el desperdicio es la UBI. Pero sin captura pública del valor del suelo, la UBI es inútil incluso si se entrega.</p>
-        <p>Esta cadena de razonamiento actualizó el Marco GL de una herramienta para cortar el desperdicio a un marco universal de diagnóstico de legitimidad de gobernanza.</p>
-        <p>No comienza con una posición política, sino con una pregunta:</p>
-
-        <div class="highlight-box dual-box">
-            <p><strong>Bajo el sistema actual, ¿las cargas reales sobre los ciudadanos disminuyen o aumentan año tras año? ¿Y se están transfiriendo esas cargas a quienes no tienen voz?</strong></p>
-        </div>
-
-        <div class="principle-box">
-            <p>"Un gobierno que consume a sus propios ciudadanos ha perdido la legitimidad para gobernar."</p>
-            <div class="attribution">— Primer Principio · Marco GL</div>
-        </div>
-
-        <p>Apunta a un hecho estructural: <span class="highlight">la captura pública del valor del suelo es la base fiscal de toda legitimidad de gobernanza.</span></p>
-
-        <div class="signature">
-            Ping Xu
-            <span class="title">Creadora del Marco de Legitimidad Gubernamental · GFI Flow Intelligence</span>
-        </div>
-    </div>
-</div>
-
-<div class="footer">
-    <span class="site">gfiintel.com</span>
-    <span class="links">
-        <a href="/">← Back to Home</a>
-        <a href="/framework.html">← Framework</a>
-        <a href="/UBI_index.html">← UBI Series</a>
-        <a href="/domestic-policy.html">← Domestic Policy Series</a>
-        <a href="/landjustice.html">← Land Justice Series</a>
-    </span>
-    <span class="copyright">© 2026 GFI Flow Intelligence · GL 框架的起源 · Origin of the GL Framework</span>
 </div>
 
 <script>
-    function updateNavLinks(lang) {
-        document.querySelectorAll('.nav-links a').forEach(function(link) {
-            var text = link.dataset[lang] || link.dataset.en;
-            link.textContent = text;
-            var baseHref = link.getAttribute('href').split('?')[0];
-            link.setAttribute('href', baseHref + '?lang=' + lang);
-        });
+(function(){
+  var bar=document.getElementById('progress');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max*100):0)+'%';
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+
+  var NAV={
+    en:{origin:'Origin',formula:'Formula',benchmark:'Benchmark',calculator:'Calculator',demo:'Demo'},
+    tw:{origin:'起源',formula:'公式',benchmark:'基準',calculator:'計算器',demo:'演示'},
+    cn:{origin:'起源',formula:'公式',benchmark:'基准',calculator:'计算器',demo:'演示'},
+    es:{origin:'Origen',formula:'Fórmula',benchmark:'Referente',calculator:'Calculadora',demo:'Demo'}
+  };
+  var HTML_LANG={en:'en',tw:'zh-Hant',cn:'zh-Hans',es:'es'};
+
+  function setLang(l){
+    if(!HTML_LANG[l]) l='en';
+    var blocks=document.querySelectorAll('.lang');
+    for(var i=0;i<blocks.length;i++){
+      blocks[i].classList.toggle('active', blocks[i].getAttribute('data-lang')===l);
     }
+    var btns=document.querySelectorAll('[data-lang-btn]');
+    for(var j=0;j<btns.length;j++){
+      btns[j].classList.toggle('on', btns[j].getAttribute('data-lang-btn')===l);
+    }
+    var nav=NAV[l]||NAV.en;
+    var links=document.querySelectorAll('[data-nav]');
+    for(var k=0;k<links.length;k++){
+      var key=links[k].getAttribute('data-nav');
+      if(nav[key]) links[k].textContent=nav[key];
+    }
+    document.documentElement.lang=HTML_LANG[l];
+    try{ localStorage.setItem('gfi_lang',l); }catch(e){}
+    onScroll();
+  }
 
-    document.querySelectorAll('.lb-btn').forEach(function(btn) {
-        btn.addEventListener('click', function() {
-            var lang = this.dataset.lang;
-            document.querySelectorAll('.lb-btn').forEach(function(b) { b.classList.remove('on'); });
-            this.classList.add('on');
-            document.querySelectorAll('.lb').forEach(function(lb) { lb.classList.remove('active'); });
-            var target = document.querySelector('.lb[data-lang="' + lang + '"]');
-            if (target) target.classList.add('active');
-            updateNavLinks(lang);
-        });
+  var btns=document.querySelectorAll('[data-lang-btn]');
+  for(var i=0;i<btns.length;i++){
+    btns[i].addEventListener('click',function(){
+      setLang(this.getAttribute('data-lang-btn'));
     });
-</script>
+  }
 
+  var init='en';
+  try{
+    var q=new URLSearchParams(location.search).get('lang');
+    var stored=localStorage.getItem('gfi_lang');
+    if(q&&HTML_LANG[q]) init=q;
+    else if(stored&&HTML_LANG[stored]) init=stored;
+  }catch(e){}
+  setLang(init);
+
+  // let language links carry ?lang= forward
+  document.addEventListener('click',function(ev){
+    var a=ev.target.closest&&ev.target.closest('a[href^="gl-demo.html"]');
+    if(!a) return;
+    var cur=document.documentElement.lang;
+    var code=cur==='zh-Hant'?'tw':cur==='zh-Hans'?'cn':cur;
+    var href=a.getAttribute('href');
+    if(href.indexOf('lang=')===-1){
+      a.setAttribute('href', href + (href.indexOf('?')>-1?'&':'?') + 'lang=' + code);
+    }
+  },false);
+})();
+</script>
 </body>
 </html>
