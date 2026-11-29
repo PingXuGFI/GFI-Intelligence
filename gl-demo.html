@@ -272,71 +272,129 @@ footer { padding:26px clamp(20px,5vw,60px); border-top:1px solid var(--rule); di
   .sim-result-row { grid-template-columns:1fr; }
   .sim-arrow { padding:8px; }
 }
+
+/* language switching */
+.nav-right { display:flex; align-items:center; gap:20px; }
+.lang-switch { display:flex; gap:3px; border:1px solid var(--rule); border-radius:3px; overflow:hidden; }
+.lang-switch button {
+  background:transparent; border:none; cursor:pointer;
+  font-family:'DM Mono',monospace; font-size:9.5px; letter-spacing:.06em;
+  color:var(--muted); padding:6px 9px; transition:all .18s;
+}
+.lang-switch button:hover { color:var(--paper); background:rgba(245,242,236,.05); }
+.lang-switch button.on { background:var(--accent); color:var(--paper); }
+
+body[data-lang="tw"] p, body[data-lang="cn"] p,
+body[data-lang="tw"] .f-desc, body[data-lang="cn"] .f-desc,
+body[data-lang="tw"] .case-insight, body[data-lang="cn"] .case-insight,
+body[data-lang="tw"] .ledger-sub, body[data-lang="cn"] .ledger-sub,
+body[data-lang="tw"] .ledger-note, body[data-lang="cn"] .ledger-note,
+body[data-lang="tw"] .power-desc, body[data-lang="cn"] .power-desc,
+body[data-lang="tw"] .res-interp, body[data-lang="cn"] .res-interp,
+body[data-lang="tw"] .sim-metric-label, body[data-lang="cn"] .sim-metric-label,
+body[data-lang="tw"] .hero-sub, body[data-lang="cn"] .hero-sub {
+  font-family:'Noto Serif TC','Outfit',serif; line-height:1.9; letter-spacing:.01em;
+}
+body[data-lang="tw"] .section-eyebrow, body[data-lang="cn"] .section-eyebrow { letter-spacing:.14em; }
+body[data-lang="tw"] .scale-note-h, body[data-lang="cn"] .scale-note-h { letter-spacing:.06em; }
+body[data-lang="tw"] .f-label, body[data-lang="cn"] .f-label,
+body[data-lang="tw"] .tab-btn, body[data-lang="cn"] .tab-btn,
+body[data-lang="tw"] .sl-name, body[data-lang="cn"] .sl-name,
+body[data-lang="tw"] .f-scale, body[data-lang="cn"] .f-scale,
+body[data-lang="tw"] .power-label, body[data-lang="cn"] .power-label,
+body[data-lang="tw"] .ledger-label, body[data-lang="cn"] .ledger-label,
+body[data-lang="tw"] .res-score-label, body[data-lang="cn"] .res-score-label,
+body[data-lang="tw"] .res-power-label, body[data-lang="cn"] .res-power-label,
+body[data-lang="tw"] .gl-lbl, body[data-lang="cn"] .gl-lbl,
+body[data-lang="tw"] .sim-improvement-label, body[data-lang="cn"] .sim-improvement-label,
+body[data-lang="tw"] .diag-line, body[data-lang="cn"] .diag-line {
+  font-family:'Noto Serif TC','DM Mono',serif; letter-spacing:.04em;
+}
+body[data-lang="tw"] h1, body[data-lang="cn"] h1,
+body[data-lang="tw"] h3, body[data-lang="cn"] h3,
+body[data-lang="tw"] .hero-eyebrow, body[data-lang="cn"] .hero-eyebrow,
+body[data-lang="tw"] .case-title, body[data-lang="cn"] .case-title {
+  font-family:'Noto Serif TC','DM Serif Display',serif; letter-spacing:.02em;
+}
+body[data-lang="tw"] h1, body[data-lang="cn"] h1 { line-height:1.28; }
+body[data-lang="tw"] .hero-eyebrow, body[data-lang="cn"] .hero-eyebrow { letter-spacing:.18em; }
+.input-cell input[type=range] { width:100%; }
+.hero-formula { white-space:nowrap; }
+@media(max-width:560px) { .hero-formula { font-size:15px; letter-spacing:0; } }
+@media(max-width:760px) { .nav-links { display:none; } }
 </style>
 </head>
-<body>
+<body data-lang="en">
 <div class="wrapper">
 
 <nav>
   <a href="index.html" class="nav-brand">← GFI Flow Intelligence</a>
-  <div class="nav-links">
-    <a href="/gl-framework-origin.html">Origin</a>
-    <a href="#formula">Formula</a>
-    <a href="#cases">Benchmark</a>
-    <a href="#calculator">Calculator</a>
-    <a href="#simulator">Simulator</a>
-    <a href="#ledger">Ledger</a>
+  <div class="nav-right">
+    <div class="nav-links">
+      <a href="gl-framework-origin.html" data-i18n="nav.origin">Origin</a>
+      <a href="#formula" data-i18n="nav.formula">Formula</a>
+      <a href="#cases" data-i18n="nav.benchmark">Benchmark</a>
+      <a href="#calculator" data-i18n="nav.calculator">Calculator</a>
+      <a href="#simulator" data-i18n="nav.simulator">Simulator</a>
+      <a href="#ledger" data-i18n="nav.ledger">Ledger</a>
+    </div>
+    <div class="lang-switch">
+      <button data-lang-btn="en" class="on">EN</button>
+      <button data-lang-btn="tw">繁</button>
+      <button data-lang-btn="cn">簡</button>
+      <button data-lang-btn="es">ES</button>
+    </div>
   </div>
 </nav>
 
 <div class="hero">
-  <div class="hero-eyebrow fade-in">GL Framework · Governance Diagnostic Engine</div>
-  <h1 class="fade-in">The budget was never<br>the problem.<br><em>The denominator was.</em></h1>
+  <div class="hero-eyebrow fade-in" data-i18n="hero.eyebrow">GL Framework · Governance Diagnostic Engine</div>
+  <h1 class="fade-in" data-i18n="hero.h1">The budget was never<br>the problem.<br><em>The denominator was.</em></h1>
   <div class="hero-formula fade-in">
     GL &nbsp;=&nbsp; <span class="num">( Fs × Vn )</span> &nbsp;/&nbsp; <span class="den">( Pd × Cf )</span>
   </div>
-  <p class="hero-sub fade-in">Every dollar invested in policy has an output efficiency. GL measures it. When the denominator wins, citizens lose — and budgets keep growing without results.</p>
+  <p class="hero-sub fade-in" data-i18n="hero.sub">Every dollar invested in policy has an output efficiency. GL measures it. When the denominator wins, citizens lose — and budgets keep growing without results.</p>
   <div class="hero-cta fade-in">
-    <a class="btn-p" href="#cases">See 4-State Benchmark</a>
-    <a class="btn-g" href="#calculator">Run Scenario</a>
+    <a class="btn-p" href="#cases" data-i18n="hero.cta1">See 4-State Benchmark</a>
+    <a class="btn-g" href="#calculator" data-i18n="hero.cta2">Run Scenario</a>
   </div>
 </div>
 
 <section id="formula">
-  <div class="section-eyebrow">The Formula Decoded</div>
+  <div class="section-eyebrow" data-i18n="formula.eyebrow">The Formula Decoded</div>
   <div class="formula-grid">
     <div class="f-card fs">
       <div class="f-sym">Fs</div>
-      <div class="f-label">Flow Success Rate</div>
-      <div class="f-desc">What share of eligible citizens successfully complete the intended policy action? Measured from real process outcomes — not system outputs.</div>
-      <div class="f-scale">Scale: 0.0 → 1.0</div>
+      <div class="f-label" data-i18n="f.fs.label">Flow Success Rate</div>
+      <div class="f-desc" data-i18n="f.fs.desc">What share of eligible citizens successfully complete the intended policy action? Measured from real process outcomes — not system outputs.</div>
+      <div class="f-scale" data-i18n="f.fs.scale">Scale: 0.0 → 1.0</div>
     </div>
     <div class="f-card vn">
       <div class="f-sym">Vn</div>
-      <div class="f-label">Strategic Value</div>
-      <div class="f-desc">How critical is this service to social stability? Unemployment insurance is not a convenience — it is the social safety valve that prevents collapse.</div>
-      <div class="f-scale">Scale: 0.8 → 1.5</div>
+      <div class="f-label" data-i18n="f.vn.label">Strategic Value</div>
+      <div class="f-desc" data-i18n="f.vn.desc">How critical is this service to social stability? Unemployment insurance is not a convenience — it is the social safety valve that prevents collapse.</div>
+      <div class="f-scale" data-i18n="f.vn.scale">Scale: 0.8 → 1.5</div>
     </div>
     <div class="f-card pd">
       <div class="f-sym">Pd</div>
-      <div class="f-label">Pain Duration</div>
-      <div class="f-desc">How many hours of suffering does the system impose? Every wait, every re-submission, every unexplained denial is measured here as real human cost.</div>
-      <div class="f-scale">Multiplier: 1.2× → 3.0×</div>
+      <div class="f-label" data-i18n="f.pd.label">Pain Duration</div>
+      <div class="f-desc" data-i18n="f.pd.desc">How many hours of suffering does the system impose? Every wait, every re-submission, every unexplained denial is measured here as real human cost.</div>
+      <div class="f-scale" data-i18n="f.pd.scale">Multiplier: 1.2× → 3.0×</div>
     </div>
     <div class="f-card cf">
       <div class="f-sym">Cf</div>
-      <div class="f-label">Cognitive Friction</div>
-      <div class="f-desc">How complex are the rules? How many documents? How many decision-makers? Can a citizen understand what is required without professional help?</div>
-      <div class="f-scale">Multiplier: 1.2× → 3.0×</div>
+      <div class="f-label" data-i18n="f.cf.label">Cognitive Friction</div>
+      <div class="f-desc" data-i18n="f.cf.desc">How complex are the rules? How many documents? How many decision-makers? Can a citizen understand what is required without professional help?</div>
+      <div class="f-scale" data-i18n="f.cf.scale">Multiplier: 1.2× → 3.0×</div>
     </div>
     <div class="f-divider">
-      <div class="f-divider-label">GL Score</div>
-      <div class="f-divider-desc">High GL = policy intent reaches citizens. &nbsp;·&nbsp; GL &lt; 0.3 = structural collapse. &nbsp;·&nbsp; The denominator is never an accident — it accumulates layer by layer, year by year, until no one remembers why each rule was added.</div>
+      <div class="f-divider-label" data-i18n="f.div.label">GL Score</div>
+      <div class="f-divider-desc" data-i18n="f.div.desc">High GL = policy intent reaches citizens. &nbsp;·&nbsp; GL &lt; 0.3 = structural collapse. &nbsp;·&nbsp; The denominator is never an accident — it accumulates layer by layer, year by year, until no one remembers why each rule was added.</div>
     </div>
   </div>
   <div class="scale-note">
-    <div class="scale-note-h">Scale Boundary · Read Before Comparing Any Two Scores</div>
-    <div class="scale-note-b">
+    <div class="scale-note-h" data-i18n="sn.h">Scale Boundary · Read Before Comparing Any Two Scores</div>
+    <div class="scale-note-b" data-i18n="sn.b">
       The numerator can move within <code>1.0 × 1.5 = 1.5</code>. The denominator can move within <code>2.5 × 2.5 = 6.25</code>. So the formula's downward range is <b>four times wider than its upward range</b> — GL is structurally pessimistic by construction. It is built to detect collapse, not to certify excellence.
       <br><br>
       That is a design choice, not a law of nature. State it plainly: <b>a low GL is not proof of bad governance</b> (a well-run program that pays almost nobody still scores low), and <b>a high GL is not proof of good governance</b> (an efficiently delivered wrong policy scores high). GL measures <b>delivery</b>. It never measures <b>legitimacy</b>. Read it as a locating device, not a verdict.
@@ -345,78 +403,78 @@ footer { padding:26px clamp(20px,5vw,60px); border-top:1px solid var(--rule); di
 </section>
 
 <section class="power-section">
-  <div class="section-eyebrow">Output Efficiency · What GL Really Means</div>
-  <p style="font-size:15px; color:var(--muted); max-width:540px; line-height:1.75; margin-bottom:26px;">Think of GL as the output efficiency of a policy engine. For every $1 invested in policy intent, how much actually reaches the citizen? The denominator is friction loss — and friction loss is not waste in the abstract. It is the anxiety, the sleepless nights, the skipped meals of people waiting for money that should already be theirs.</p>
+  <div class="section-eyebrow" data-i18n="power.eyebrow">Output Efficiency · What GL Really Means</div>
+  <p style="font-size:15px; color:var(--muted); max-width:540px; line-height:1.75; margin-bottom:26px;" data-i18n="power.p">Think of GL as the output efficiency of a policy engine. For every $1 invested in policy intent, how much actually reaches the citizen? The denominator is friction loss — and friction loss is not waste in the abstract. It is the anxiety, the sleepless nights, the skipped meals of people waiting for money that should already be theirs.</p>
   <div class="power-grid" id="powerGrid"></div>
 </section>
 
 <section id="cases">
-  <div class="section-eyebrow">Multi-Dimensional Benchmark · Public Data</div>
-  <p style="font-size:14px; color:var(--muted); max-width:600px; line-height:1.75; margin-bottom:20px;">Two diagnostic lenses: same state across different programs, and same program across different states. All scores derived from public records — no internal system access required.</p>
+  <div class="section-eyebrow" data-i18n="cases.eyebrow">Multi-Dimensional Benchmark · Public Data</div>
+  <p style="font-size:14px; color:var(--muted); max-width:600px; line-height:1.75; margin-bottom:20px;" data-i18n="cases.p">Two diagnostic lenses: same state across different programs, and same program across different states. All scores derived from public records — no internal system access required.</p>
   <div style="display:flex; gap:6px; margin-bottom:18px; flex-wrap:wrap;">
-    <button class="tab-btn active" onclick="switchTab('ui')" id="tab-ui">Unemployment Insurance · 4 States</button>
-    <button class="tab-btn" onclick="switchTab('ma')" id="tab-ma">Massachusetts · 3 Programs</button>
-    <button class="tab-btn" onclick="switchTab('snap')" id="tab-snap">SNAP Food Assistance · 4 States</button>
+    <button class="tab-btn active" onclick="switchTab('ui')" id="tab-ui" data-i18n="tab.ui">Unemployment Insurance · 4 States</button>
+    <button class="tab-btn" onclick="switchTab('ma')" id="tab-ma" data-i18n="tab.ma">Massachusetts · 3 Programs</button>
+    <button class="tab-btn" onclick="switchTab('snap')" id="tab-snap" data-i18n="tab.snap">SNAP Food Assistance · 4 States</button>
   </div>
   <div id="panel-ui" class="tab-panel">
-    <p style="font-family:'DM Mono',monospace; font-size:10px; color:var(--accent); letter-spacing:.08em; margin-bottom:14px; padding-top:12px;">FEDERAL BENCHMARK: 87% of first payments within 14 days. As of June 2024, only 24% of states meet this standard.</p>
-    <p style="font-size:13px; color:var(--muted); max-width:640px; line-height:1.75; margin-bottom:22px;">A single GL score cannot tell you <em>who</em> failed. So each card carries a second score. <strong style="color:var(--paper)">GL designed</strong> is what the statute permits — weeks, maximum benefit, waiting period, filing channel — with execution held constant. <strong style="color:var(--paper)">Gap</strong> is everything the agency lost between that ceiling and reality. A large gap is an execution failure. A low designed ceiling is a legislative one. They call for different remedies from different actors, and conflating them lets each side blame the other.</p>
+    <p style="font-family:'DM Mono',monospace; font-size:10px; color:var(--accent); letter-spacing:.08em; margin-bottom:14px; padding-top:12px;" data-i18n="panel.ui.fed">FEDERAL BENCHMARK: 87% of first payments within 14 days. As of June 2024, only 24% of states meet this standard.</p>
+    <p style="font-size:13px; color:var(--muted); max-width:640px; line-height:1.75; margin-bottom:22px;" data-i18n="panel.ui.p">A single GL score cannot tell you <em>who</em> failed. So each card carries a second score. <strong style="color:var(--paper)">GL designed</strong> is what the statute permits — weeks, maximum benefit, waiting period, filing channel — with execution held constant. <strong style="color:var(--paper)">Gap</strong> is everything the agency lost between that ceiling and reality. A large gap is an execution failure. A low designed ceiling is a legislative one. They call for different remedies from different actors, and conflating them lets each side blame the other.</p>
     <div class="cases-grid" id="casesGrid"></div>
   </div>
   <div id="panel-ma" class="tab-panel" style="display:none;">
-    <p style="font-size:13px; color:var(--muted); max-width:560px; line-height:1.75; padding-top:12px; margin-bottom:18px;">Same government. Same citizens. Three different programs — three different GL scores. This reveals which programs are consuming the most budget through administrative friction, and where intervention has the highest leverage.</p>
+    <p style="font-size:13px; color:var(--muted); max-width:560px; line-height:1.75; padding-top:12px; margin-bottom:18px;" data-i18n="panel.ma.p">Same government. Same citizens. Three different programs — three different GL scores. This reveals which programs are consuming the most budget through administrative friction, and where intervention has the highest leverage.</p>
     <div class="cases-grid" id="maCasesGrid"></div>
   </div>
   <div id="panel-snap" class="tab-panel" style="display:none;">
-    <p style="font-size:13px; color:var(--muted); max-width:560px; line-height:1.75; padding-top:12px; margin-bottom:18px;">Same federal program. Same policy intent. Four different states — four different GL scores. The variation is not about policy design. It is about how each state has layered the denominator.</p>
+    <p style="font-size:13px; color:var(--muted); max-width:560px; line-height:1.75; padding-top:12px; margin-bottom:18px;" data-i18n="panel.snap.p">Same federal program. Same policy intent. Four different states — four different GL scores. The variation is not about policy design. It is about how each state has layered the denominator.</p>
     <div class="cases-grid" id="snapCasesGrid"></div>
   </div>
 </section>
 
 <section id="calculator" style="background:rgba(10,12,16,1);">
-  <div class="section-eyebrow">Interactive GL Calculator · Model Any Scenario</div>
+  <div class="section-eyebrow" data-i18n="calc.eyebrow">Interactive GL Calculator · Model Any Scenario</div>
   <div class="calc-wrap">
-    <div class="calc-head"><h3>Scenario Diagnostic Engine &nbsp;·&nbsp; Adjust variables to model any government program</h3></div>
+    <div class="calc-head"><h3 data-i18n="calc.h3">Scenario Diagnostic Engine &nbsp;·&nbsp; Adjust variables to model any government program</h3></div>
     <div class="calc-body">
       <div class="sliders">
         <div class="sl-group">
-          <label><span class="sl-name" style="color:var(--green)">Fs · Flow Success Rate</span><span class="sl-val" style="color:var(--green)" id="fsVal">0.75</span></label>
+          <label><span class="sl-name" style="color:var(--green)" data-i18n="sl.fs">Fs · Flow Success Rate</span><span class="sl-val" style="color:var(--green)" id="fsVal">0.75</span></label>
           <input type="range" class="sl-fs" id="fsSlider" min="0.01" max="1" step="0.01" value="0.75">
         </div>
         <div class="sl-group">
-          <label><span class="sl-name" style="color:var(--accent2)">Vn · Strategic Value</span><span class="sl-val" style="color:var(--accent2)" id="vnVal">1.20</span></label>
+          <label><span class="sl-name" style="color:var(--accent2)" data-i18n="sl.vn">Vn · Strategic Value</span><span class="sl-val" style="color:var(--accent2)" id="vnVal">1.20</span></label>
           <input type="range" class="sl-vn" id="vnSlider" min="0.8" max="1.5" step="0.05" value="1.2">
         </div>
         <div class="sl-group">
-          <label><span class="sl-name" style="color:var(--accent)">Pd · Pain Duration ×</span><span class="sl-val" style="color:var(--accent)" id="pdVal">1.60</span></label>
+          <label><span class="sl-name" style="color:var(--accent)" data-i18n="sl.pd">Pd · Pain Duration ×</span><span class="sl-val" style="color:var(--accent)" id="pdVal">1.60</span></label>
           <input type="range" class="sl-pd" id="pdSlider" min="1.2" max="3.0" step="0.1" value="1.6">
         </div>
         <div class="sl-group">
-          <label><span class="sl-name" style="color:var(--amber)">Cf · Cognitive Friction ×</span><span class="sl-val" style="color:var(--amber)" id="cfVal">1.60</span></label>
+          <label><span class="sl-name" style="color:var(--amber)" data-i18n="sl.cf">Cf · Cognitive Friction ×</span><span class="sl-val" style="color:var(--amber)" id="cfVal">1.60</span></label>
           <input type="range" class="sl-cf" id="cfSlider" min="1.2" max="3.0" step="0.1" value="1.6">
         </div>
       </div>
       <div class="calc-result">
         <div>
-          <div class="res-score-label">GL Score</div>
+          <div class="res-score-label" data-i18n="res.gl">GL Score</div>
           <div class="res-score" id="glScore">—</div>
-          <div class="res-power-label" style="margin-top:6px">Output Efficiency</div>
+          <div class="res-power-label" style="margin-top:6px" data-i18n="res.eff">Output Efficiency</div>
           <div class="res-power" id="glPower">—</div>
         </div>
         <div class="res-right">
           <div class="res-verdict" id="verdict">—</div>
-          <div class="res-interp" id="interp">Adjust the sliders to model any government program scenario.</div>
+          <div class="res-interp" id="interp" data-i18n="interp.default">Adjust the sliders to model any government program scenario.</div>
         </div>
       </div>
       <div style="margin-top:6px;">
-        <div style="font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-bottom:4px;">Sensitivity Analysis · ±30% per variable</div>
+        <div style="font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-bottom:4px;" data-i18n="sens.title">Sensitivity Analysis · ±30% per variable</div>
         <table class="sens-table" id="sensTable">
-          <thead><tr><th>Variable</th><th>Base</th><th>−30% GL</th><th>−30% Δ</th><th>+30% GL</th><th>+30% Δ</th></tr></thead>
+          <thead><tr><th data-i18n="sens.th.var">Variable</th><th data-i18n="sens.th.base">Base</th><th>−30% GL</th><th>−30% Δ</th><th>+30% GL</th><th>+30% Δ</th></tr></thead>
           <tbody id="sensBody"></tbody>
         </table>
       </div>
       <div class="tornado-wrap">
-        <div style="font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-bottom:10px;">Leverage Ranking · Tornado Chart</div>
+        <div style="font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-bottom:10px;" data-i18n="tor.title">Leverage Ranking · Tornado Chart</div>
         <div id="tornadoChart"></div>
       </div>
     </div>
@@ -424,13 +482,13 @@ footer { padding:26px clamp(20px,5vw,60px); border-top:1px solid var(--rule); di
 </section>
 
 <section id="simulator" style="background:rgba(10,12,16,1);">
-  <div class="section-eyebrow">Policy Simulator · Model Reform Impact</div>
-  <p style="font-size:14px; color:var(--muted); max-width:540px; line-height:1.75; margin-bottom:20px;">Select a real case or enter custom values. Adjust three reform levers and see exactly how much the GL score improves — and what that means for citizens and budget.</p>
+  <div class="section-eyebrow" data-i18n="sim.eyebrow">Policy Simulator · Model Reform Impact</div>
+  <p style="font-size:14px; color:var(--muted); max-width:540px; line-height:1.75; margin-bottom:20px;" data-i18n="sim.p">Select a real case or enter custom values. Adjust three reform levers and see exactly how much the GL score improves — and what that means for citizens and budget.</p>
   <div class="sim-wrap">
     <div class="sim-head">
-      <h3>Reform Scenario Engine</h3>
+      <h3 data-i18n="sim.h3">Reform Scenario Engine</h3>
       <div class="sim-preset-row">
-        <button class="sim-preset active" onclick="loadPreset('custom')" id="preset-custom">Custom</button>
+        <button class="sim-preset active" onclick="loadPreset('custom')" id="preset-custom" data-i18n="preset.custom">Custom</button>
         <button class="sim-preset" onclick="loadPreset('ma-dua')" id="preset-ma-dua">MA · DUA</button>
         <button class="sim-preset" onclick="loadPreset('tx-ui')" id="preset-tx-ui">TX · UI</button>
         <button class="sim-preset" onclick="loadPreset('fl-ui')" id="preset-fl-ui">FL · UI</button>
@@ -442,57 +500,57 @@ footer { padding:26px clamp(20px,5vw,60px); border-top:1px solid var(--rule); di
     <div class="sim-body">
       <div style="display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:14px; margin-bottom:20px; padding:16px; background:rgba(245,242,236,.03); border:1px solid var(--rule); border-radius:4px;">
         <div>
-          <div style="font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.1em; text-transform:uppercase; color:var(--green); margin-bottom:5px;">Fs · Base</div>
+          <div style="font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.1em; text-transform:uppercase; color:var(--green); margin-bottom:5px;" data-i18n="sim.fsbase">Fs · Base</div>
           <input type="number" id="simFs" value="0.44" min="0.01" max="1" step="0.01" style="width:100%; background:var(--ink3); border:1px solid var(--rule); color:var(--paper); padding:7px; font-family:'DM Mono',monospace; font-size:13px; border-radius:2px;">
         </div>
         <div>
-          <div style="font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent2); margin-bottom:5px;">Vn · Value</div>
+          <div style="font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent2); margin-bottom:5px;" data-i18n="sim.vn">Vn · Value</div>
           <input type="number" id="simVn" value="1.2" min="0.8" max="1.5" step="0.1" style="width:100%; background:var(--ink3); border:1px solid var(--rule); color:var(--paper); padding:7px; font-family:'DM Mono',monospace; font-size:13px; border-radius:2px;">
         </div>
         <div>
-          <div style="font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin-bottom:5px;">Pd · Multiplier</div>
+          <div style="font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin-bottom:5px;" data-i18n="sim.pd">Pd · Multiplier</div>
           <input type="number" id="simPd" value="3.0" min="1.2" max="3.0" step="0.1" style="width:100%; background:var(--ink3); border:1px solid var(--rule); color:var(--paper); padding:7px; font-family:'DM Mono',monospace; font-size:13px; border-radius:2px;">
         </div>
         <div>
-          <div style="font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.1em; text-transform:uppercase; color:var(--amber); margin-bottom:5px;">Cf · Multiplier</div>
+          <div style="font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.1em; text-transform:uppercase; color:var(--amber); margin-bottom:5px;" data-i18n="sim.cf">Cf · Multiplier</div>
           <input type="number" id="simCf" value="3.0" min="1.2" max="3.0" step="0.1" style="width:100%; background:var(--ink3); border:1px solid var(--rule); color:var(--paper); padding:7px; font-family:'DM Mono',monospace; font-size:13px; border-radius:2px;">
         </div>
       </div>
       <div class="sim-sliders">
         <div class="sl-group">
-          <label><span class="sl-name" style="color:var(--accent)">Reduce Pd (%)</span><span class="sl-val" style="color:var(--accent)" id="simPdPct">0%</span></label>
+          <label><span class="sl-name" style="color:var(--accent)" data-i18n="sim.rpd">Reduce Pd (%)</span><span class="sl-val" style="color:var(--accent)" id="simPdPct">0%</span></label>
           <input type="range" class="sl-pd" id="simPdSlider" min="0" max="60" step="1" value="0">
         </div>
         <div class="sl-group">
-          <label><span class="sl-name" style="color:var(--amber)">Reduce Cf (%)</span><span class="sl-val" style="color:var(--amber)" id="simCfPct">0%</span></label>
+          <label><span class="sl-name" style="color:var(--amber)" data-i18n="sim.rcf">Reduce Cf (%)</span><span class="sl-val" style="color:var(--amber)" id="simCfPct">0%</span></label>
           <input type="range" class="sl-cf" id="simCfSlider" min="0" max="60" step="1" value="0">
         </div>
         <div class="sl-group">
-          <label><span class="sl-name" style="color:var(--green)">Increase Fs (%)</span><span class="sl-val" style="color:var(--green)" id="simFsPct">0%</span></label>
+          <label><span class="sl-name" style="color:var(--green)" data-i18n="sim.ifs">Increase Fs (%)</span><span class="sl-val" style="color:var(--green)" id="simFsPct">0%</span></label>
           <input type="range" class="sl-fs" id="simFsSlider" min="0" max="30" step="1" value="0">
         </div>
       </div>
       <div class="sim-result-row">
         <div class="sim-metric">
-          <div class="sim-metric-label">Current GL</div>
+          <div class="sim-metric-label" data-i18n="sim.cur">Current GL</div>
           <div class="sim-metric-val" id="simCurrentGL" style="color:var(--accent);">—</div>
           <div style="font-family:'DM Mono',monospace; font-size:10px; color:var(--muted); margin-top:4px;" id="simCurrentEff">—</div>
         </div>
         <div class="sim-arrow">→</div>
         <div class="sim-metric">
-          <div class="sim-metric-label">Simulated GL</div>
+          <div class="sim-metric-label" data-i18n="sim.new">Simulated GL</div>
           <div class="sim-metric-val" id="simNewGL" style="color:var(--amber);">—</div>
           <div style="font-family:'DM Mono',monospace; font-size:10px; color:var(--muted); margin-top:4px;" id="simNewEff">—</div>
         </div>
         <div class="sim-arrow">→</div>
         <div class="sim-improvement">
-          <div class="sim-improvement-label">GL Improvement</div>
+          <div class="sim-improvement-label" data-i18n="sim.imp">GL Improvement</div>
           <div class="sim-improvement-val" id="simDeltaGL">—</div>
           <div class="sim-improvement-pct" id="simDeltaPct">—</div>
         </div>
       </div>
       <table class="sim-table">
-        <thead><tr><th>Variable</th><th>Current</th><th>After Reform</th><th>Change</th></tr></thead>
+        <thead><tr><th data-i18n="sim.th.var">Variable</th><th data-i18n="sim.th.cur">Current</th><th data-i18n="sim.th.after">After Reform</th><th data-i18n="sim.th.change">Change</th></tr></thead>
         <tbody id="simTableBody"></tbody>
       </table>
     </div>
@@ -500,23 +558,23 @@ footer { padding:26px clamp(20px,5vw,60px); border-top:1px solid var(--rule); di
 </section>
 
 <section id="ledger">
-  <div class="section-eyebrow">Full Denominator Ledger · Who Actually Pays the Friction</div>
-  <p style="font-size:14px; color:var(--muted); max-width:620px; line-height:1.75; margin-bottom:22px;">The friction charge is not one bill. It is two, paid by two different parties. <strong style="color:var(--paper)">Institutional friction</strong> is paid out of the budget, in processing, re-processing, appeals and re-submissions. <strong style="color:var(--paper)">Citizen friction</strong> is paid in hours — and hours are paid by people who cannot refuse to wait. A ledger that records only the first is a ledger that has quietly written off the second.</p>
+  <div class="section-eyebrow" data-i18n="ledger.eyebrow">Full Denominator Ledger · Who Actually Pays the Friction</div>
+  <p style="font-size:14px; color:var(--muted); max-width:620px; line-height:1.75; margin-bottom:22px;" data-i18n="ledger.p">The friction charge is not one bill. It is two, paid by two different parties. <strong style="color:var(--paper)">Institutional friction</strong> is paid out of the budget, in processing, re-processing, appeals and re-submissions. <strong style="color:var(--paper)">Citizen friction</strong> is paid in hours — and hours are paid by people who cannot refuse to wait. A ledger that records only the first is a ledger that has quietly written off the second.</p>
   <div class="input-row">
     <div class="input-cell">
-      <label>Agency Annual Budget (USD)</label>
+      <label data-i18n="ledger.budget">Agency Annual Budget (USD)</label>
       <input type="number" id="budgetInput" value="500000000" min="1000000" step="1000000">
     </div>
     <div class="input-cell">
-      <label>Annual Claimants (caseload)</label>
+      <label data-i18n="ledger.caseload">Annual Claimants (caseload)</label>
       <input type="number" id="caseloadInput" value="100000" min="1000" step="1000">
     </div>
     <div class="input-cell">
-      <label>Mean Hourly Wage (USD)</label>
+      <label data-i18n="ledger.wage">Mean Hourly Wage (USD)</label>
       <input type="number" id="wageInput" value="28" min="1" step="1">
     </div>
     <div class="input-cell">
-      <label>Institutional Share α</label>
+      <label data-i18n="ledger.alpha">Institutional Share α</label>
       <input type="range" id="alphaSlider" min="0.20" max="0.50" step="0.01" value="0.35">
       <div class="range-read" id="alphaDisplay">0.35</div>
     </div>
@@ -533,61 +591,407 @@ footer { padding:26px clamp(20px,5vw,60px); border-top:1px solid var(--rule); di
 
 </div>
 <script>
+/* ══════════ i18n ══════════ */
+var LANGS=['en','tw','cn','es'];
+var HTML_LANG={en:'en',tw:'zh-Hant',cn:'zh-Hans',es:'es'};
+var LANG='en';
+
+var I18N={
+en:{
+ 'nav.origin':'Origin','nav.formula':'Formula','nav.benchmark':'Benchmark','nav.calculator':'Calculator','nav.simulator':'Simulator','nav.ledger':'Ledger',
+ 'hero.eyebrow':'GL Framework · Governance Diagnostic Engine',
+ 'hero.h1':'The budget was never<br>the problem.<br><em>The denominator was.</em>',
+ 'hero.sub':'Every dollar invested in policy has an output efficiency. GL measures it. When the denominator wins, citizens lose — and budgets keep growing without results.',
+ 'hero.cta1':'See 4-State Benchmark','hero.cta2':'Run Scenario',
+ 'formula.eyebrow':'The Formula Decoded',
+ 'f.fs.label':'Flow Success Rate',
+ 'f.fs.desc':'What share of eligible citizens successfully complete the intended policy action? Measured from real process outcomes — not system outputs.',
+ 'f.fs.scale':'Scale: 0.0 → 1.0',
+ 'f.vn.label':'Strategic Value',
+ 'f.vn.desc':'How critical is this service to social stability? Unemployment insurance is not a convenience — it is the social safety valve that prevents collapse.',
+ 'f.vn.scale':'Scale: 0.8 → 1.5',
+ 'f.pd.label':'Pain Duration',
+ 'f.pd.desc':'How many hours of suffering does the system impose? Every wait, every re-submission, every unexplained denial is measured here as real human cost.',
+ 'f.pd.scale':'Multiplier: 1.2× → 3.0×',
+ 'f.cf.label':'Cognitive Friction',
+ 'f.cf.desc':'How complex are the rules? How many documents? How many decision-makers? Can a citizen understand what is required without professional help?',
+ 'f.cf.scale':'Multiplier: 1.2× → 3.0×',
+ 'f.div.label':'GL Score',
+ 'f.div.desc':'High GL = policy intent reaches citizens. &nbsp;·&nbsp; GL &lt; 0.3 = structural collapse. &nbsp;·&nbsp; The denominator is never an accident — it accumulates layer by layer, year by year, until no one remembers why each rule was added.',
+ 'sn.h':'Scale Boundary · Read Before Comparing Any Two Scores',
+ 'sn.b':'The numerator can move within <code>1.0 × 1.5 = 1.5</code>. The denominator can move within <code>2.5 × 2.5 = 6.25</code>. So the formula\'s downward range is <b>four times wider than its upward range</b> — GL is structurally pessimistic by construction. It is built to detect collapse, not to certify excellence.<br><br>That is a design choice, not a law of nature. State it plainly: <b>a low GL is not proof of bad governance</b> (a well-run program that pays almost nobody still scores low), and <b>a high GL is not proof of good governance</b> (an efficiently delivered wrong policy scores high). GL measures <b>delivery</b>. It never measures <b>legitimacy</b>. Read it as a locating device, not a verdict.',
+ 'power.eyebrow':'Output Efficiency · What GL Really Means',
+ 'power.p':'Think of GL as the output efficiency of a policy engine. For every $1 invested in policy intent, how much actually reaches the citizen? The denominator is friction loss — and friction loss is not waste in the abstract. It is the anxiety, the sleepless nights, the skipped meals of people waiting for money that should already be theirs.',
+ 'cases.eyebrow':'Multi-Dimensional Benchmark · Public Data',
+ 'cases.p':'Two diagnostic lenses: same state across different programs, and same program across different states. All scores derived from public records — no internal system access required.',
+ 'tab.ui':'Unemployment Insurance · 4 States','tab.ma':'Massachusetts · 3 Programs','tab.snap':'SNAP Food Assistance · 4 States',
+ 'panel.ui.fed':'FEDERAL BENCHMARK: 87% of first payments within 14 days. As of June 2024, only 24% of states meet this standard.',
+ 'panel.ui.p':'A single GL score cannot tell you <em>who</em> failed. So each card carries a second score. <strong style="color:var(--paper)">GL designed</strong> is what the statute permits — weeks, maximum benefit, waiting period, filing channel — with execution held constant. <strong style="color:var(--paper)">Gap</strong> is everything the agency lost between that ceiling and reality. A large gap is an execution failure. A low designed ceiling is a legislative one. They call for different remedies from different actors, and conflating them lets each side blame the other.',
+ 'panel.ma.p':'Same government. Same citizens. Three different programs — three different GL scores. This reveals which programs are consuming the most budget through administrative friction, and where intervention has the highest leverage.',
+ 'panel.snap.p':'Same federal program. Same policy intent. Four different states — four different GL scores. The variation is not about policy design. It is about how each state has layered the denominator.',
+ 'calc.eyebrow':'Interactive GL Calculator · Model Any Scenario',
+ 'calc.h3':'Scenario Diagnostic Engine &nbsp;·&nbsp; Adjust variables to model any government program',
+ 'sl.fs':'Fs · Flow Success Rate','sl.vn':'Vn · Strategic Value','sl.pd':'Pd · Pain Duration ×','sl.cf':'Cf · Cognitive Friction ×',
+ 'res.gl':'GL Score','res.eff':'Output Efficiency',
+ 'interp.default':'Adjust the sliders to model any government program scenario.',
+ 'sens.title':'Sensitivity Analysis · ±30% per variable','sens.th.var':'Variable','sens.th.base':'Base',
+ 'tor.title':'Leverage Ranking · Tornado Chart',
+ 'sim.eyebrow':'Policy Simulator · Model Reform Impact',
+ 'sim.p':'Select a real case or enter custom values. Adjust three reform levers and see exactly how much the GL score improves — and what that means for citizens and budget.',
+ 'sim.h3':'Reform Scenario Engine','preset.custom':'Custom',
+ 'sim.fsbase':'Fs · Base','sim.vn':'Vn · Value','sim.pd':'Pd · Multiplier','sim.cf':'Cf · Multiplier',
+ 'sim.rpd':'Reduce Pd (%)','sim.rcf':'Reduce Cf (%)','sim.ifs':'Increase Fs (%)',
+ 'sim.cur':'Current GL','sim.new':'Simulated GL','sim.imp':'GL Improvement',
+ 'sim.th.var':'Variable','sim.th.cur':'Current','sim.th.after':'After Reform','sim.th.change':'Change',
+ 'ledger.eyebrow':'Full Denominator Ledger · Who Actually Pays the Friction',
+ 'ledger.p':'The friction charge is not one bill. It is two, paid by two different parties. <strong style="color:var(--paper)">Institutional friction</strong> is paid out of the budget, in processing, re-processing, appeals and re-submissions. <strong style="color:var(--paper)">Citizen friction</strong> is paid in hours — and hours are paid by people who cannot refuse to wait. A ledger that records only the first is a ledger that has quietly written off the second.',
+ 'ledger.budget':'Agency Annual Budget (USD)','ledger.caseload':'Annual Claimants (caseload)','ledger.wage':'Mean Hourly Wage (USD)','ledger.alpha':'Institutional Share α',
+ 'verdict.high':'High Fluency','verdict.func':'Functional — With Drag','verdict.stress':'Stress Zone','verdict.fail':'Structural Failure','verdict.collapse':'Flow Collapse',
+ 'interp.high':'Policy intent reaches citizens with minimal friction loss. System operating near design potential.',
+ 'interp.func':'Services work, but denominator friction is measurable. Targeted reduction would unlock significant gains.',
+ 'interp.stress':'Denominator forces are dominant. Citizens bear disproportionate burden. Structural reform is urgent.',
+ 'interp.fail':'The denominator has overwhelmed the system. Policy investment is being consumed before reaching citizens.',
+ 'interp.collapse':'Critical intervention required. The system is not delivering its intended function.',
+ 'suffix.eff':' output efficiency',
+ 'power.desc':'For every $1 invested in policy, <strong style="color:var(--paper)">{n} cents</strong> reaches the citizen. The rest is friction loss.',
+ 'case.actual':'GL actual','case.gld':'GL designed (statutory ceiling)','case.gap':'Gap — lost in delivery',
+ 'case.gapLine':'{label} · {pct}% of the ceiling lost','case.basis':'Ceiling basis: {b}',
+ 'diag.legis':'Legislative design failure','diag.exec':'Execution collapse','diag.mixed':'Mixed failure',
+ 'ledger.c1.label':'Institutional Friction',
+ 'ledger.c1.sub':'Paid out of the agency budget — processing, re-processing, appeals, re-submissions. This half is visible in the accounts, which is why it is the only half anyone measures.',
+ 'ledger.c2.label':'Citizen Time · per year',
+ 'ledger.c2.sub':'{case} claimants × {h} h each. At Pd {pd}×, the queue costs each person roughly {h} hours of waiting, re-filing and decoding.',
+ 'ledger.c3.label':'Citizen Cost Equivalent',
+ 'ledger.c3.sub':'Those hours valued at ${w}/hour. This money never passes through the agency — which is precisely why it never appears in an agency budget.',
+ 'ledger.c4.label':'Halving the Denominator Recovers',
+ 'ledger.c4.sub':'Institutional only. It frees budget and shortens the queue — but it returns <strong style="color:var(--paper)">zero hours</strong> to claimants unless layers are actually removed.',
+ 'ledger.note1':'<b>1 − GL = {p}%</b> of policy intent never reaches citizens. That shortfall is not all administrative cost. It splits three ways: institutional friction, citizen time, and — usually the largest part in collapse cases — <b>benefits never paid at all</b>. This ledger measures the first two. It does not price the third, because an unpaid benefit is not an administrative cost; it is a policy outcome, and it is already counted inside <b>Fs</b>. Counting it here as well would charge the same dollar twice.',
+ 'ledger.note2':'<b>Why “halving the denominator” is not “saving twice the money.”</b> Institutional friction is what the agency spends processing. Citizen hours are what people spend waiting. Halving the denominator halves the first and leaves the second untouched — institutional savings do not hand back a single hour of someone\'s life. The hours only return when the layers themselves are removed, not merely sped up. Optimization shortens the queue. Deletion ends it.',
+ 'hours':'hours'
+},
+tw:{
+ 'nav.origin':'起源','nav.formula':'公式','nav.benchmark':'基準','nav.calculator':'計算器','nav.simulator':'模擬器','nav.ledger':'帳本',
+ 'hero.eyebrow':'GL 框架 · 治理診斷引擎',
+ 'hero.h1':'預算從來不是<br>問題所在。<br><em>分母才是。</em>',
+ 'hero.sub':'每一塊錢投進政策，都有一個產出效率。GL 就是在量它。當分母贏了，公民就輸了——而預算會一直長大，卻長不出結果。',
+ 'hero.cta1':'看四州基準','hero.cta2':'跑一個情境',
+ 'formula.eyebrow':'拆解公式',
+ 'f.fs.label':'流程成功率',
+ 'f.fs.desc':'符合資格的人裡，有多少比例真的完成了政策要求的動作？量的是真實流程結果，不是系統的輸出報表。',
+ 'f.fs.scale':'範圍：0.0 → 1.0',
+ 'f.vn.label':'戰略價值',
+ 'f.vn.desc':'這項服務對社會穩定有多關鍵？失業保險不是便民措施——它是防止崩潰的社會安全閥。',
+ 'f.vn.scale':'範圍：0.8 → 1.5',
+ 'f.pd.label':'痛苦時長',
+ 'f.pd.desc':'這個系統強加了多少小時的痛苦？每一次等待、每一次重交、每一次沒有解釋的駁回，在這裡都算成真實的人的成本。',
+ 'f.pd.scale':'乘數：1.2× → 3.0×',
+ 'f.cf.label':'認知摩擦',
+ 'f.cf.desc':'規則有多複雜？要幾份文件？經過幾個決策者？一個公民不靠專業協助，能不能看懂自己要做什麼？',
+ 'f.cf.scale':'乘數：1.2× → 3.0×',
+ 'f.div.label':'GL 分數',
+ 'f.div.desc':'GL 高 = 政策意圖真的到達公民。 &nbsp;·&nbsp; GL &lt; 0.3 = 結構性崩潰。 &nbsp;·&nbsp; 分母從來不是意外——它一層一層、一年一年累積，直到沒有人記得每一條規則是為什麼加上的。',
+ 'sn.h':'尺度邊界 · 比較任何兩個分數之前先讀',
+ 'sn.b':'分子只能在 <code>1.0 × 1.5 = 1.5</code> 之內移動。分母可以在 <code>2.5 × 2.5 = 6.25</code> 之內移動。所以這條公式的<b>下行區間是上行區間的四倍寬</b>——GL 在結構上就是偏悲觀的。它是造來偵測崩潰的，不是拿來認證卓越的。<br><br>這是設計選擇，不是自然法則。要講明白：<b>低 GL 不等於治理差</b>（一個運作良好、卻幾乎不發錢的計畫，分數一樣低），<b>高 GL 也不等於治理好</b>（一個高效率送出的錯誤政策，分數一樣高）。GL 量的是<b>交付</b>，從不量<b>正當性</b>。把它當定位工具讀，不要當判決書。',
+ 'power.eyebrow':'產出效率 · GL 到底在講什麼',
+ 'power.p':'把 GL 想成一台政策引擎的產出效率。每 1 塊錢投進政策意圖，有多少真的到達公民手上？分母就是摩擦損失——而摩擦損失不是抽象的浪費。它是一個個在等一筆本該早就是他們的錢的人，焦慮、失眠、少吃一頓飯。',
+ 'cases.eyebrow':'多維基準 · 公開數據',
+ 'cases.p':'兩副診斷透鏡：同一個州、不同計畫；同一個計畫、不同州。所有分數都來自公開紀錄——不需要任何內部系統權限。',
+ 'tab.ui':'失業保險 · 四州','tab.ma':'麻州 · 三個計畫','tab.snap':'SNAP 食品援助 · 四州',
+ 'panel.ui.fed':'聯邦基準：87% 的首次給付須在 14 天內發出。截至 2024 年 6 月，只有 24% 的州達到這個標準。',
+ 'panel.ui.p':'一個 GL 分數沒辦法告訴你「是誰失敗」。所以每一張卡都帶第二個分數。<strong style="color:var(--paper)">GL 設計值</strong>是法律允許的上限——週數、最高給付、等待週、申報管道——把執行力固定住。<strong style="color:var(--paper)">缺口</strong>是行政機關從那個上限到現實之間，丟掉的全部。缺口大，是執行失敗。上限本身低，是立法失敗。兩者要不同的角色用不同的藥方，混在一起講，就變成互相指責。',
+ 'panel.ma.p':'同一個政府。同一批公民。三個不同的計畫——三個不同的 GL。這能看出哪些計畫正在用行政摩擦吃掉最多預算，以及介入的槓桿在哪裡最高。',
+ 'panel.snap.p':'同一個聯邦計畫。同一個政策意圖。四個不同的州——四個不同的 GL。差異不在政策設計，而在每個州把分母疊了幾層。',
+ 'calc.eyebrow':'互動 GL 計算器 · 模擬任何情境',
+ 'calc.h3':'情境診斷引擎 &nbsp;·&nbsp; 調整變數，模擬任何政府計畫',
+ 'sl.fs':'Fs · 流程成功率','sl.vn':'Vn · 戰略價值','sl.pd':'Pd · 痛苦時長 ×','sl.cf':'Cf · 認知摩擦 ×',
+ 'res.gl':'GL 分數','res.eff':'產出效率',
+ 'interp.default':'拉動滑桿，模擬任何政府計畫的情境。',
+ 'sens.title':'敏感度分析 · 每個變數 ±30%','sens.th.var':'變數','sens.th.base':'基準',
+ 'tor.title':'槓桿排序 · 龍捲風圖',
+ 'sim.eyebrow':'政策模擬器 · 模擬改革影響',
+ 'sim.p':'選一個真實案例，或自己輸入數值。拉動三個改革槓桿，看 GL 分數到底能改善多少——以及那對公民和預算意味著什麼。',
+ 'sim.h3':'改革情境引擎','preset.custom':'自訂',
+ 'sim.fsbase':'Fs · 基準','sim.vn':'Vn · 價值','sim.pd':'Pd · 乘數','sim.cf':'Cf · 乘數',
+ 'sim.rpd':'降低 Pd（%）','sim.rcf':'降低 Cf（%）','sim.ifs':'提高 Fs（%）',
+ 'sim.cur':'目前 GL','sim.new':'模擬後 GL','sim.imp':'GL 改善',
+ 'sim.th.var':'變數','sim.th.cur':'目前','sim.th.after':'改革後','sim.th.change':'變化',
+ 'ledger.eyebrow':'完整分母帳本 · 摩擦到底是誰在付',
+ 'ledger.p':'摩擦的帳單不是一張，是兩張，由兩個不同的主體付。<strong style="color:var(--paper)">機構摩擦</strong>從預算裡付：處理、重處理、申訴、重交。<strong style="color:var(--paper)">公民摩擦</strong>用小時付——而小時是那些不能拒絕等待的人付的。只記第一張的帳本，是一本悄悄把第二張註銷掉的帳本。',
+ 'ledger.budget':'機關年度預算（美元）','ledger.caseload':'年度申請人數','ledger.wage':'平均時薪（美元）','ledger.alpha':'機構佔比 α',
+ 'verdict.high':'高度順暢','verdict.func':'可用·有拖曳','verdict.stress':'壓力區','verdict.fail':'結構性失敗','verdict.collapse':'流程崩塌',
+ 'interp.high':'政策意圖以最小的摩擦損失到達公民。系統運作接近設計潛能。',
+ 'interp.func':'服務能跑，但分母的摩擦是可測的。有針對性地壓低它，能釋放可觀的增益。',
+ 'interp.stress':'分母的力量已經主導。公民承擔了不成比例的負擔。結構改革刻不容緩。',
+ 'interp.fail':'分母已經壓垮系統。政策的投入在到達公民之前就被吃掉了。',
+ 'interp.collapse':'需要緊急介入。系統已經沒有在交付它該交付的功能。',
+ 'suffix.eff':' 產出效率',
+ 'power.desc':'每 1 塊錢投進政策，有 <strong style="color:var(--paper)">{n} 分</strong>到達公民。其餘都是摩擦損失。',
+ 'case.actual':'GL 實際值','case.gld':'GL 設計值（法定上限）','case.gap':'缺口——交付中丟掉的',
+ 'case.gapLine':'{label} · 損失上限的 {pct}%','case.basis':'上限依據：{b}',
+ 'diag.legis':'立法設計失敗','diag.exec':'執行崩塌','diag.mixed':'混合失敗',
+ 'ledger.c1.label':'機構摩擦',
+ 'ledger.c1.sub':'從機關預算裡付：處理、重處理、申訴、重交。這一半在帳上看得見，所以也是唯一有人在量的那一半。',
+ 'ledger.c2.label':'公民時間 · 每年',
+ 'ledger.c2.sub':'{case} 名申請人 × 每人 {h} 小時。在 Pd {pd}× 之下，排隊讓每個人付出約 {h} 小時的等待、重填、讀懂規則。',
+ 'ledger.c3.label':'公民成本折算',
+ 'ledger.c3.sub':'這些小時按每小時 ${w} 折算。這筆錢從不經過機關——這正是它從不出現在機關預算裡的原因。',
+ 'ledger.c4.label':'分母砍半可回收',
+ 'ledger.c4.sub':'只有機構那一半。它釋放預算、縮短隊伍——但只要沒有真的刪掉層級，它還給申請人的是<strong style="color:var(--paper)">零小時</strong>。',
+ 'ledger.note1':'<b>1 − GL = {p}%</b> 的政策意圖從未到達公民。這個缺口不全是行政成本。它分三塊：機構摩擦、公民時間，以及——在崩塌案例裡通常是最大的一塊——<b>根本沒發出去的給付</b>。這本帳只量前兩塊。它不給第三塊定價，因為一筆沒發出去的給付不是行政成本，它是政策結果，而且已經算在 <b>Fs</b> 裡面。在這裡再算一次，等於同一塊錢收兩次。',
+ 'ledger.note2':'<b>為什麼「分母砍半」不等於「省下兩倍的錢」。</b>機構摩擦是機關在處理上花的錢。公民小時是人在等待上花的時間。分母砍半，砍掉的是前者，後者原封不動——機構省了錢，不會把任何一個小時還給誰的人生。小時只有在層級本身被刪掉時才會回來，光是把流程加速不會。優化縮短隊伍。刪除才終結它。',
+ 'hours':'小時'
+},
+cn:{
+ 'nav.origin':'起源','nav.formula':'公式','nav.benchmark':'基准','nav.calculator':'计算器','nav.simulator':'模拟器','nav.ledger':'账本',
+ 'hero.eyebrow':'GL 框架 · 治理诊断引擎',
+ 'hero.h1':'预算从来不是<br>问题所在。<br><em>分母才是。</em>',
+ 'hero.sub':'每一块钱投进政策，都有一个产出效率。GL 就是在量它。当分母赢了，公民就输了——而预算会一直长大，却长不出结果。',
+ 'hero.cta1':'看四州基准','hero.cta2':'跑一个情境',
+ 'formula.eyebrow':'拆解公式',
+ 'f.fs.label':'流程成功率',
+ 'f.fs.desc':'符合资格的人里，有多少比例真的完成了政策要求的动作？量的是真实流程结果，不是系统的输出报表。',
+ 'f.fs.scale':'范围：0.0 → 1.0',
+ 'f.vn.label':'战略价值',
+ 'f.vn.desc':'这项服务对社会稳定有多关键？失业保险不是便民措施——它是防止崩溃的社会安全阀。',
+ 'f.vn.scale':'范围：0.8 → 1.5',
+ 'f.pd.label':'痛苦时长',
+ 'f.pd.desc':'这个系统强加了多少小时的痛苦？每一次等待、每一次重交、每一次没有解释的驳回，在这里都算成真实的人的成本。',
+ 'f.pd.scale':'乘数：1.2× → 3.0×',
+ 'f.cf.label':'认知摩擦',
+ 'f.cf.desc':'规则有多复杂？要几份文件？经过几个决策者？一个公民不靠专业协助，能不能看懂自己要做什么？',
+ 'f.cf.scale':'乘数：1.2× → 3.0×',
+ 'f.div.label':'GL 分数',
+ 'f.div.desc':'GL 高 = 政策意图真的到达公民。 &nbsp;·&nbsp; GL &lt; 0.3 = 结构性崩溃。 &nbsp;·&nbsp; 分母从来不是意外——它一层一层、一年一年累积，直到没有人记得每一条规则是为什么加上的。',
+ 'sn.h':'尺度边界 · 比较任何两个分数之前先读',
+ 'sn.b':'分子只能在 <code>1.0 × 1.5 = 1.5</code> 之内移动。分母可以在 <code>2.5 × 2.5 = 6.25</code> 之内移动。所以这条公式的<b>下行区间是上行区间的四倍宽</b>——GL 在结构上就是偏悲观的。它是造来侦测崩溃的，不是拿来认证卓越的。<br><br>这是设计选择，不是自然法则。要讲明白：<b>低 GL 不等于治理差</b>（一个运作良好、却几乎不发钱的计划，分数一样低），<b>高 GL 也不等于治理好</b>（一个高效率送出的错误政策，分数一样高）。GL 量的是<b>交付</b>，从不量<b>正当性</b>。把它当定位工具读，不要当判决书。',
+ 'power.eyebrow':'产出效率 · GL 到底在讲什么',
+ 'power.p':'把 GL 想成一台政策引擎的产出效率。每 1 块钱投进政策意图，有多少真的到达公民手上？分母就是摩擦损失——而摩擦损失不是抽象的浪费。它是一个个在等一笔本该早就是他们的钱的人，焦虑、失眠、少吃一顿饭。',
+ 'cases.eyebrow':'多维基准 · 公开数据',
+ 'cases.p':'两副诊断透镜：同一个州、不同计划；同一个计划、不同州。所有分数都来自公开记录——不需要任何内部系统权限。',
+ 'tab.ui':'失业保险 · 四州','tab.ma':'麻州 · 三个计划','tab.snap':'SNAP 食品援助 · 四州',
+ 'panel.ui.fed':'联邦基准：87% 的首次给付须在 14 天内发出。截至 2024 年 6 月，只有 24% 的州达到这个标准。',
+ 'panel.ui.p':'一个 GL 分数没办法告诉你“是谁失败”。所以每一张卡都带第二个分数。<strong style="color:var(--paper)">GL 设计值</strong>是法律允许的上限——周数、最高给付、等待周、申报渠道——把执行力固定住。<strong style="color:var(--paper)">缺口</strong>是行政机关从那个上限到现实之间，丢掉的全部。缺口大，是执行失败。上限本身低，是立法失败。两者要不同的角色用不同的药方，混在一起讲，就变成互相指责。',
+ 'panel.ma.p':'同一个政府。同一批公民。三个不同的计划——三个不同的 GL。这能看出哪些计划正在用行政摩擦吃掉最多预算，以及介入的杠杆在哪里最高。',
+ 'panel.snap.p':'同一个联邦计划。同一个政策意图。四个不同的州——四个不同的 GL。差异不在政策设计，而在每个州把分母叠了几层。',
+ 'calc.eyebrow':'交互 GL 计算器 · 模拟任何情境',
+ 'calc.h3':'情境诊断引擎 &nbsp;·&nbsp; 调整变量，模拟任何政府计划',
+ 'sl.fs':'Fs · 流程成功率','sl.vn':'Vn · 战略价值','sl.pd':'Pd · 痛苦时长 ×','sl.cf':'Cf · 认知摩擦 ×',
+ 'res.gl':'GL 分数','res.eff':'产出效率',
+ 'interp.default':'拉动滑杆，模拟任何政府计划的情境。',
+ 'sens.title':'敏感度分析 · 每个变量 ±30%','sens.th.var':'变量','sens.th.base':'基准',
+ 'tor.title':'杠杆排序 · 龙卷风图',
+ 'sim.eyebrow':'政策模拟器 · 模拟改革影响',
+ 'sim.p':'选一个真实案例，或自己输入数值。拉动三个改革杠杆，看 GL 分数到底能改善多少——以及那对公民和预算意味着什么。',
+ 'sim.h3':'改革情境引擎','preset.custom':'自定义',
+ 'sim.fsbase':'Fs · 基准','sim.vn':'Vn · 价值','sim.pd':'Pd · 乘数','sim.cf':'Cf · 乘数',
+ 'sim.rpd':'降低 Pd（%）','sim.rcf':'降低 Cf（%）','sim.ifs':'提高 Fs（%）',
+ 'sim.cur':'当前 GL','sim.new':'模拟后 GL','sim.imp':'GL 改善',
+ 'sim.th.var':'变量','sim.th.cur':'当前','sim.th.after':'改革后','sim.th.change':'变化',
+ 'ledger.eyebrow':'完整分母账本 · 摩擦到底是谁在付',
+ 'ledger.p':'摩擦的账单不是一张，是两张，由两个不同的主体付。<strong style="color:var(--paper)">机构摩擦</strong>从预算里付：处理、重处理、申诉、重交。<strong style="color:var(--paper)">公民摩擦</strong>用小时付——而小时是那些不能拒绝等待的人付的。只记第一张的账本，是一本悄悄把第二张注销掉的账本。',
+ 'ledger.budget':'机构年度预算（美元）','ledger.caseload':'年度申请人数','ledger.wage':'平均时薪（美元）','ledger.alpha':'机构占比 α',
+ 'verdict.high':'高度顺畅','verdict.func':'可用·有拖曳','verdict.stress':'压力区','verdict.fail':'结构性失败','verdict.collapse':'流程崩塌',
+ 'interp.high':'政策意图以最小的摩擦损失到达公民。系统运作接近设计潜能。',
+ 'interp.func':'服务能跑，但分母的摩擦是可测的。有针对性地压低它，能释放可观的增益。',
+ 'interp.stress':'分母的力量已经主导。公民承担了不成比例的负担。结构改革刻不容缓。',
+ 'interp.fail':'分母已经压垮系统。政策的投入在到达公民之前就被吃掉了。',
+ 'interp.collapse':'需要紧急介入。系统已经没有在交付它该交付的功能。',
+ 'suffix.eff':' 产出效率',
+ 'power.desc':'每 1 块钱投进政策，有 <strong style="color:var(--paper)">{n} 分</strong>到达公民。其余都是摩擦损失。',
+ 'case.actual':'GL 实际值','case.gld':'GL 设计值（法定上限）','case.gap':'缺口——交付中丢掉的',
+ 'case.gapLine':'{label} · 损失上限的 {pct}%','case.basis':'上限依据：{b}',
+ 'diag.legis':'立法设计失败','diag.exec':'执行崩塌','diag.mixed':'混合失败',
+ 'ledger.c1.label':'机构摩擦',
+ 'ledger.c1.sub':'从机构预算里付：处理、重处理、申诉、重交。这一半在账上看得见，所以也是唯一有人在量的那一半。',
+ 'ledger.c2.label':'公民时间 · 每年',
+ 'ledger.c2.sub':'{case} 名申请人 × 每人 {h} 小时。在 Pd {pd}× 之下，排队让每个人付出约 {h} 小时的等待、重填、读懂规则。',
+ 'ledger.c3.label':'公民成本折算',
+ 'ledger.c3.sub':'这些小时按每小时 ${w} 折算。这笔钱从不经过机构——这正是它从不出现在机构预算里的原因。',
+ 'ledger.c4.label':'分母砍半可回收',
+ 'ledger.c4.sub':'只有机构那一半。它释放预算、缩短队伍——但只要没有真的删掉层级，它还给申请人的是<strong style="color:var(--paper)">零小时</strong>。',
+ 'ledger.note1':'<b>1 − GL = {p}%</b> 的政策意图从未到达公民。这个缺口不全是行政成本。它分三块：机构摩擦、公民时间，以及——在崩塌案例里通常是最大的一块——<b>根本没发出去的给付</b>。这本账只量前两块。它不给第三块定价，因为一笔没发出去的给付不是行政成本，它是政策结果，而且已经算在 <b>Fs</b> 里面。在这里再算一次，等于同一块钱收两次。',
+ 'ledger.note2':'<b>为什么“分母砍半”不等于“省下两倍的钱”。</b>机构摩擦是机构在处理上花的钱。公民小时是人在等待上花的时间。分母砍半，砍掉的是前者，后者原封不动——机构省了钱，不会把任何一个小时还给谁的人生。小时只有在层级本身被删掉时才会回来，光是把流程加速不会。优化缩短队伍。删除才终结它。',
+ 'hours':'小时'
+},
+es:{
+ 'nav.origin':'Origen','nav.formula':'Fórmula','nav.benchmark':'Referente','nav.calculator':'Calculadora','nav.simulator':'Simulador','nav.ledger':'Libro',
+ 'hero.eyebrow':'Marco GL · Motor de Diagnóstico de Gobernanza',
+ 'hero.h1':'El presupuesto nunca fue<br>el problema.<br><em>El denominador sí.</em>',
+ 'hero.sub':'Cada dólar invertido en política tiene una eficiencia de salida. GL la mide. Cuando gana el denominador, pierden los ciudadanos — y los presupuestos siguen creciendo sin resultados.',
+ 'hero.cta1':'Ver referente de 4 estados','hero.cta2':'Ejecutar un escenario',
+ 'formula.eyebrow':'La fórmula descifrada',
+ 'f.fs.label':'Tasa de Éxito del Flujo',
+ 'f.fs.desc':'¿Qué proporción de ciudadanos elegibles completa realmente la acción prevista por la política? Se mide por resultados reales del proceso, no por los informes del sistema.',
+ 'f.fs.scale':'Escala: 0.0 → 1.0',
+ 'f.vn.label':'Valor Estratégico',
+ 'f.vn.desc':'¿Qué tan crítica es esta prestación para la estabilidad social? El seguro de desempleo no es una comodidad: es la válvula de seguridad que evita el colapso.',
+ 'f.vn.scale':'Escala: 0.8 → 1.5',
+ 'f.pd.label':'Duración del Sufrimiento',
+ 'f.pd.desc':'¿Cuántas horas de sufrimiento impone el sistema? Cada espera, cada reenvío, cada negativa sin explicación se mide aquí como costo humano real.',
+ 'f.pd.scale':'Multiplicador: 1.2× → 3.0×',
+ 'f.cf.label':'Fricción Cognitiva',
+ 'f.cf.desc':'¿Qué tan complejas son las reglas? ¿Cuántos documentos? ¿Cuántos decisores? ¿Puede un ciudadano entender lo que se le exige sin ayuda profesional?',
+ 'f.cf.scale':'Multiplicador: 1.2× → 3.0×',
+ 'f.div.label':'Puntuación GL',
+ 'f.div.desc':'GL alto = la intención de la política llega a los ciudadanos. &nbsp;·&nbsp; GL &lt; 0.3 = colapso estructural. &nbsp;·&nbsp; El denominador nunca es un accidente: se acumula capa por capa, año tras año, hasta que nadie recuerda por qué se añadió cada regla.',
+ 'sn.h':'Límite de escala · Leer antes de comparar dos puntuaciones',
+ 'sn.b':'El numerador puede moverse dentro de <code>1.0 × 1.5 = 1.5</code>. El denominador puede moverse dentro de <code>2.5 × 2.5 = 6.25</code>. Así, el rango a la baja de la fórmula es <b>cuatro veces más ancho que su rango al alza</b>: GL es estructuralmente pesimista por construcción. Está hecho para detectar colapso, no para certificar excelencia.<br><br>Eso es una decisión de diseño, no una ley natural. Digámoslo claro: <b>un GL bajo no prueba mala gobernanza</b> (un programa bien gestionado que casi no paga a nadie puntúa bajo), y <b>un GL alto no prueba buena gobernanza</b> (una política equivocada entregada con eficiencia puntúa alto). GL mide <b>entrega</b>. Nunca mide <b>legitimidad</b>. Léelo como un localizador, no como un veredicto.',
+ 'power.eyebrow':'Eficiencia de salida · Qué significa GL de verdad',
+ 'power.p':'Piensa en GL como la eficiencia de salida de un motor de política. Por cada $1 invertido en intención de política, ¿cuánto llega realmente al ciudadano? El denominador es la pérdida por fricción, y esa pérdida no es desperdicio abstracto. Es la ansiedad, las noches sin dormir, las comidas saltadas de quienes esperan un dinero que ya debería ser suyo.',
+ 'cases.eyebrow':'Referente multidimensional · Datos públicos',
+ 'cases.p':'Dos lentes de diagnóstico: el mismo estado en distintos programas, y el mismo programa en distintos estados. Todas las puntuaciones provienen de registros públicos: no se requiere acceso a sistemas internos.',
+ 'tab.ui':'Seguro de Desempleo · 4 Estados','tab.ma':'Massachusetts · 3 Programas','tab.snap':'SNAP Asistencia Alimentaria · 4 Estados',
+ 'panel.ui.fed':'REFERENTE FEDERAL: 87% de los primeros pagos dentro de 14 días. A junio de 2024, solo el 24% de los estados cumple este estándar.',
+ 'panel.ui.p':'Una sola puntuación GL no dice <em>quién</em> falló. Por eso cada tarjeta lleva una segunda puntuación. <strong style="color:var(--paper)">GL diseñado</strong> es lo que permite el estatuto — semanas, beneficio máximo, período de espera, canal de solicitud — manteniendo constante la ejecución. <strong style="color:var(--paper)">Gap</strong> es todo lo que la agencia perdió entre ese techo y la realidad. Un gap grande es un fallo de ejecución. Un techo diseñado bajo es un fallo legislativo. Exigen remedios distintos de actores distintos, y confundirlos deja que cada lado culpe al otro.',
+ 'panel.ma.p':'El mismo gobierno. Los mismos ciudadanos. Tres programas distintos — tres puntuaciones GL distintas. Esto revela qué programas consumen más presupuesto vía fricción administrativa, y dónde la intervención tiene mayor palanca.',
+ 'panel.snap.p':'El mismo programa federal. La misma intención de política. Cuatro estados distintos — cuatro puntuaciones GL distintas. La variación no está en el diseño de la política, sino en cuántas capas ha apilado cada estado en el denominador.',
+ 'calc.eyebrow':'Calculadora GL Interactiva · Modela cualquier escenario',
+ 'calc.h3':'Motor de Diagnóstico de Escenarios &nbsp;·&nbsp; Ajusta las variables para modelar cualquier programa público',
+ 'sl.fs':'Fs · Tasa de Éxito del Flujo','sl.vn':'Vn · Valor Estratégico','sl.pd':'Pd · Duración del Sufrimiento ×','sl.cf':'Cf · Fricción Cognitiva ×',
+ 'res.gl':'Puntuación GL','res.eff':'Eficiencia de Salida',
+ 'interp.default':'Mueve los controles para modelar cualquier escenario de programa público.',
+ 'sens.title':'Análisis de Sensibilidad · ±30% por variable','sens.th.var':'Variable','sens.th.base':'Base',
+ 'tor.title':'Ranking de Palanca · Gráfico Tornado',
+ 'sim.eyebrow':'Simulador de Políticas · Modela el impacto de la reforma',
+ 'sim.p':'Elige un caso real o introduce valores propios. Ajusta tres palancas de reforma y observa exactamente cuánto mejora la puntuación GL, y qué significa para los ciudadanos y el presupuesto.',
+ 'sim.h3':'Motor de Escenarios de Reforma','preset.custom':'Personalizado',
+ 'sim.fsbase':'Fs · Base','sim.vn':'Vn · Valor','sim.pd':'Pd · Multiplicador','sim.cf':'Cf · Multiplicador',
+ 'sim.rpd':'Reducir Pd (%)','sim.rcf':'Reducir Cf (%)','sim.ifs':'Aumentar Fs (%)',
+ 'sim.cur':'GL Actual','sim.new':'GL Simulado','sim.imp':'Mejora de GL',
+ 'sim.th.var':'Variable','sim.th.cur':'Actual','sim.th.after':'Tras la Reforma','sim.th.change':'Cambio',
+ 'ledger.eyebrow':'Libro Completo del Denominador · Quién paga realmente la fricción',
+ 'ledger.p':'El cargo por fricción no es una sola factura, son dos, pagadas por partes distintas. La <strong style="color:var(--paper)">fricción institucional</strong> se paga con el presupuesto: tramitación, retramitación, apelaciones y reenvíos. La <strong style="color:var(--paper)">fricción ciudadana</strong> se paga en horas, y las horas las paga gente que no puede negarse a esperar. Un libro que registra solo la primera es un libro que ha dado de baja la segunda en silencio.',
+ 'ledger.budget':'Presupuesto Anual de la Agencia (USD)','ledger.caseload':'Solicitantes Anuales (caseload)','ledger.wage':'Salario Medio por Hora (USD)','ledger.alpha':'Proporción Institucional α',
+ 'verdict.high':'Alta Fluidez','verdict.func':'Funcional — Con Arrastre','verdict.stress':'Zona de Estrés','verdict.fail':'Fallo Estructural','verdict.collapse':'Colapso del Flujo',
+ 'interp.high':'La intención de la política llega a los ciudadanos con pérdida mínima por fricción. El sistema opera cerca de su potencial de diseño.',
+ 'interp.func':'Los servicios funcionan, pero la fricción del denominador es medible. Reducirla de forma selectiva liberaría ganancias significativas.',
+ 'interp.stress':'Las fuerzas del denominador dominan. Los ciudadanos cargan una parte desproporcionada. La reforma estructural es urgente.',
+ 'interp.fail':'El denominador ha desbordado el sistema. La inversión en política se consume antes de llegar a los ciudadanos.',
+ 'interp.collapse':'Se requiere intervención crítica. El sistema no está cumpliendo su función prevista.',
+ 'suffix.eff':' de eficiencia de salida',
+ 'power.desc':'Por cada $1 invertido en política, <strong style="color:var(--paper)">{n} centavos</strong> llegan al ciudadano. El resto es pérdida por fricción.',
+ 'case.actual':'GL real','case.gld':'GL diseñado (techo legal)','case.gap':'Gap — perdido en la entrega',
+ 'case.gapLine':'{label} · {pct}% del techo perdido','case.basis':'Base del techo: {b}',
+ 'diag.legis':'Fallo de diseño legislativo','diag.exec':'Colapso de ejecución','diag.mixed':'Fallo mixto',
+ 'ledger.c1.label':'Fricción Institucional',
+ 'ledger.c1.sub':'Se paga con el presupuesto de la agencia: tramitación, retramitación, apelaciones y reenvíos. Esta mitad es visible en las cuentas, y por eso es la única que alguien mide.',
+ 'ledger.c2.label':'Tiempo Ciudadano · por año',
+ 'ledger.c2.sub':'{case} solicitantes × {h} h cada uno. Con Pd {pd}×, la cola cuesta a cada persona unas {h} horas de espera, rellenado y descifrado.',
+ 'ledger.c3.label':'Costo Ciudadano Equivalente',
+ 'ledger.c3.sub':'Esas horas valoradas a ${w}/hora. Ese dinero nunca pasa por la agencia, y por eso mismo nunca aparece en el presupuesto de la agencia.',
+ 'ledger.c4.label':'Reducir el Denominador a la Mitad Recupera',
+ 'ledger.c4.sub':'Solo lo institucional. Libera presupuesto y acorta la cola, pero devuelve <strong style="color:var(--paper)">cero horas</strong> a los solicitantes salvo que se eliminen capas de verdad.',
+ 'ledger.note1':'<b>1 − GL = {p}%</b> de la intención de política nunca llega a los ciudadanos. Ese déficit no es todo costo administrativo. Se divide en tres: fricción institucional, tiempo ciudadano y —normalmente la parte mayor en casos de colapso— <b>prestaciones que nunca se pagaron</b>. Este libro mide las dos primeras. No pone precio a la tercera, porque un beneficio no pagado no es un costo administrativo: es un resultado de política, y ya está contado dentro de <b>Fs</b>. Contarlo también aquí cobraría dos veces el mismo dólar.',
+ 'ledger.note2':'<b>Por qué “reducir el denominador a la mitad” no es “ahorrar el doble”.</b> La fricción institucional es lo que la agencia gasta tramitando. Las horas ciudadanas son lo que la gente gasta esperando. Reducir el denominador a la mitad reduce lo primero y deja lo segundo intacto: el ahorro institucional no devuelve ni una hora de la vida de nadie. Las horas solo vuelven cuando se eliminan las capas, no cuando se aceleran. La optimización acorta la cola. La eliminación la termina.',
+ 'hours':'horas'
+}
+};
+
+function T(k,vars){
+  var d=I18N[LANG]||I18N.en;
+  var s=(d[k]!==undefined)?d[k]:(I18N.en[k]!==undefined?I18N.en[k]:'');
+  if(vars){for(var p in vars){s=s.split('{'+p+'}').join(vars[p]);}}
+  return s;
+}
+
+/* ══════════ core math ══════════ */
 function computeGL(fs,vn,pd,cf){if(pd<=0||cf<=0)return null;return(fs*vn)/(pd*cf);}
 function tierFromGL(gl){if(gl>=0.15)return'mid';return'low';}
-function verdictFromGL(gl){if(gl>=2.0)return'High Fluency';if(gl>=1.0)return'Functional';if(gl>=0.3)return'Stress Zone';if(gl>=0.1)return'Structural Failure';return'Flow Collapse';}
+function verdictKey(gl){if(gl>=2.0)return'high';if(gl>=1.0)return'func';if(gl>=0.3)return'stress';if(gl>=0.1)return'fail';return'collapse';}
 function fmtGL(gl){if(gl===null)return'—';if(gl>=1)return gl.toFixed(3);return gl.toFixed(4);}
-function fmtPct(delta){if(delta===null||isNaN(delta))return'—';const sign=delta>=0?'+':'';return`${sign}${delta.toFixed(1)}%`;}
+function fmtPct(delta){if(delta===null||isNaN(delta))return'—';const sign=delta>=0?'+':'';return sign+delta.toFixed(1)+'%';}
 function outputEfficiency(gl){if(gl===null)return'—';return(gl*100).toFixed(1)+'%';}
 
+/* ══════════ case data ══════════ */
 const cases=[
-  {state:'Massachusetts',agency:'DUA · Dept of Unemployment Assistance',Fs:0.44,Vn:1.2,Pd:3.0,Cf:3.0,gl:null,GLd:0.6143,basis:'26 weeks · $1,033 max · no waiting week · online filing',insight:'Spent millions upgrading the system in May 2025. GL collapsed to worst in the nation. The upgrade addressed technology — not the denominator. 70,000+ pending issues. Appeals up 9× year-over-year.',sources:'CommonWealth Beacon Feb 2026 · Mass.gov DUA data · U.S. DOL BTQ Reports'},
-  {state:'Texas',agency:'TWC · Texas Workforce Commission',Fs:0.38,Vn:1.2,Pd:3.0,Cf:3.0,gl:null,GLd:0.4100,basis:'26 weeks · $577 max · one waiting week · chargeback-oriented',insight:'System structurally oriented toward employer chargeback protection, not citizen service. Stated appeal wait: 6–8 weeks. Actual: 14–19+ weeks. Commissioners meet only once monthly.',sources:'TWC official documentation · U.S. DOL Core Measures State Rankings'},
-  {state:'Florida',agency:'DEO · Dept of Economic Opportunity',Fs:0.31,Vn:1.2,Pd:3.0,Cf:3.0,gl:null,GLd:0.1418,basis:'12 weeks · $275 max · no earnings disregard · 5 work searches/wk',insight:'Maximum weekly benefit: $275 — lowest of any large state. Maximum duration: 12 weeks — half the federal norm. Legislative-level Vn collapse: the law itself was designed to minimize payout.',sources:'FloridaCommerce documentation · Florida Statutes 443 · U.S. DOL State UI Laws 2025'},
-  {state:'California',agency:'EDD · Employment Development Dept',Fs:0.72,Vn:1.2,Pd:1.6,Cf:2.2,gl:null,GLd:0.4800,basis:'26 weeks · $450 max · 7-day waiting period · online filing',insight:'Strongest performer among large states — but still in structural friction zone. Post-pandemic identity verification overcorrection creates disproportionate burden on legitimate claimants.',sources:'California EDD official data · EDD.ca.gov processing timelines · U.S. DOL BTQ Reports'},
+  {key:'ma',state:'Massachusetts',agency:'DUA · Dept of Unemployment Assistance',Fs:0.44,Vn:1.2,Pd:3.0,Cf:3.0,gl:null,GLd:0.6143,basis:'26 weeks · $1,033 max · no waiting week · online filing',insight:'Spent millions upgrading the system in May 2025. GL collapsed to worst in the nation. The upgrade addressed technology — not the denominator. 70,000+ pending issues. Appeals up 9× year-over-year.',sources:'CommonWealth Beacon Feb 2026 · Mass.gov DUA data · U.S. DOL BTQ Reports'},
+  {key:'tx',state:'Texas',agency:'TWC · Texas Workforce Commission',Fs:0.38,Vn:1.2,Pd:3.0,Cf:3.0,gl:null,GLd:0.4100,basis:'26 weeks · $577 max · one waiting week · chargeback-oriented',insight:'System structurally oriented toward employer chargeback protection, not citizen service. Stated appeal wait: 6–8 weeks. Actual: 14–19+ weeks. Commissioners meet only once monthly.',sources:'TWC official documentation · U.S. DOL Core Measures State Rankings'},
+  {key:'fl',state:'Florida',agency:'DEO · Dept of Economic Opportunity',Fs:0.31,Vn:1.2,Pd:3.0,Cf:3.0,gl:null,GLd:0.1418,basis:'12 weeks · $275 max · no earnings disregard · 5 work searches/wk',insight:'Maximum weekly benefit: $275 — lowest of any large state. Maximum duration: 12 weeks — half the federal norm. Legislative-level Vn collapse: the law itself was designed to minimize payout.',sources:'FloridaCommerce documentation · Florida Statutes 443 · U.S. DOL State UI Laws 2025'},
+  {key:'ca',state:'California',agency:'EDD · Employment Development Dept',Fs:0.72,Vn:1.2,Pd:1.6,Cf:2.2,gl:null,GLd:0.4800,basis:'26 weeks · $450 max · 7-day waiting period · online filing',insight:'Strongest performer among large states — but still in structural friction zone. Post-pandemic identity verification overcorrection creates disproportionate burden on legitimate claimants.',sources:'California EDD official data · EDD.ca.gov processing timelines · U.S. DOL BTQ Reports'},
 ];
 cases.forEach(c=>{c.gl=computeGL(c.Fs,c.Vn,c.Pd,c.Cf);});
 
 const maCases=[
-  {state:'Massachusetts',agency:'DUA · Unemployment Insurance',Fs:0.44,Vn:1.2,Pd:3.0,Cf:3.0,gl:null,insight:'Worst performing program in Massachusetts. Spent millions on upgrade, collapsed to worst in the nation. 70,000+ pending issues. 9× surge in appeals.',sources:'CommonWealth Beacon Feb 2026 · Mass.gov DUA data · U.S. DOL BTQ Reports'},
-  {state:'Massachusetts',agency:'MassHealth · Medicaid',Fs:0.61,Vn:1.5,Pd:2.2,Cf:2.6,gl:null,insight:'Long-term care applications require 5 years of financial documentation. 898,233 procedural disenrollments during 2023–2024 unwinding — two-thirds for paperwork reasons, not ineligibility.',sources:'KFF Medicaid Enrollment Data · MassHealth Redetermination Dashboard · Mass Legal Services'},
-  {state:'Massachusetts',agency:'SNAP · Food Assistance',Fs:0.68,Vn:1.5,Pd:1.6,Cf:2.2,gl:null,insight:'Best performing social program in Massachusetts. 30-day processing standard, online application available, 90-day appeal window. However, ~600,000 eligible MassHealth recipients are not receiving SNAP they qualify for.',sources:'Mass.gov DTA · MLRI SNAP Advocacy Guide 2024 · Project Bread FoodSource Data'},
+  {key:'mah',state:'Massachusetts',agency:'MassHealth · Medicaid',Fs:0.61,Vn:1.5,Pd:2.2,Cf:2.6,gl:null,insight:'Long-term care applications require 5 years of financial documentation. 898,233 procedural disenrollments during 2023–2024 unwinding — two-thirds for paperwork reasons, not ineligibility.',sources:'KFF Medicaid Enrollment Data · MassHealth Redetermination Dashboard · Mass Legal Services'},
+  {key:'mas',state:'Massachusetts',agency:'SNAP · Food Assistance',Fs:0.68,Vn:1.5,Pd:1.6,Cf:2.2,gl:null,insight:'Best performing social program in Massachusetts. 30-day processing standard, online application available, 90-day appeal window. However, ~600,000 eligible MassHealth recipients are not receiving SNAP they qualify for.',sources:'Mass.gov DTA · MLRI SNAP Advocacy Guide 2024 · Project Bread FoodSource Data'},
+  {key:'ma',state:'Massachusetts',agency:'DUA · Unemployment Insurance',Fs:0.44,Vn:1.2,Pd:3.0,Cf:3.0,gl:null,insight:'Worst performing program in Massachusetts. Spent millions on upgrade, collapsed to worst in the nation. 70,000+ pending issues. 9× surge in appeals.',sources:'CommonWealth Beacon Feb 2026 · Mass.gov DUA data · U.S. DOL BTQ Reports'},
 ];
 maCases.forEach(c=>{c.gl=computeGL(c.Fs,c.Vn,c.Pd,c.Cf);});
 
 const snapCases=[
-  {state:'California',agency:'CalFresh · SNAP Program',Fs:0.74,Vn:1.5,Pd:1.6,Cf:1.6,gl:null,insight:'Strongest large-state SNAP performer. Strong outreach, multilingual support, simplified verification.',sources:'California EDD · USDA FNS State Performance Data · Food Research & Action Center'},
-  {state:'Massachusetts',agency:'SNAP · Dept of Transitional Assistance',Fs:0.68,Vn:1.5,Pd:1.6,Cf:2.2,gl:null,insight:'600,000 MassHealth recipients eligible for SNAP but not enrolled — a structural access gap.',sources:'Mass.gov DTA · MLRI SNAP Advocacy Guide 2024 · FRAC State SNAP Data'},
-  {state:'Texas',agency:'SNAP · Health and Human Services',Fs:0.52,Vn:1.5,Pd:2.2,Cf:2.6,gl:null,insight:'Strict 3-month ABAWD work requirement. Among lowest SNAP participation rates of any large state despite high food insecurity.',sources:'Texas HHS · USDA FNS SNAP Timeliness Data · Center on Budget and Policy Priorities'},
-  {state:'Florida',agency:'SNAP · Dept of Commerce',Fs:0.41,Vn:1.5,Pd:2.6,Cf:2.6,gl:null,insight:'Lowest participation rate nationally. 5 work search contacts per week for ABAWD — highest compliance burden in the nation.',sources:'FloridaCommerce · USDA FNS SNAP State Performance · Food Research & Action Center'},
+  {key:'cas',state:'California',agency:'CalFresh · SNAP Program',Fs:0.74,Vn:1.5,Pd:1.6,Cf:1.6,gl:null,insight:'Strongest large-state SNAP performer. Strong outreach, multilingual support, simplified verification.',sources:'California EDD · USDA FNS State Performance Data · Food Research & Action Center'},
+  {key:'mas',state:'Massachusetts',agency:'SNAP · Dept of Transitional Assistance',Fs:0.68,Vn:1.5,Pd:1.6,Cf:2.2,gl:null,insight:'600,000 MassHealth recipients eligible for SNAP but not enrolled — a structural access gap.',sources:'Mass.gov DTA · MLRI SNAP Advocacy Guide 2024 · FRAC State SNAP Data'},
+  {key:'txs',state:'Texas',agency:'SNAP · Health and Human Services',Fs:0.52,Vn:1.5,Pd:2.2,Cf:2.6,gl:null,insight:'Strict 3-month ABAWD work requirement. Among lowest SNAP participation rates of any large state despite high food insecurity.',sources:'Texas HHS · USDA FNS SNAP Timeliness Data · Center on Budget and Policy Priorities'},
+  {key:'fls',state:'Florida',agency:'SNAP · Dept of Commerce',Fs:0.41,Vn:1.5,Pd:2.6,Cf:2.6,gl:null,insight:'Lowest participation rate nationally. 5 work search contacts per week for ABAWD — highest compliance burden in the nation.',sources:'FloridaCommerce · USDA FNS SNAP State Performance · Food Research & Action Center'},
 ];
 snapCases.forEach(c=>{c.gl=computeGL(c.Fs,c.Vn,c.Pd,c.Cf);});
 
+const CASE_I18N={
+tw:{
+ ma:{agency:'DUA · 失業援助局',basis:'26 週 · 最高 $1,033 · 無等待週 · 線上申報',insight:'2025 年 5 月花幾百萬美元升級系統。GL 反而崩到全國最差。升級處理的是技術——不是分母。七萬多件積壓待處理。申訴量同比漲 9 倍。'},
+ tx:{agency:'TWC · 德州勞動委員會',basis:'26 週 · 最高 $577 · 一週等待 · 以雇主扣回為導向',insight:'系統在結構上服務的是雇主的扣回保護，不是公民。官方說申訴等 6–8 週，實際 14–19 週以上。委員每月只開一次會。'},
+ fl:{agency:'DEO · 經濟機會局',basis:'12 週 · 最高 $275 · 無收入豁免額 · 每週 5 次求職',insight:'每週最高給付 $275——所有大州最低。最長 12 週——聯邦常規的一半。這是立法層級的 Vn 崩塌：法律本身就是設計來把給付壓到最小。'},
+ ca:{agency:'EDD · 就業發展局',basis:'26 週 · 最高 $450 · 7 天等待期 · 線上申報',insight:'大州裡表現最好的——但仍在結構性摩擦區。疫情後身分驗證的過度矯正，對合法申請人造成不成比例的負擔。'},
+ mah:{agency:'MassHealth · 醫療補助',insight:'長期照護申請要交五年的財務證明。2023–2024 年資格重審期間，有 898,233 件因程序原因被退保——三分之二是文書問題，不是不符資格。'},
+ mas:{agency:'SNAP · 食品援助',insight:'麻州表現最好的社會計畫。30 天處理標準、可線上申請、90 天申訴期。但約 60 萬名符合資格的 MassHealth 受助者，沒有領到他們有資格領的 SNAP。'},
+ cas:{agency:'CalFresh · SNAP 計畫',insight:'大州裡 SNAP 表現最強。外展做得足、多語支持、驗證簡化。'},
+ txs:{agency:'SNAP · 衛生與公共服務部',insight:'嚴格執行三個月的 ABAWD 工作要求。糧食不安全程度高，參與率卻是大州裡最低的之一。'},
+ fls:{agency:'SNAP · 商務部',insight:'全國參與率最低。ABAWD 每週要 5 次求職紀錄——全國最重的合規負擔。'}
+},
+cn:{
+ ma:{agency:'DUA · 失业援助局',basis:'26 周 · 最高 $1,033 · 无等待周 · 线上申报',insight:'2025 年 5 月花几百万美元升级系统。GL 反而崩到全国最差。升级处理的是技术——不是分母。七万多件积压待处理。申诉量同比涨 9 倍。'},
+ tx:{agency:'TWC · 德州劳动委员会',basis:'26 周 · 最高 $577 · 一周等待 · 以雇主扣回为导向',insight:'系统在结构上服务的是雇主的扣回保护，不是公民。官方说申诉等 6–8 周，实际 14–19 周以上。委员每月只开一次会。'},
+ fl:{agency:'DEO · 经济机会局',basis:'12 周 · 最高 $275 · 无收入豁免额 · 每周 5 次求职',insight:'每周最高给付 $275——所有大州最低。最长 12 周——联邦常规的一半。这是立法层级的 Vn 崩塌：法律本身就是设计来把给付压到最小。'},
+ ca:{agency:'EDD · 就业发展局',basis:'26 周 · 最高 $450 · 7 天等待期 · 线上申报',insight:'大州里表现最好的——但仍在结构性摩擦区。疫情后身份验证的过度矫正，对合法申请人造成不成比例的负担。'},
+ mah:{agency:'MassHealth · 医疗补助',insight:'长期照护申请要交五年的财务证明。2023–2024 年资格重审期间，有 898,233 件因程序原因被退保——三分之二是文书问题，不是不符资格。'},
+ mas:{agency:'SNAP · 食品援助',insight:'麻州表现最好的社会计划。30 天处理标准、可线上申请、90 天申诉期。但约 60 万名符合资格的 MassHealth 受助者，没有领到他们有资格领的 SNAP。'},
+ cas:{agency:'CalFresh · SNAP 计划',insight:'大州里 SNAP 表现最强。外展做得足、多语支持、验证简化。'},
+ txs:{agency:'SNAP · 卫生与公共服务部',insight:'严格执行三个月的 ABAWD 工作要求。粮食不安全程度高，参与率却是大州里最低的之一。'},
+ fls:{agency:'SNAP · 商务部',insight:'全国参与率最低。ABAWD 每周要 5 次求职记录——全国最重的合规负担。'}
+},
+es:{
+ ma:{agency:'DUA · Dept. de Asistencia al Desempleo',basis:'26 semanas · $1,033 máx · sin semana de espera · solicitud en línea',insight:'Gastó millones en actualizar el sistema en mayo de 2025. El GL colapsó al peor del país. La actualización abordó la tecnología, no el denominador. Más de 70.000 casos pendientes. Apelaciones ×9 interanual.'},
+ tx:{agency:'TWC · Comisión de la Fuerza Laboral de Texas',basis:'26 semanas · $577 máx · una semana de espera · orientado a la recuperación del empleador',insight:'Sistema estructuralmente orientado a proteger al empleador mediante recuperaciones, no a servir al ciudadano. Espera de apelación anunciada: 6–8 semanas. Real: 14–19+ semanas. Los comisionados se reúnen una sola vez al mes.'},
+ fl:{agency:'DEO · Dept. de Oportunidad Económica',basis:'12 semanas · $275 máx · sin exención de ingresos · 5 búsquedas de empleo/semana',insight:'Beneficio semanal máximo: $275, el más bajo de cualquier estado grande. Duración máxima: 12 semanas, la mitad de la norma federal. Colapso de Vn a nivel legislativo: la propia ley fue diseñada para minimizar el pago.'},
+ ca:{agency:'EDD · Dept. de Desarrollo del Empleo',basis:'26 semanas · $450 máx · 7 días de espera · solicitud en línea',insight:'El mejor desempeño entre los estados grandes, pero sigue en zona de fricción estructural. La sobrerreacción en verificación de identidad pospandemia impone una carga desproporcionada a solicitantes legítimos.'},
+ mah:{agency:'MassHealth · Medicaid',insight:'Las solicitudes de cuidados de larga duración exigen cinco años de documentación financiera. 898.233 bajas por procedimiento durante la revisión de 2023–2024: dos tercios por papeleo, no por inelegibilidad.'},
+ mas:{agency:'SNAP · Asistencia Alimentaria',insight:'El mejor programa social de Massachusetts. Estándar de 30 días, solicitud en línea, 90 días para apelar. Sin embargo, unos 600.000 beneficiarios de MassHealth elegibles no reciben el SNAP al que tienen derecho.'},
+ cas:{agency:'CalFresh · Programa SNAP',insight:'El mejor desempeño de SNAP entre los estados grandes. Fuerte alcance comunitario, atención multilingüe y verificación simplificada.'},
+ txs:{agency:'SNAP · Servicios de Salud y Humanos',insight:'Requisito estricto de trabajo ABAWD de tres meses. Entre las tasas de participación en SNAP más bajas de cualquier estado grande, pese a una alta inseguridad alimentaria.'},
+ fls:{agency:'SNAP · Dept. de Comercio',insight:'La tasa de participación más baja del país. 5 contactos de búsqueda de empleo por semana para ABAWD: la carga de cumplimiento más alta del país.'}
+}
+};
+
+/* ══════════ render ══════════ */
 function renderPowerGrid(){
   const grid=document.getElementById('powerGrid');
+  grid.innerHTML='';
   [{gl:cases[0].gl,state:'Massachusetts DUA'},{gl:cases[1].gl,state:'Texas TWC'},{gl:cases[2].gl,state:'Florida DEO'},{gl:cases[3].gl,state:'California EDD'}].forEach(p=>{
     const eff=(p.gl*100).toFixed(1);
     const col=p.gl<0.1?'var(--accent)':p.gl<0.3?'var(--amber)':'var(--green)';
-    grid.innerHTML+=`<div class="power-card"><div class="power-label">${p.state}</div><div class="power-num" style="color:${col}">${eff}¢</div><div class="power-desc">For every $1 invested in policy, <strong style="color:var(--paper)">${eff} cents</strong> reaches the citizen. The rest is friction loss.</div></div>`;
+    grid.innerHTML+=`<div class="power-card"><div class="power-label">${p.state}</div><div class="power-num" style="color:${col}">${eff}¢</div><div class="power-desc">${T('power.desc',{n:eff})}</div></div>`;
   });
 }
 
 function classifyGap(gl,gld){
   if(gld===undefined||gld===null||gl===null)return null;
   const gap=gld-gl,ratio=gld>0?gap/gld:0;
-  if(gld<0.30&&ratio<0.80)return{type:'legis',label:'Legislative design failure',ratio};
-  if(ratio>=0.80)return{type:'exec',label:'Execution collapse',ratio};
-  return{type:'mixed',label:'Mixed failure',ratio};
+  if(gld<0.30&&ratio<0.80)return{type:'legis',ratio};
+  if(ratio>=0.80)return{type:'exec',ratio};
+  return{type:'mixed',ratio};
 }
 
 function renderCaseSet(caseData,gridId){
   const grid=document.getElementById(gridId);
+  grid.innerHTML='';
   const MAX=Math.max(...caseData.map(c=>c.gl));
   caseData.forEach((c,i)=>{
-    const tier=tierFromGL(c.gl),verdict=verdictFromGL(c.gl),barPct=Math.min((c.gl/(MAX*1.1))*100,100);
+    const tier=tierFromGL(c.gl),vk=verdictKey(c.gl),barPct=Math.min((c.gl/(MAX*1.1))*100,100);
     const diag=classifyGap(c.gl,c.GLd);
-    const diagHTML=diag?`<div class="diag-split"><div class="diag-line"><span>GL designed (statutory ceiling)</span><b>${c.GLd.toFixed(3)}</b></div><div class="diag-line"><span>Gap — lost in delivery</span><b>${(c.GLd-c.gl).toFixed(3)}</b></div><div class="diag-gap ${diag.type}">${diag.label} · ${(diag.ratio*100).toFixed(0)}% of the ceiling lost</div><div style="font-size:10.5px;color:var(--muted);margin-top:7px;line-height:1.5;">Ceiling basis: ${c.basis}</div></div>`:'';
-    grid.innerHTML+=`<div class="case-card tier-${tier}" style="animation:fadeUp .5s ${i*.1}s both;opacity:0"><div class="case-tag">${c.state}</div><div class="case-title">${c.agency}</div><div class="gl-row"><span class="gl-lbl">GL actual</span><span class="gl-num tier-${tier}">${fmtGL(c.gl)}</span></div><div class="gl-verdict tier-${tier}">${verdict} &nbsp;·&nbsp; ${outputEfficiency(c.gl)} output efficiency</div><div class="gl-bar"><div class="gl-fill tier-${tier}" style="width:${barPct}%"></div></div><div class="case-vars"><div class="cv">Fs <strong style="color:var(--green)">${c.Fs}</strong></div><div class="cv">Vn <strong style="color:var(--accent2)">${c.Vn}</strong></div><div class="cv">Pd <strong style="color:var(--accent)">${c.Pd}×</strong></div><div class="cv">Cf <strong style="color:var(--amber)">${c.Cf}×</strong></div></div>${diagHTML}<div class="case-insight">${c.insight}</div><div style="font-family:'DM Mono',monospace;font-size:9px;color:var(--rule);margin-top:10px;">${c.sources}</div></div>`;
+    const tx=(CASE_I18N[LANG]||{})[c.key]||{};
+    const agency=tx.agency||c.agency, basis=tx.basis||c.basis, insight=tx.insight||c.insight;
+    const diagHTML=diag?`<div class="diag-split"><div class="diag-line"><span>${T('case.gld')}</span><b>${c.GLd.toFixed(3)}</b></div><div class="diag-line"><span>${T('case.gap')}</span><b>${(c.GLd-c.gl).toFixed(3)}</b></div><div class="diag-gap ${diag.type}">${T('case.gapLine',{label:T('diag.'+diag.type),pct:(diag.ratio*100).toFixed(0)})}</div><div style="font-size:10.5px;color:var(--muted);margin-top:7px;line-height:1.5;">${T('case.basis',{b:basis})}</div></div>`:'';
+    grid.innerHTML+=`<div class="case-card tier-${tier}" style="animation:fadeUp .5s ${i*.1}s both;opacity:0"><div class="case-tag">${c.state}</div><div class="case-title">${agency}</div><div class="gl-row"><span class="gl-lbl">${T('case.actual')}</span><span class="gl-num tier-${tier}">${fmtGL(c.gl)}</span></div><div class="gl-verdict tier-${tier}">${T('verdict.'+vk)} &nbsp;·&nbsp; ${outputEfficiency(c.gl)}${T('suffix.eff')}</div><div class="gl-bar"><div class="gl-fill tier-${tier}" style="width:${barPct}%"></div></div><div class="case-vars"><div class="cv">Fs <strong style="color:var(--green)">${c.Fs}</strong></div><div class="cv">Vn <strong style="color:var(--accent2)">${c.Vn}</strong></div><div class="cv">Pd <strong style="color:var(--accent)">${c.Pd}×</strong></div><div class="cv">Cf <strong style="color:var(--amber)">${c.Cf}×</strong></div></div>${diagHTML}<div class="case-insight">${insight}</div><div style="font-family:'DM Mono',monospace;font-size:9px;color:var(--rule);margin-top:10px;">${c.sources}</div></div>`;
   });
 }
 
@@ -642,14 +1046,15 @@ function calcGL(){
   displays.fs.textContent=fs.toFixed(2);displays.vn.textContent=vn.toFixed(2);displays.pd.textContent=pd.toFixed(2);displays.cf.textContent=cf.toFixed(2);
   const gl=computeGL(fs,vn,pd,cf);
   const glEl=document.getElementById('glScore'),powerEl=document.getElementById('glPower'),verdictEl=document.getElementById('verdict'),interpEl=document.getElementById('interp');
-  glEl.textContent=fmtGL(gl);powerEl.textContent=outputEfficiency(gl)+' output efficiency';
-  let color,verdict,interp;
-  if(gl>=2.0){color='var(--green)';verdict='High Fluency';interp='Policy intent reaches citizens with minimal friction loss. System operating near design potential.';}
-  else if(gl>=1.0){color='var(--accent2)';verdict='Functional — With Drag';interp='Services work, but denominator friction is measurable. Targeted reduction would unlock significant gains.';}
-  else if(gl>=0.3){color='var(--amber)';verdict='Stress Zone';interp='Denominator forces are dominant. Citizens bear disproportionate burden. Structural reform is urgent.';}
-  else if(gl>=0.1){color='var(--accent)';verdict='Structural Failure';interp='The denominator has overwhelmed the system. Policy investment is being consumed before reaching citizens.';}
-  else{color='var(--accent)';verdict='Flow Collapse';interp='Critical intervention required. The system is not delivering its intended function.';}
-  glEl.style.color=color;powerEl.style.color=color;verdictEl.style.color=color;verdictEl.textContent=verdict;interpEl.textContent=interp;
+  glEl.textContent=fmtGL(gl);powerEl.textContent=outputEfficiency(gl)+T('suffix.eff');
+  const vk=verdictKey(gl);
+  let color;
+  if(gl>=2.0)color='var(--green)';
+  else if(gl>=1.0)color='var(--accent2)';
+  else if(gl>=0.3)color='var(--amber)';
+  else color='var(--accent)';
+  glEl.style.color=color;powerEl.style.color=color;verdictEl.style.color=color;
+  verdictEl.textContent=T('verdict.'+vk);interpEl.textContent=T('interp.'+vk);
   const sensRows=renderSensitivity(fs,vn,pd,cf);renderTornado(sensRows);updateLedger(gl);
 }
 
@@ -666,26 +1071,23 @@ function updateLedger(gl){
   const alpha=parseFloat(document.getElementById('alphaSlider').value)||0.35;
   document.getElementById('alphaDisplay').textContent=alpha.toFixed(2);
   const g=(gl===null?0:gl);
-  const F=Math.max(0,1-g);                        // share of intent never delivered
+  const F=Math.max(0,1-g);
   const pd=parseFloat(sliders.pd.value)||1.6;
   const cf=parseFloat(sliders.cf.value)||1.6;
   const hpc=hoursPerClaim(pd);
-  const institutional=budget*F*alpha;             // paid out of the budget
-  const citizenHours=caseload*hpc;                // paid in hours by claimants
-  const citizenCost=citizenHours*wage;            // dollar-equivalent of those hours
-  const halvingRecovers=institutional*0.5;        // only the institutional half responds
+  const institutional=budget*F*alpha;
+  const citizenHours=caseload*hpc;
+  const citizenCost=citizenHours*wage;
+  const halvingRecovers=institutional*0.5;
 
   document.getElementById('ledgerGrid').innerHTML=
-    `<div class="ledger-card"><div class="ledger-label">Institutional Friction</div><div class="ledger-num">${fmtUSD(institutional)}</div><div class="ledger-sub">Paid out of the agency budget — processing, re-processing, appeals, re-submissions. This half is visible in the accounts, which is why it is the only half anyone measures.</div></div>`+
-    `<div class="ledger-card"><div class="ledger-label">Citizen Time · per year</div><div class="ledger-num blue">${fmtHrs(citizenHours)} <span style="font-size:13px;color:var(--muted)">hours</span></div><div class="ledger-sub">${fmtHrs(caseload)} claimants × ${hpc.toFixed(1)} h each. At Pd ${pd.toFixed(1)}×, the queue costs each person roughly ${hpc.toFixed(1)} hours of waiting, re-filing and decoding.</div></div>`+
-    `<div class="ledger-card"><div class="ledger-label">Citizen Cost Equivalent</div><div class="ledger-num blue">${fmtUSD(citizenCost)}</div><div class="ledger-sub">Those hours valued at $${wage.toFixed(0)}/hour. This money never passes through the agency — which is precisely why it never appears in an agency budget.</div></div>`+
-    `<div class="ledger-card"><div class="ledger-label">Halving the Denominator Recovers</div><div class="ledger-num green">${fmtUSD(halvingRecovers)}</div><div class="ledger-sub">Institutional only. It frees budget and shortens the queue — but it returns <strong style="color:var(--paper)">zero hours</strong> to claimants unless layers are actually removed.</div></div>`;
+    `<div class="ledger-card"><div class="ledger-label">${T('ledger.c1.label')}</div><div class="ledger-num">${fmtUSD(institutional)}</div><div class="ledger-sub">${T('ledger.c1.sub')}</div></div>`+
+    `<div class="ledger-card"><div class="ledger-label">${T('ledger.c2.label')}</div><div class="ledger-num blue">${fmtHrs(citizenHours)} <span style="font-size:13px;color:var(--muted)">${T('hours')}</span></div><div class="ledger-sub">${T('ledger.c2.sub',{case:fmtHrs(caseload),h:hpc.toFixed(1),pd:pd.toFixed(1)})}</div></div>`+
+    `<div class="ledger-card"><div class="ledger-label">${T('ledger.c3.label')}</div><div class="ledger-num blue">${fmtUSD(citizenCost)}</div><div class="ledger-sub">${T('ledger.c3.sub',{w:wage.toFixed(0)})}</div></div>`+
+    `<div class="ledger-card"><div class="ledger-label">${T('ledger.c4.label')}</div><div class="ledger-num green">${fmtUSD(halvingRecovers)}</div><div class="ledger-sub">${T('ledger.c4.sub')}</div></div>`;
 
-  document.getElementById('ledgerNote').innerHTML=
-    `<b>1 − GL = ${(F*100).toFixed(1)}%</b> of policy intent never reaches citizens. That shortfall is not all administrative cost. It splits three ways: institutional friction, citizen time, and — usually the largest part in collapse cases — <b>benefits never paid at all</b>. This ledger measures the first two. It does not price the third, because an unpaid benefit is not an administrative cost; it is a policy outcome, and it is already counted inside <b>Fs</b>. Counting it here as well would charge the same dollar twice.`;
-
-  document.getElementById('ledgerNote2').innerHTML=
-    `<b>Why “halving the denominator” is not “saving twice the money.”</b> Institutional friction is what the agency spends processing. Citizen hours are what people spend waiting. Halving the denominator halves the first and leaves the second untouched — institutional savings do not hand back a single hour of someone’s life. The hours only return when the layers themselves are removed, not merely sped up. Optimization shortens the queue. Deletion ends it.`;
+  document.getElementById('ledgerNote').innerHTML=T('ledger.note1',{p:(F*100).toFixed(1)});
+  document.getElementById('ledgerNote2').innerHTML=T('ledger.note2');
 }
 
 ['budgetInput','caseloadInput','wageInput','alphaSlider'].forEach(id=>document.getElementById(id).addEventListener('input',()=>calcGL()));
@@ -707,8 +1109,8 @@ function runSimulator(){
   const baseGL=computeGL(fs,vn,pd,cf),newGL=computeGL(newFs,vn,newPd,newCf),deltaGL=newGL-baseGL,deltaPct=baseGL>0?(deltaGL/baseGL*100):0;
   const baseColor=baseGL<0.3?'var(--accent)':baseGL<1?'var(--amber)':'var(--green)';
   const newColor=newGL<0.3?'var(--accent)':newGL<1?'var(--amber)':'var(--green)';
-  document.getElementById('simCurrentGL').textContent=fmtGL(baseGL);document.getElementById('simCurrentGL').style.color=baseColor;document.getElementById('simCurrentEff').textContent=outputEfficiency(baseGL)+' output efficiency';
-  document.getElementById('simNewGL').textContent=fmtGL(newGL);document.getElementById('simNewGL').style.color=newColor;document.getElementById('simNewEff').textContent=outputEfficiency(newGL)+' output efficiency';
+  document.getElementById('simCurrentGL').textContent=fmtGL(baseGL);document.getElementById('simCurrentGL').style.color=baseColor;document.getElementById('simCurrentEff').textContent=outputEfficiency(baseGL)+T('suffix.eff');
+  document.getElementById('simNewGL').textContent=fmtGL(newGL);document.getElementById('simNewGL').style.color=newColor;document.getElementById('simNewEff').textContent=outputEfficiency(newGL)+T('suffix.eff');
   document.getElementById('simDeltaGL').textContent=(deltaGL>=0?'+':'')+fmtGL(deltaGL);document.getElementById('simDeltaPct').textContent=(deltaPct>=0?'+':'')+deltaPct.toFixed(1)+'%';
   const tbody=document.getElementById('simTableBody');tbody.innerHTML='';
   [{label:'Fs',cur:fs,next:newFs,pct:(newFs-fs)/fs*100},{label:'Vn',cur:vn,next:vn,pct:0},{label:'Pd ×',cur:pd,next:newPd,pct:(newPd-pd)/pd*100},{label:'Cf ×',cur:cf,next:newCf,pct:(newCf-cf)/cf*100},{label:'GL',cur:baseGL,next:newGL,pct:deltaPct}].forEach(r=>{
@@ -719,7 +1121,64 @@ function runSimulator(){
 ['simPdSlider','simCfSlider','simFsSlider'].forEach(id=>document.getElementById(id).addEventListener('input',runSimulator));
 ['simFs','simVn','simPd','simCf'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{Object.keys(simPresets).forEach(k=>document.getElementById('preset-'+k).classList.remove('active'));runSimulator();}));
 
-renderPowerGrid();renderCaseSet(cases,'casesGrid');calcGL();runSimulator();
+/* ══════════ language ══════════ */
+function applyStatic(){
+  var els=document.querySelectorAll('[data-i18n]');
+  for(var i=0;i<els.length;i++){
+    var k=els[i].getAttribute('data-i18n');
+    var v=T(k);
+    if(v!=='') els[i].innerHTML=v;
+  }
+}
+function rerenderAll(){
+  renderPowerGrid();
+  renderCaseSet(cases,'casesGrid');
+  document.getElementById('maCasesGrid').innerHTML='';
+  document.getElementById('snapCasesGrid').innerHTML='';
+  var active=document.querySelector('.tab-btn.active');
+  if(active){
+    var t=active.id.replace('tab-','');
+    if(t==='ma')renderCaseSet(maCases,'maCasesGrid');
+    if(t==='snap')renderCaseSet(snapCases,'snapCasesGrid');
+  }
+  calcGL();
+  runSimulator();
+}
+function setLang(l){
+  if(LANGS.indexOf(l)<0)l='en';
+  LANG=l;
+  document.documentElement.lang=HTML_LANG[l];
+  document.body.setAttribute('data-lang',l);
+  var btns=document.querySelectorAll('[data-lang-btn]');
+  for(var i=0;i<btns.length;i++) btns[i].classList.toggle('on',btns[i].getAttribute('data-lang-btn')===l);
+  applyStatic();
+  rerenderAll();
+  try{localStorage.setItem('gfi_lang',l);}catch(e){}
+}
+(function(){
+  var btns=document.querySelectorAll('[data-lang-btn]');
+  for(var i=0;i<btns.length;i++){
+    btns[i].addEventListener('click',function(){setLang(this.getAttribute('data-lang-btn'));});
+  }
+  var init='en';
+  try{
+    var q=new URLSearchParams(location.search).get('lang');
+    var stored=localStorage.getItem('gfi_lang');
+    if(q&&LANGS.indexOf(q)>-1) init=q;
+    else if(stored&&LANGS.indexOf(stored)>-1) init=stored;
+  }catch(e){}
+  setLang(init);
+
+  // carry language into the origin page
+  document.addEventListener('click',function(ev){
+    var a=ev.target.closest&&ev.target.closest('a[href^="gl-framework-origin.html"]');
+    if(!a) return;
+    var href=a.getAttribute('href');
+    if(href.indexOf('lang=')===-1){
+      a.setAttribute('href', href + (href.indexOf('?')>-1?'&':'?') + 'lang=' + LANG);
+    }
+  },false);
+})();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a62082867aaa4022',t:'MTc5NTk0Mzc0Nw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a62082867aaa4022',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 </html>
