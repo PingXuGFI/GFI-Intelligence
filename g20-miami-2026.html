@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The G20 in Miami · GL Framework</title>
+<meta name="description" content="A GL Framework live diagnostic of the 2026 G20 Leaders' Summit in Miami: why the ledger is the underlying game, the two paths, and what actually reads the pressure.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;600;700&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0a0c10;
+  --ink2: #111318;
+  --ink3: #1a1d23;
+  --paper: #f5f2ec;
+  --accent: #c84b2f;
+  --accent2: #2d6a9f;
+  --green: #2a7a4b;
+  --amber: #c47d15;
+  --muted: #6b6860;
+  --rule: #2a2d33;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background:var(--ink); color:var(--paper);
+  font-family:'Outfit',sans-serif; min-height:100vh; overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body::before {
+  content:''; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-image:
+    linear-gradient(rgba(245,242,236,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245,242,236,.025) 1px, transparent 1px);
+  background-size:48px 48px;
+}
+.wrapper { position:relative; z-index:1; }
+
+/* language switching */
+.lang { display:none; }
+.lang.active { display:block; }
+.lang[data-lang="tw"] p, .lang[data-lang="tw"] li, .lang[data-lang="tw"] .card-p,
+.lang[data-lang="cn"] p, .lang[data-lang="cn"] li, .lang[data-lang="cn"] .card-p,
+.lang[data-lang="tw"] .art-title, .lang[data-lang="cn"] .art-title,
+.lang[data-lang="tw"] .card-t, .lang[data-lang="cn"] .card-t {
+  font-family:'Noto Serif TC','Outfit',serif;
+  letter-spacing:.01em;
+}
+.lang[data-lang="tw"] p, .lang[data-lang="cn"] p,
+.lang[data-lang="tw"] li, .lang[data-lang="cn"] li { line-height:2.0; }
+
+#progress { position:fixed; top:0; left:0; height:2px; width:0; background:var(--accent); z-index:200; transition:width .1s linear; }
+
+nav {
+  display:flex; align-items:center; justify-content:space-between; gap:18px;
+  padding:18px clamp(20px,5vw,60px);
+  border-bottom:1px solid var(--rule);
+  position:sticky; top:0; z-index:100;
+  background:rgba(10,12,16,.95); backdrop-filter:blur(12px);
+}
+.nav-brand { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); text-decoration:none; transition:opacity .2s; white-space:nowrap; }
+.nav-brand:hover { opacity:.7; }
+.nav-right { display:flex; align-items:center; gap:26px; }
+.nav-links { display:flex; gap:20px; }
+.nav-links a { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); text-decoration:none; transition:color .2s; white-space:nowrap; }
+.nav-links a:hover, .nav-links a.on { color:var(--paper); }
+.lang-switch { display:flex; gap:3px; border:1px solid var(--rule); border-radius:3px; overflow:hidden; }
+.lang-switch button {
+  background:transparent; border:none; cursor:pointer;
+  font-family:'DM Mono',monospace; font-size:9.5px; letter-spacing:.06em;
+  color:var(--muted); padding:6px 9px; transition:all .18s;
+}
+.lang-switch button:hover { color:var(--paper); background:rgba(245,242,236,.05); }
+.lang-switch button.on { background:var(--accent); color:var(--paper); }
+
+/* hero */
+.hero { padding:clamp(56px,8vw,110px) clamp(20px,5vw,60px) clamp(36px,5vw,64px); max-width:840px; margin:0 auto; }
+.hero-eyebrow { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.26em; text-transform:uppercase; color:var(--accent); margin-bottom:24px; display:flex; align-items:center; gap:12px; }
+.hero-eyebrow::before { content:''; width:28px; height:1px; background:var(--accent); }
+h1 { font-family:'DM Serif Display',serif; font-size:clamp(28px,4.4vw,48px); line-height:1.12; letter-spacing:-.015em; font-weight:400; margin-bottom:18px; }
+.hero-sub { font-family:'DM Serif Display',serif; font-style:italic; font-size:clamp(16px,2.1vw,22px); color:var(--accent); margin-bottom:26px; }
+.hero-meta { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); padding-top:22px; border-top:1px solid var(--rule); display:flex; gap:16px; flex-wrap:wrap; }
+.hero-meta span { color:var(--paper); }
+
+/* layout */
+.page { max-width:840px; margin:0 auto; padding:0 clamp(20px,5vw,60px) 60px; }
+section { padding:clamp(34px,5vw,54px) 0; border-top:1px solid var(--rule); }
+section:first-of-type { border-top:none; }
+
+.part-head { margin-bottom:30px; }
+.part-label { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.26em; text-transform:uppercase; color:var(--accent); margin-bottom:10px; }
+.part-title { font-family:'DM Serif Display',serif; font-size:clamp(20px,2.8vw,29px); line-height:1.22; font-weight:400; }
+.lang[data-lang="tw"] .part-title, .lang[data-lang="cn"] .part-title { font-family:'Noto Serif TC',serif; letter-spacing:.02em; }
+
+.art { margin-bottom:42px; }
+.art:last-child { margin-bottom:0; }
+.art-h { display:flex; gap:14px; align-items:baseline; margin-bottom:16px; }
+.art-num { font-family:'DM Mono',monospace; font-size:11px; color:var(--accent); letter-spacing:.1em; flex-shrink:0; padding-top:3px; }
+.art-title { font-size:clamp(16px,1.9vw,18.5px); font-weight:600; line-height:1.4; letter-spacing:-.005em; }
+
+p { font-size:16px; line-height:1.85; color:#d8d4cc; margin-bottom:16px; }
+p:last-child { margin-bottom:0; }
+p strong { color:var(--paper); font-weight:600; }
+
+ul.plain { list-style:none; margin:18px 0; }
+ul.plain li { position:relative; padding-left:20px; font-size:15.5px; line-height:1.8; color:#d8d4cc; margin-bottom:10px; }
+ul.plain li::before { content:''; position:absolute; left:0; top:.75em; width:7px; height:1px; background:var(--accent); }
+ol.steps { list-style:none; counter-reset:s; margin:18px 0; }
+ol.steps li { counter-increment:s; position:relative; padding-left:34px; font-size:15.5px; line-height:1.8; color:#d8d4cc; margin-bottom:12px; }
+ol.steps li::before { content:counter(s); position:absolute; left:0; top:2px; font-family:'DM Mono',monospace; font-size:10px; color:var(--accent); border:1px solid rgba(200,75,47,.35); border-radius:50%; width:21px; height:21px; display:flex; align-items:center; justify-content:center; }
+
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:22px 0; }
+.grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:22px 0; }
+.card { padding:20px 18px; background:var(--ink2); border:1px solid var(--rule); border-radius:4px; }
+.card-h { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-bottom:10px; }
+.card-t { font-size:14.5px; font-weight:600; margin-bottom:8px; line-height:1.45; }
+.card-p { font-size:13.5px; line-height:1.7; color:var(--muted); margin:0; }
+
+.bigfact { margin:26px 0 22px; padding:28px 24px; background:rgba(200,75,47,.06); border:1px solid rgba(200,75,47,.22); border-left:3px solid var(--accent); border-radius:0 4px 4px 0; }
+.bigfact-num { font-family:'DM Serif Display',serif; font-size:clamp(24px,4vw,38px); color:var(--paper); line-height:1.15; margin-bottom:8px; }
+.bigfact-num .c { color:var(--accent); }
+.bigfact-label { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); }
+
+.formula { font-family:'DM Mono',monospace; font-size:clamp(15px,2.2vw,19px); padding:18px 22px; margin:22px 0; border-left:3px solid var(--accent); background:rgba(200,75,47,.06); border-radius:0 4px 4px 0; letter-spacing:.04em; }
+.formula .num { color:var(--green); }
+.formula .den { color:var(--accent); }
+
+.flow { display:flex; align-items:stretch; gap:8px; flex-wrap:wrap; margin:24px 0; }
+.flow-n { flex:1; min-width:104px; padding:14px 10px; background:var(--ink2); border:1px solid var(--rule); border-radius:4px; text-align:center; }
+.flow-n.miss { border:1px dashed var(--accent); background:rgba(200,75,47,.07); }
+.flow-t { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); line-height:1.5; }
+.flow-n.miss .flow-t { color:var(--accent); }
+.flow-a { display:flex; align-items:center; color:var(--rule); font-size:14px; }
+
+.pull { margin:28px 0; padding:24px 26px; background:var(--ink2); border:1px solid var(--rule); border-left:3px solid var(--accent); border-radius:0 4px 4px 0; }
+.pull-q { font-family:'DM Serif Display',serif; font-size:clamp(17px,2.4vw,23px); line-height:1.5; color:var(--paper); margin-bottom:12px; }
+.lang[data-lang="tw"] .pull-q, .lang[data-lang="cn"] .pull-q { font-family:'Noto Serif TC',serif; line-height:1.7; }
+.pull-s { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
+
+.stance { margin:26px 0; padding:26px 22px; background:linear-gradient(160deg,#12161d,#0b0e13); border:1px solid rgba(200,75,47,.28); border-radius:6px; }
+.stance-line { font-family:'DM Mono',monospace; font-size:clamp(12px,1.9vw,15px); letter-spacing:.14em; text-transform:uppercase; color:var(--paper); line-height:2.1; }
+.stance-line b { color:var(--accent); font-weight:500; }
+
+.tbl { width:100%; border-collapse:collapse; margin:22px 0; font-size:14px; }
+.tbl th { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); text-align:left; padding:9px 12px; border-bottom:1px solid var(--rule); background:rgba(245,242,236,.03); }
+.tbl td { padding:10px 12px; border-bottom:1px solid rgba(245,242,236,.06); color:#d8d4cc; line-height:1.65; vertical-align:top; }
+.tbl td:first-child { color:var(--paper); font-weight:600; white-space:nowrap; }
+.tbl tr:last-child td { border-bottom:none; }
+
+.toc-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:22px 0; }
+.toc-item { display:block; padding:16px 18px; background:var(--ink2); border:1px solid var(--rule); border-radius:4px; text-decoration:none; transition:all .2s; }
+.toc-item:hover { background:var(--ink3); border-color:rgba(200,75,47,.4); transform:translateX(3px); }
+.toc-p { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); margin-bottom:6px; }
+.toc-t { font-size:14px; font-weight:600; color:var(--paper); line-height:1.4; margin-bottom:4px; }
+.toc-r { font-family:'DM Mono',monospace; font-size:9px; color:var(--muted); }
+
+footer { padding:30px clamp(20px,5vw,60px) 50px; border-top:1px solid var(--rule); max-width:840px; margin:0 auto; }
+.foot-cta { display:flex; gap:12px; margin-bottom:26px; flex-wrap:wrap; }
+.btn-p { background:var(--accent); color:var(--paper); padding:11px 22px; border-radius:3px; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; font-family:'DM Mono',monospace; text-decoration:none; transition:all .2s; }
+.btn-p:hover { background:#a83a20; transform:translateY(-1px); }
+.btn-g { background:transparent; color:var(--paper); padding:11px 22px; border-radius:3px; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; font-family:'DM Mono',monospace; border:1px solid rgba(245,242,236,.2); text-decoration:none; transition:all .2s; }
+.btn-g:hover { border-color:var(--paper); }
+.foot-brand { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+
+@media(max-width:640px) {
+  .grid2, .grid3, .toc-grid { grid-template-columns:1fr; }
+  .nav-links { display:none; }
+  .nav-right { gap:0; }
+  .flow { flex-direction:column; }
+  .flow-a { justify-content:center; transform:rotate(90deg); }
+  .hero-meta { flex-direction:column; gap:6px; }
+  .lang-switch button { padding:6px 7px; font-size:9px; }
+}
+
+/* ledger-layer extras */
+.stat-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:24px 0; }
+.stat { padding:18px 16px; background:var(--ink2); border:1px solid var(--rule); border-radius:4px; }
+.stat-n { font-family:'DM Serif Display',serif; font-size:clamp(20px,3vw,27px); color:var(--accent); line-height:1.15; margin-bottom:6px; }
+.stat-l { font-family:'DM Mono',monospace; font-size:8.5px; letter-spacing:.13em; text-transform:uppercase; color:var(--muted); line-height:1.6; }
+.compare { display:grid; grid-template-columns:1fr 1fr; gap:0; margin:24px 0; border:1px solid var(--rule); border-radius:4px; overflow:hidden; }
+.compare-col { padding:22px 20px; }
+.compare-col:first-child { border-right:1px solid var(--rule); background:rgba(200,75,47,.05); }
+.compare-col:last-child { background:rgba(45,106,159,.06); }
+.compare-h { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.16em; text-transform:uppercase; margin-bottom:10px; }
+.compare-col:first-child .compare-h { color:var(--accent); }
+.compare-col:last-child .compare-h { color:var(--accent2); }
+.compare-t { font-size:15px; font-weight:600; color:var(--paper); margin-bottom:8px; line-height:1.45; }
+.compare-p { font-size:13.5px; color:var(--muted); line-height:1.7; margin:0; }
+.test { margin:26px 0; padding:24px 22px; border:1px solid rgba(200,75,47,.3); border-radius:4px; background:rgba(200,75,47,.04); }
+.test-q { font-family:'DM Serif Display',serif; font-size:clamp(16px,2.3vw,21px); line-height:1.55; color:var(--paper); margin-bottom:14px; }
+.lang[data-lang="tw"] .test-q, .lang[data-lang="cn"] .test-q { font-family:'Noto Serif TC',serif; line-height:1.75; }
+.lang[data-lang="tw"] .stat-l, .lang[data-lang="cn"] .stat-l { letter-spacing:.04em; }
+.lang[data-lang="tw"] .compare-h, .lang[data-lang="cn"] .compare-h { letter-spacing:.06em; }
+.test-p { font-size:14px; color:#c9c5bd; line-height:1.8; margin:0; }
+.chain { margin:22px 0; }
+.chain-row { display:flex; gap:14px; padding:14px 0; border-bottom:1px solid rgba(245,242,236,.07); }
+.chain-row:last-child { border-bottom:none; }
+.chain-i { font-family:'DM Mono',monospace; font-size:10px; color:var(--accent); padding-top:3px; flex-shrink:0; width:22px; }
+.chain-b { flex:1; }
+.chain-t { font-size:15px; font-weight:600; color:var(--paper); margin-bottom:5px; }
+.chain-d { font-size:14px; color:#b8b4ac; line-height:1.75; }
+@media(max-width:640px) { .stat-grid, .compare { grid-template-columns:1fr; } .compare-col:first-child { border-right:none; border-bottom:1px solid var(--rule); }
+  .hero-meta { flex-direction:row; flex-wrap:nowrap; gap:7px; letter-spacing:.05em; font-size:9px; }
+  .stat-l { letter-spacing:.09em; } }
+
+.stat-t{font-family:'DM Serif Display',serif;font-size:clamp(14px,1.8vw,17px);color:var(--paper);line-height:1.45;margin-top:4px}
+.sources{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.04em;color:var(--muted);line-height:1.8;margin-top:30px;padding-top:18px;border-top:1px solid var(--rule)}
+.sources a{color:var(--accent2);text-decoration:none}
+.sources a:hover{color:var(--paper)}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div class="wrapper">
+
+<nav>
+  <a href="index.html" class="nav-brand">← GFI Flow Intelligence</a>
+  <div class="nav-right">
+    <div class="nav-links">
+      <a href="gl-framework-origin.html" data-nav="origin">Origin</a>
+      <a href="gl-ledger-layer.html" data-nav="ledger">Ledger Layer</a>
+      <a href="think-tank-anesthesia.html" data-nav="thinktank">Think Tanks</a>
+      <a href="g20-miami-2026.html" class="on" data-nav="g20">G20 Miami</a>
+      <a href="gl-demo.html" data-nav="demo">Demo</a>
+    </div>
+    <div class="lang-switch">
+      <button data-lang-btn="en" class="on">EN</button>
+      <button data-lang-btn="tw">繁</button>
+      <button data-lang-btn="cn">簡</button>
+      <button data-lang-btn="es">ES</button>
+    </div>
+  </div>
+</nav>
+
+
+
+<!-- ══════════ ENGLISH ══════════ -->
+<div class="lang lang-en active" data-lang="en">
+<div class="hero">
+  <div class="hero-eyebrow">GL Framework · Miami · December 2026</div>
+  <h1>The G20 in Miami</h1>
+  <div class="hero-sub">What the communique will not tell you, and the three questions that will</div>
+  <div class="hero-meta"><span>Ping Xu</span> · GFI Flow Intelligence · <span>2026</span></div>
+</div>
+<div class="page">
+
+<div class="stat-grid">
+  <div class="stat"><div class="stat-l">Host · 2026 Presidency</div><div class="stat-t">United States</div></div>
+  <div class="stat"><div class="stat-l">Venue</div><div class="stat-t">Trump National Doral · Miami, Florida</div></div>
+  <div class="stat"><div class="stat-l">Dates</div><div class="stat-t">14–15 December 2026</div></div>
+  <div class="stat"><div class="stat-l">Chair's Agenda</div><div class="stat-t">Fewer regulations · Affordable energy · New technologies</div></div>
+</div>
+
+<section>
+  <div class="part-head"><div class="part-label">1</div><div class="part-title">What You Will See, and What You Will Not</div></div>
+  <p>In December, twenty delegations sit down at a golf resort in Miami. You will see handshakes, a family photograph, and a communique edited until it survives four languages. All of it is real. None of it is where the decision sits.</p>
+  <p>The decision sits one floor down, in a question no chair puts on the agenda: who holds the books. A government that cannot read its own ledger cannot negotiate anything that turns on a number — and every item on this agenda turns on a number. Growth, energy, technology: each is a claim about the future, priced with figures the delegation itself cannot reconstruct.</p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">2</div><div class="part-title">Three Words, Translated Once</div></div>
+  <p>Translate each of the chair's three themes once and you are back in the old system's vocabulary — adjusted, not changed.</p>
+  <div class="chain">
+    <div class="chain-row"><div class="chain-i">A</div><div class="chain-b"><div class="chain-t">Regulatory burdens</div><div class="chain-d">Cost transfer dressed as friction. What looks like red tape to a firm is the last public check on an outsourced process. Remove it and you remove the verification layer, not the cost.</div></div></div>
+    <div class="chain-row"><div class="chain-i">B</div><div class="chain-b"><div class="chain-t">Affordable energy and supply chains</div><div class="chain-d">Rent extraction dressed as resilience. Supply-chain security is built for capital, not for households; the public carries the maintenance bill while the asset value accrues in private hands.</div></div></div>
+    <div class="chain-row"><div class="chain-i">C</div><div class="chain-b"><div class="chain-t">New technologies</div><div class="chain-d">Anesthetic, upgraded. AI, digital identity and tokenisation make the ledger less transparent, not more. A more efficient black box is still a black box.</div></div></div>
+  </div>
+  <p>This vocabulary is supplied ready-made. It keeps the model's constants fixed: property rights and rent distribution are given, and offshore evasion together with the private capture of public land rent never enters the room.</p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">3</div><div class="part-title">Three Questions You Can Put to Any Government</div></div>
+  <p>You need no clearance to run this test. Put it to any finance minister, any budget document, any delegation in that room.</p>
+  <ul class="plain">
+    <li>Can every figure in the national account be traced to a recipient and a delivered thing, without asking the auditor?</li>
+    <li>Was the chart of accounts written by the government itself, or by the supplier that sold it the system?</li>
+    <li>Are the people who design and operate the books separate from the people who audit them?</li>
+  </ul>
+  <p>Fail all three and you arrive with figures you cannot rebuild. You cannot challenge another delegation's arithmetic because you cannot rebuild your own, and the table becomes a contest between machines nobody in the room can read. When the ledger is unreadable, the denominator stops being a number and becomes an interval whose width no one can measure.</p>
+  <p>Keep the three questions. They travel. Any budget, any balance sheet, any summit, any year.</p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">4</div><div class="part-title">What Would Actually Change the Arithmetic</div></div>
+  <p>Suppose one government at that table decided to do the unglamorous thing instead of the announced thing. The order below is the one that holds — each step is what makes the next one checkable.</p>
+  <ol class="steps">
+    <li><strong>Take back the books.</strong> Public accounts that stand on their own, and a chart of accounts the government writes itself rather than the vendor that sold it the system.</li>
+    <li><strong>Put the audit outside the vendor.</strong> Open Audit Core: the audit runs on open code, separated from the firms that build and operate the ledger.</li>
+    <li><strong>Capture the land rent.</strong> Land and resource value returns to the public account under GLVCS; beneficial ownership becomes visible instead of privately held.</li>
+    <li><strong>Pay out through UBI.</strong> The captured rent funds a universal floor — paid from rent already being extracted, not from new debt.</li>
+    <li><strong>Settle around the dollar.</strong> Barter and mutual-credit corridors on the BRICS side as the bridge out of dollar-debt settlement, before anyone imposes a new reserve currency.</li>
+  </ol>
+  <div class="pull"><div class="pull-q">The order is not decorative. You cannot audit a book you have already outsourced, and you cannot fund a floor from rent you have already let slip to private owners.</div></div>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">5</div><div class="part-title">Two Paths, and Only Two</div></div>
+  <div class="compare">
+    <div class="compare-col"><div class="compare-h">Old Path · Keep Outsourcing the Books</div><div class="compare-t">Report what the consultants prepared</div><div class="compare-p">Debt, rent and subsidy figures produced by the same firms that profit from them. Consolidation, efficiency and reform all ride on numbers nobody can reconstruct.</div></div>
+    <div class="compare-col"><div class="compare-h">Alternative · Take the Ledger Back First</div><div class="compare-t">Make the public books verifiable by outsiders</div><div class="compare-p">Open audit separated from the vendors who build the systems. Land value returned to the public account; beneficial ownership visible. UBI as the delivery leg, funded by captured rent rather than new debt.</div></div>
+  </div>
+  <p>The choice is not more state or less state. It is arithmetic that can be checked, and arithmetic that cannot.</p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">6</div><div class="part-title">Read the Communique Last</div></div>
+  <p>The communique is the surface. Read the line that survives drafting and the phrase that survives translation, and you learn only what the old system permits itself to admit.</p>
+  <p>The real reading comes from somewhere less photogenic. Watch which jurisdictions come to documents like these, which paper they take, whether they come back. A summit sets the official agenda; the traffic from its member economies sets the actual one.</p>
+  <div class="pull"><div class="pull-q">Before you read a line of the communique, ask which delegation in that room can read its own books.</div></div>
+</section>
+
+<p class="sources">Sources: U.S. Department of State, <a href="https://www.state.gov/releases/2025/12/united-states-hosts-first-g20-sherpa-meeting">United States Hosts First G20 Sherpa Meeting</a> (18 Dec 2025); State Department, <a href="https://www.state.gov/releases/office-of-the-spokesperson/2026/05/the-united-states-to-host-g20-foreign-ministers-meeting-in-atlanta-georgia">G20 Foreign Ministers' Meeting, Atlanta</a> (18 May 2026); CBS News, <a href="https://www.cbsnews.com/news/trump-g20-summit-2026-doral-resort-florida/">Trump announces plans to host 2026 G20 summit at his Doral resort</a> (5 Sep 2025); g20.org, U.S. Presidency 2026.</p>
+
+</div>
+<footer>
+  <div class="foot-cta">
+    <a class="btn-p" href="gl-ledger-layer.html">The Layer This Rests On →</a>
+    <a class="btn-g" href="gl-framework-origin.html">Framework Origin</a>
+    <a class="btn-g" href="gl-demo.html">Open Audit Core</a>
+    <a class="btn-g" href="think-tank-anesthesia.html">Why the Advice Is Empty</a>
+  </div>
+  <div class="foot-brand"><span>Ping Xu · Creator of the Governance Legitimacy Framework</span><span>GFI Flow Intelligence · gfiintel.com</span></div>
+</footer>
+</div>
+
+<!-- ══════════ 繁體中文 ══════════ -->
+<div class="lang lang-tw" data-lang="tw">
+<div class="hero">
+  <div class="hero-eyebrow">GL 框架 · 邁阿密 · 2026 年 12 月</div>
+  <h1>邁阿密 G20</h1>
+  <div class="hero-sub">公報不會告訴你的事，以及三個能問出真相的問題</div>
+  <div class="hero-meta"><span>徐萍</span> · GFI Flow Intelligence · <span>2026</span></div>
+</div>
+<div class="page">
+
+<div class="stat-grid">
+  <div class="stat"><div class="stat-l">輪值主席 · 2026 主席國</div><div class="stat-t">美國</div></div>
+  <div class="stat"><div class="stat-l">場地</div><div class="stat-t">Trump National Doral · 邁阿密，佛羅里達</div></div>
+  <div class="stat"><div class="stat-l">日期</div><div class="stat-t">2026 年 12 月 14–15 日</div></div>
+  <div class="stat"><div class="stat-l">主席國議程</div><div class="stat-t">降低監管 · 平價可靠能源 · 新技術</div></div>
+</div>
+
+<section>
+  <div class="part-head"><div class="part-label">1</div><div class="part-title">你會看見的，與你不會看見的</div></div>
+  <p>十二月，二十個代表團在邁阿密一座高爾夫度假村坐下來。你會看見握手、一張領袖合影、一份改到能在四種語言裡都不出錯的公報。這些都是真的。決定都不在這些地方。</p>
+  <p>決定在樓下，在一個沒有主席會放上議程的問題裡：誰握著帳本。一個讀不懂自己帳本的政府，談不了任何要靠數字成立的事——而這份議程上每一項都靠數字成立。增長、能源、技術，每一項都是關於未來的斷言，用代表團自己都重建不出來的數字標價。</p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">2</div><div class="part-title">三個詞，翻譯一次</div></div>
+  <p>把主席國的三個主題各翻譯一次，你會發現用的還是舊體系那套詞——調整過，沒有改過。</p>
+  <div class="chain">
+    <div class="chain-row"><div class="chain-i">A</div><div class="chain-b"><div class="chain-t">監管負擔</div><div class="chain-d">把成本轉移包裝成摩擦。企業眼中的繁文縟節，是外包流程上最後一道公共核查。拆掉它，拆掉的是驗證層，不是成本。</div></div></div>
+    <div class="chain-row"><div class="chain-i">B</div><div class="chain-b"><div class="chain-t">平價能源與供應鏈</div><div class="chain-d">把租值掠奪包裝成韌性。供應鏈安全是為資本設計的，不是為家戶；維護成本由公共承擔，資產增值歸私人。</div></div></div>
+    <div class="chain-row"><div class="chain-i">C</div><div class="chain-b"><div class="chain-t">新技術</div><div class="chain-d">麻醉劑升級。AI、數位身分、代幣化，讓帳本更不透明，而不是更透明。更高效的黑箱仍是黑箱。</div></div></div>
+  </div>
+  <p>這套詞彙是現成供應的。它把模型的常數固定住：產權與租值分配視為既定；離岸避稅與公共地租被私人捕獲，從不進場。</p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">3</div><div class="part-title">你可以拿去問任何政府的三個問題</div></div>
+  <p>問這三個問題不需要任何許可。拿去問任何一位財長、任何一份預算、那間屋子裡的任何一個代表團。</p>
+  <ul class="plain">
+    <li>國帳裡每一個數字，能不能不問審計師就追到具體收款人与具體交付物？</li>
+    <li>科目表是政府自己寫的，還是賣系統給它的供應商寫的？</li>
+    <li>設計與操作帳本的人，和審計它的人，是不是分開的？</li>
+  </ul>
+  <p>三題全過不了，你上場時帶的是一批自己重建不出來的數字。你挑不出別人的算術，因為你連自己的都重建不出來；桌上就變成一場各方都讀不懂的機器之間的競賽。帳本不可讀時，分母不再是一個數，而是一個寬度無人可測的區間。</p>
+  <p>把這三題留著。它們可以帶走：任何預算、任何資產負債表、任何一場峰會、任何一年。</p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">4</div><div class="part-title">真正會改變這套算術的做法</div></div>
+  <p>假設那張桌上有一個政府，決定做那件不好看的事，而不是宣布過的事。下面這個次序是站得住的——每一步都在讓下一步可被核查。</p>
+  <ol class="steps">
+    <li><strong>先收回帳本。</strong>公共帳自己站得住；科目表由政府自己寫，不由賣系統給它的供應商寫。</li>
+    <li><strong>把審計放到供應商之外。</strong>Open Audit Core：審計跑在開源碼上，與建帳、操作帳的機構分離。</li>
+    <li><strong>把土地租值收回來。</strong>土地與資源的價值按 GLVCS 回到公共帳戶；實質所有權公開可見，不再由私人持有。</li>
+    <li><strong>用 UBI 發出去。</strong>用已經在收的租值支撐一條普遍底線，不由新債務支付。</li>
+    <li><strong>繞開美元結算。</strong>金磚一側的易貨與互信貸通道，作為走出美元債務結算的橋，先於任何人強加一種新儲備貨幣。</li>
+  </ol>
+  <div class="pull"><div class="pull-q">這個次序不是裝飾。已經外包出去的帳本，你審不了；已經流到私人手上的租值，你養不出底線。</div></div>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">5</div><div class="part-title">兩條路，只有兩條</div></div>
+  <div class="compare">
+    <div class="compare-col"><div class="compare-h">舊路徑 · 繼續外包帳目</div><div class="compare-t">報顧問準備好的數字</div><div class="compare-p">債務、租值、補貼的數字，由從中獲利的同一批機構生產。整頓、效率與改革，全部騎在無人能重建的數字上。</div></div>
+    <div class="compare-col"><div class="compare-h">替代方案 · 先收回帳本</div><div class="compare-t">讓公共帳本經得起外人核查</div><div class="compare-p">開源審計與建系統的供應商分離。土地價值回到公共帳戶；實質所有權可見。UBI 作為交付一端，由捕獲的租值而非新債務支撐。</div></div>
+  </div>
+  <p>選擇不是政府大一點或小一點。是算術能不能被核查。</p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">6</div><div class="part-title">公報最後再讀</div></div>
+  <p>公報是表層。讀那句熬過起草的話、那個熬過翻譯的詞，你只知道舊體系允許自己承認到哪裡。</p>
+  <p>真正的讀數在更不上鏡的地方。看哪些轄區來取這類文件、拿走哪一份、還回不回來。峰會設定官方議程；成員經濟體自己的流量設定真正的議程。</p>
+  <div class="pull"><div class="pull-q">公報先放下。先問：那間屋子裡，哪一個代表團讀得懂自己的帳本。</div></div>
+</section>
+
+<p class="sources">資料來源：美國國務院 <a href="https://www.state.gov/releases/2025/12/united-states-hosts-first-g20-sherpa-meeting">United States Hosts First G20 Sherpa Meeting</a>（2025-12-18）；國務院 <a href="https://www.state.gov/releases/office-of-the-spokesperson/2026/05/the-united-states-to-host-g20-foreign-ministers-meeting-in-atlanta-georgia">G20 外長會議，亞特蘭大</a>（2026-05-18）；CBS News <a href="https://www.cbsnews.com/news/trump-g20-summit-2026-doral-resort-florida/">Trump announces plans to host 2026 G20 summit at his Doral resort</a>（2025-09-05）；g20.org，美國 2026 主席國。</p>
+
+</div>
+<footer>
+  <div class="foot-cta">
+    <a class="btn-p" href="gl-ledger-layer.html?lang=tw">讀帳本層 →</a>
+    <a class="btn-g" href="gl-framework-origin.html?lang=tw">框架起源</a>
+    <a class="btn-g" href="gl-demo.html?lang=tw">開源審計引擎</a>
+    <a class="btn-g" href="think-tank-anesthesia.html?lang=tw">為何建議都是空的</a>
+  </div>
+  <div class="foot-brand"><span>徐萍 · 治理正當性框架創建者</span><span>GFI Flow Intelligence · gfiintel.com</span></div>
+</footer>
+</div>
+
+<!-- ══════════ 简体中文 ══════════ -->
+<div class="lang lang-cn" data-lang="cn">
+<div class="hero">
+  <div class="hero-eyebrow">GL 框架 · 迈阿密 · 2026 年 12 月</div>
+  <h1>迈阿密 G20</h1>
+  <div class="hero-sub">公报不会告诉你的事，以及三个能问出真相的问题</div>
+  <div class="hero-meta"><span>徐萍</span> · GFI Flow Intelligence · <span>2026</span></div>
+</div>
+<div class="page">
+
+<div class="stat-grid">
+  <div class="stat"><div class="stat-l">轮值主席 · 2026 主席国</div><div class="stat-t">美国</div></div>
+  <div class="stat"><div class="stat-l">场地</div><div class="stat-t">Trump National Doral · 迈阿密，佛罗里达</div></div>
+  <div class="stat"><div class="stat-l">日期</div><div class="stat-t">2026 年 12 月 14–15 日</div></div>
+  <div class="stat"><div class="stat-l">主席国议程</div><div class="stat-t">放松监管 · 平价可靠能源 · 新技术</div></div>
+</div>
+
+<section>
+  <div class="part-head"><div class="part-label">1</div><div class="part-title">你会看见的，与你不会看见的</div></div>
+  <p>十二月，二十个代表团在迈阿密一座高尔夫度假村坐下来。你会看见握手、一张领袖合影、一份改到能在四种语言里都不出错的公报。这些都是真的。决定都不在这些地方。</p>
+  <p>决定在楼下，在一个没有主席会放上议程的问题里：谁握着账本。一个读不懂自己账本的政府，谈不了任何要靠数字成立的事——而这份议程上每一项都靠数字成立。增长、能源、技术，每一项都是关于未来的断言，用代表团自己都重建不出来的数字标价。</p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">2</div><div class="part-title">三个词，翻译一次</div></div>
+  <p>把主席国的三个主题各翻译一次，你会发现用的还是旧体系那套词——调整过，没有改过。</p>
+  <div class="chain">
+    <div class="chain-row"><div class="chain-i">A</div><div class="chain-b"><div class="chain-t">监管负担</div><div class="chain-d">把成本转移包装成摩擦。企业眼中的繁文缛节，是外包流程上最后一道公共核查。拆掉它，拆掉的是验证层，不是成本。</div></div></div>
+    <div class="chain-row"><div class="chain-i">B</div><div class="chain-b"><div class="chain-t">平价能源与供应链</div><div class="chain-d">把租值掠夺包装成韧性。供应链安全是为资本设计的，不是为家户；维护成本由公共承担，资产增值归私人。</div></div></div>
+    <div class="chain-row"><div class="chain-i">C</div><div class="chain-b"><div class="chain-t">新技术</div><div class="chain-d">麻醉剂升级。AI、数字身份、代币化，让账本更不透明，而不是更透明。更高效的黑箱仍是黑箱。</div></div></div>
+  </div>
+  <p>这套词汇是现成供应的。它把模型的常数固定住：产权与租值分配视为既定；离岸避税与公共地租被私人捕获，从不进场。</p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">3</div><div class="part-title">你可以拿去问任何政府的三个问题</div></div>
+  <p>问这三个问题不需要任何许可。拿去问任何一位财长、任何一份预算、那间屋子里的任何一个代表团。</p>
+  <ul class="plain">
+    <li>国账里每一个数字，能不能不问审计师就追到具体收款人与具体交付物？</li>
+    <li>科目表是政府自己写的，还是卖系统给它的供应商写的？</li>
+    <li>设计与操作账本的人，和审计它的人，是不是分开的？</li>
+  </ul>
+  <p>三题全过不了，你上场时带的是一批自己重建不出来的数字。你挑不出别人的算术，因为你连自己的都重建不出来；桌上就变成一场各方都读不懂的机器之间的竞赛。账本不可读时，分母不再是一个数，而是一个宽度无人可测的区间。</p>
+  <p>把这三题留着。它们可以带走：任何预算、任何资产负债表、任何一场峰会、任何一年。</p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">4</div><div class="part-title">真正会改变这套算术的做法</div></div>
+  <p>假设那张桌上有一个政府，决定做那件不好看的事，而不是宣布过的事。下面这个次序是站得住的——每一步都在让下一步可被核查。</p>
+  <ol class="steps">
+    <li><strong>先收回账本。</strong>公共账自己站得住；科目表由政府自己写，不由卖系统给它的供应商写。</li>
+    <li><strong>把审计放到供应商之外。</strong>Open Audit Core：审计跑在开源码上，与建账、操作账的机构分离。</li>
+    <li><strong>把土地租值收回来。</strong>土地与资源的价值按 GLVCS 回到公共账户；实质所有权公开可见，不再由私人持有。</li>
+    <li><strong>用 UBI 发出去。</strong>用已经在收的租值支撑一条普遍底线，不由新债务支付。</li>
+    <li><strong>绕开美元结算。</strong>金砖一侧的易货与互信贷通道，作为走出美元债务结算的桥，先于任何人强加一种新储备货币。</li>
+  </ol>
+  <div class="pull"><div class="pull-q">这个次序不是装饰。已经外包出去的账本，你审不了；已经流到私人手上的租值，你养不出底线。</div></div>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">5</div><div class="part-title">两条路，只有两条</div></div>
+  <div class="compare">
+    <div class="compare-col"><div class="compare-h">旧路径 · 继续外包账目</div><div class="compare-t">报顾问准备好的数字</div><div class="compare-p">债务、租值、补贴的数字，由从中获利的同一批机构生产。整顿、效率与改革，全部骑在无人能重建的数字上。</div></div>
+    <div class="compare-col"><div class="compare-h">替代方案 · 先收回账本</div><div class="compare-t">让公共账本经得起外人核查</div><div class="compare-p">开源审计与建系统的供应商分离。土地价值回到公共账户；实质所有权可见。UBI 作为交付一端，由捕获的租值而非新债务支撑。</div></div>
+  </div>
+  <p>选择不是政府大一点或小一点。是算术能不能被核查。</p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">6</div><div class="part-title">公报最后再读</div></div>
+  <p>公报是表层。读那句熬过起草的话、那个熬过翻译的词，你只知道旧体系允许自己承认到哪里。</p>
+  <p>真正的读数在更不上镜的地方。看哪些辖区来取这类文件、拿走哪一份、还回不回来。峰会设定官方议程；成员经济体自己的流量设定真正的议程。</p>
+  <div class="pull"><div class="pull-q">公报先放下。先问：那间屋子里，哪一个代表团读得懂自己的账本。</div></div>
+</section>
+
+<p class="sources">资料来源：美国国务院 <a href="https://www.state.gov/releases/2025/12/united-states-hosts-first-g20-sherpa-meeting">United States Hosts First G20 Sherpa Meeting</a>（2025-12-18）；国务院 <a href="https://www.state.gov/releases/office-of-the-spokesperson/2026/05/the-united-states-to-host-g20-foreign-ministers-meeting-in-atlanta-georgia">G20 外长会议，亚特兰大</a>（2026-05-18）；CBS News <a href="https://www.cbsnews.com/news/trump-g20-summit-2026-doral-resort-florida/">Trump announces plans to host 2026 G20 summit at his Doral resort</a>（2025-09-05）；g20.org，美国 2026 主席国。</p>
+
+</div>
+<footer>
+  <div class="foot-cta">
+    <a class="btn-p" href="gl-ledger-layer.html?lang=cn">读账本层 →</a>
+    <a class="btn-g" href="gl-framework-origin.html?lang=cn">框架起源</a>
+    <a class="btn-g" href="gl-demo.html?lang=cn">开源审计引擎</a>
+    <a class="btn-g" href="think-tank-anesthesia.html?lang=cn">为何建议都是空的</a>
+  </div>
+  <div class="foot-brand"><span>徐萍 · 治理正当性框架创建者</span><span>GFI Flow Intelligence · gfiintel.com</span></div>
+</footer>
+</div>
+
+<!-- ══════════ ESPAÑOL ══════════ -->
+<div class="lang lang-es" data-lang="es">
+<div class="hero">
+  <div class="hero-eyebrow">Marco GL · Miami · diciembre de 2026</div>
+  <h1>El G20 en Miami</h1>
+  <div class="hero-sub">Lo que el comunicado no te dirá, y las tres preguntas que sí</div>
+  <div class="hero-meta"><span>Ping Xu</span> · GFI Flow Intelligence · <span>2026</span></div>
+</div>
+<div class="page">
+
+<div class="stat-grid">
+  <div class="stat"><div class="stat-l">Presidencia · 2026</div><div class="stat-t">Estados Unidos</div></div>
+  <div class="stat"><div class="stat-l">Sede</div><div class="stat-t">Trump National Doral · Miami, Florida</div></div>
+  <div class="stat"><div class="stat-l">Fechas</div><div class="stat-t">14–15 de diciembre de 2026</div></div>
+  <div class="stat"><div class="stat-l">Agenda de la presidencia</div><div class="stat-t">Menos regulación · Energía asequible · Nuevas tecnologías</div></div>
+</div>
+
+<section>
+  <div class="part-head"><div class="part-label">1</div><div class="part-title">Lo que verás, y lo que no verás</div></div>
+  <p>En diciembre, veinte delegaciones se sientan en un resort de golf en Miami. Verás apretones de manos, una foto de familia y un comunicado editado hasta sobrevivir a cuatro idiomas. Todo eso es real. Nada de eso es donde está la decisión.</p>
+  <p>La decisión está un piso más abajo, en una pregunta que ninguna presidencia pone en la agenda: quién sostiene los libros. Un gobierno que no puede leer su propio libro no puede negociar nada que dependa de una cifra, y cada punto de esta agenda depende de una cifra. Crecimiento, energía, tecnología: cada uno es una afirmación sobre el futuro, valorada con números que la propia delegación no puede reconstruir.</p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">2</div><div class="part-title">Tres palabras, traducidas una vez</div></div>
+  <p>Traduce una vez cada uno de los tres temas de la presidencia y volverás al vocabulario del sistema viejo: ajustado, no cambiado.</p>
+  <div class="chain">
+    <div class="chain-row"><div class="chain-i">A</div><div class="chain-b"><div class="chain-t">Carga regulatoria</div><div class="chain-d">Transferencia de costos disfrazada de fricción. Lo que para una empresa parece burocracia es el último control público sobre un proceso externalizado. Quitarlo elimina la capa de verificación, no el costo.</div></div></div>
+    <div class="chain-row"><div class="chain-i">B</div><div class="chain-b"><div class="chain-t">Energía asequible y cadenas de suministro</div><div class="chain-d">Extracción de renta vestida de resiliencia. La seguridad de la cadena está hecha para el capital, no para los hogares; el público paga el mantenimiento y el valor del activo se acumula en manos privadas.</div></div></div>
+    <div class="chain-row"><div class="chain-i">C</div><div class="chain-b"><div class="chain-t">Nuevas tecnologías</div><div class="chain-d">Anestesia mejorada. La IA, la identidad digital y la tokenización hacen el libro menos transparente, no más. Una caja negra más eficiente sigue siendo una caja negra.</div></div></div>
+  </div>
+  <p>Este vocabulario viene servido. Mantiene fijas las constantes del modelo: los derechos de propiedad y la distribución de la renta son dados, y la evasión extraterritorial junto con la captura privada de la renta del suelo público nunca entran a la sala.</p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">3</div><div class="part-title">Tres preguntas que puedes hacerle a cualquier gobierno</div></div>
+  <p>No necesitas ninguna acreditación para aplicar esta prueba. Hazla a cualquier ministro de Hacienda, a cualquier documento presupuestario, a cualquier delegación de esa sala.</p>
+  <ul class="plain">
+    <li>¿Puede cada cifra de la cuenta nacional rastrearse hasta un receptor y una cosa entregada, sin preguntarle al auditor?</li>
+    <li>¿El plan de cuentas lo escribió el propio gobierno, o el proveedor que le vendió el sistema?</li>
+    <li>¿Quienes diseñan y operan los libros están separados de quienes los auditan?</li>
+  </ul>
+  <p>Si falla las tres, llegas con cifras que no puedes reconstruir. No puedes impugnar la aritmética de otra delegación porque no puedes reconstruir la tuya, y la mesa se convierte en un concurso entre máquinas que nadie en la sala sabe leer. Cuando el libro es ilegible, el denominador deja de ser un número y pasa a ser un intervalo cuya anchura nadie puede medir.</p>
+  <p>Quédate con las tres preguntas. Viajan contigo. Cualquier presupuesto, cualquier balance, cualquier cumbre, cualquier año.</p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">4</div><div class="part-title">Lo que de verdad cambiaría la aritmética</div></div>
+  <p>Supón que un gobierno de esa mesa decidiera hacer lo poco vistoso en lugar de lo anunciado. El orden de abajo es el que se sostiene: cada paso es lo que vuelve verificable el siguiente.</p>
+  <ol class="steps">
+    <li><strong>Recuperar los libros.</strong> Cuentas públicas que se sostienen solas, y un plan de cuentas que escribe el gobierno, no el proveedor que le vendió el sistema.</li>
+    <li><strong>Poner la auditoría fuera del proveedor.</strong> Open Audit Core: la auditoría corre sobre código abierto, separada de las firmas que construyen y operan el libro.</li>
+    <li><strong>Capturar la renta del suelo.</strong> El valor del suelo y de los recursos vuelve a la cuenta pública bajo GLVCS; la propiedad beneficiosa se hace visible en lugar de quedar en manos privadas.</li>
+    <li><strong>Pagar mediante UBI.</strong> La renta capturada financia un piso universal, pagado con renta que ya se está extrayendo y no con deuda nueva.</li>
+    <li><strong>Liquidar al margen del dólar.</strong> Corredores de trueque y crédito mutuo del lado BRICS como puente para salir de la liquidación en deuda en dólares, antes de que alguien imponga una nueva moneda de reserva.</li>
+  </ol>
+  <div class="pull"><div class="pull-q">El orden no es decorativo. No puedes auditar un libro que ya externalizaste, ni financiar un piso con una renta que ya dejaste ir a manos privadas.</div></div>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">5</div><div class="part-title">Dos caminos, y solo dos</div></div>
+  <div class="compare">
+    <div class="compare-col"><div class="compare-h">Ruta vieja · Seguir externalizando los libros</div><div class="compare-t">Reportar lo que prepararon los consultores</div><div class="compare-p">Cifras de deuda, renta y subsidios producidas por las mismas firmas que se benefician de ellas. La consolidación, la eficiencia y la reforma cabalgan sobre números que nadie puede reconstruir.</div></div>
+    <div class="compare-col"><div class="compare-h">Alternativa · Recuperar el libro primero</div><div class="compare-t">Hacer los libros públicos verificables desde fuera</div><div class="compare-p">Auditoría abierta separada de los proveedores que construyen los sistemas. El valor del suelo vuelve a la cuenta pública; la propiedad beneficiosa es visible. El UBI como pata de entrega, financiado por la renta capturada y no por deuda nueva.</div></div>
+  </div>
+  <p>La elección no es más Estado o menos Estado. Es aritmética que puede comprobarse y aritmética que no.</p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">6</div><div class="part-title">Lee el comunicado al final</div></div>
+  <p>El comunicado es la superficie. Lee la línea que sobrevive a la redacción y la frase que sobrevive a la traducción, y solo sabrás hasta dónde el sistema viejo se permite admitir.</p>
+  <p>La lectura real viene de un lugar menos fotogénico. Mira qué jurisdicciones llegan a documentos como estos, qué papel se llevan, si vuelven. Una cumbre fija la agenda oficial; el tráfico de sus economías miembros fija la real.</p>
+  <div class="pull"><div class="pull-q">Antes de leer una línea del comunicado, pregunta qué delegación de esa sala puede leer su propio libro.</div></div>
+</section>
+
+<p class="sources">Fuentes: Departamento de Estado de EE. UU., <a href="https://www.state.gov/releases/2025/12/united-states-hosts-first-g20-sherpa-meeting">United States Hosts First G20 Sherpa Meeting</a> (18 dic 2025); Departamento de Estado, <a href="https://www.state.gov/releases/office-of-the-spokesperson/2026/05/the-united-states-to-host-g20-foreign-ministers-meeting-in-atlanta-georgia">Reunión de ministros de Exteriores del G20, Atlanta</a> (18 may 2026); CBS News, <a href="https://www.cbsnews.com/news/trump-g20-summit-2026-doral-resort-florida/">Trump announces plans to host 2026 G20 summit at his Doral resort</a> (5 sep 2025); g20.org, Presidencia de EE. UU. 2026.</p>
+
+</div>
+<footer>
+  <div class="foot-cta">
+    <a class="btn-p" href="gl-ledger-layer.html?lang=es">Leer la Capa del Libro →</a>
+    <a class="btn-g" href="gl-framework-origin.html?lang=es">Origen del marco</a>
+    <a class="btn-g" href="gl-demo.html?lang=es">Open Audit Core</a>
+    <a class="btn-g" href="think-tank-anesthesia.html?lang=es">Por qué el consejo está vacío</a>
+  </div>
+  <div class="foot-brand"><span>Ping Xu · Creadora del Marco de Legitimidad de la Gobernanza</span><span>GFI Flow Intelligence · gfiintel.com</span></div>
+</footer>
+</div>
+</div>
+
+<script>
+(function(){
+  var bar=document.getElementById('progress');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max*100):0)+'%';
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+
+  var NAV={
+    en:{origin:'Origin',ledger:'Ledger Layer',thinktank:'Think Tanks',g20:'G20 Miami',demo:'Demo'},
+    tw:{origin:'起源',ledger:'帳本層',thinktank:'智庫麻醉',g20:'邁阿密 G20',demo:'演示'},
+    cn:{origin:'起源',ledger:'账本层',thinktank:'智库麻醉',g20:'迈阿密 G20',demo:'演示'},
+    es:{origin:'Origen',ledger:'Capa del Libro',thinktank:'Think Tanks',g20:'G20 Miami',demo:'Demo'}
+  };
+  var HTML_LANG={en:'en',tw:'zh-Hant',cn:'zh-Hans',es:'es'};
+
+  function setLang(l){
+    if(!HTML_LANG[l]) l='en';
+    var blocks=document.querySelectorAll('.lang');
+    for(var i=0;i<blocks.length;i++){
+      blocks[i].classList.toggle('active', blocks[i].getAttribute('data-lang')===l);
+    }
+    var btns=document.querySelectorAll('[data-lang-btn]');
+    for(var j=0;j<btns.length;j++){
+      btns[j].classList.toggle('on', btns[j].getAttribute('data-lang-btn')===l);
+    }
+    var nav=NAV[l]||NAV.en;
+    var links=document.querySelectorAll('[data-nav]');
+    for(var k=0;k<links.length;k++){
+      var key=links[k].getAttribute('data-nav');
+      if(nav[key]) links[k].textContent=nav[key];
+    }
+    document.documentElement.lang=HTML_LANG[l];
+    try{ localStorage.setItem('gfi_lang',l); }catch(e){}
+    onScroll();
+  }
+
+  var btns=document.querySelectorAll('[data-lang-btn]');
+  for(var i=0;i<btns.length;i++){
+    btns[i].addEventListener('click',function(){
+      setLang(this.getAttribute('data-lang-btn'));
+    });
+  }
+
+  var init='en';
+  try{
+    var q=new URLSearchParams(location.search).get('lang');
+    var stored=localStorage.getItem('gfi_lang');
+    if(q&&HTML_LANG[q]) init=q;
+    else if(stored&&HTML_LANG[stored]) init=stored;
+  }catch(e){}
+  setLang(init);
+
+  document.addEventListener('click',function(ev){
+    var a=ev.target.closest&&ev.target.closest('a[href^="gl-"], a[href^="think-tank"], a[href^="g20"], a[href^="index.html"]');
+    if(!a) return;
+    var cur=document.documentElement.lang;
+    var code=cur==='zh-Hant'?'tw':cur==='zh-Hans'?'cn':cur;
+    var href=a.getAttribute('href');
+    if(href.indexOf('lang=')===-1 && href.indexOf('#')===-1 && href.indexOf('http')===-1){
+      a.setAttribute('href', href + (href.indexOf('?')>-1?'&':'?') + 'lang=' + code);
+    }
+  },false);
+})();
+</script>
+</body>
+</html>
