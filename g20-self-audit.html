@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ledger Self-Audit · G20 Delegation Preparation · GL Framework</title>
+<meta name="description" content="A fifteen-item self-audit any G20 economy can fill before the Miami summit: traceability, chart-of-accounts authority, audit separation. Twelve minutes, one grade, one list of what not to commit to.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;600;700&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0a0c10;
+  --ink2: #111318;
+  --ink3: #1a1d23;
+  --paper: #f5f2ec;
+  --accent: #c84b2f;
+  --accent2: #2d6a9f;
+  --green: #2a7a4b;
+  --amber: #c47d15;
+  --muted: #6b6860;
+  --rule: #2a2d33;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background:var(--ink); color:var(--paper);
+  font-family:'Outfit',sans-serif; min-height:100vh; overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body::before {
+  content:''; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-image:
+    linear-gradient(rgba(245,242,236,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245,242,236,.025) 1px, transparent 1px);
+  background-size:48px 48px;
+}
+.wrapper { position:relative; z-index:1; }
+
+/* language switching */
+.lang { display:none; }
+.lang.active { display:block; }
+.lang[data-lang="tw"] p, .lang[data-lang="tw"] li, .lang[data-lang="tw"] .card-p,
+.lang[data-lang="cn"] p, .lang[data-lang="cn"] li, .lang[data-lang="cn"] .card-p,
+.lang[data-lang="tw"] .art-title, .lang[data-lang="cn"] .art-title,
+.lang[data-lang="tw"] .card-t, .lang[data-lang="cn"] .card-t {
+  font-family:'Noto Serif TC','Outfit',serif;
+  letter-spacing:.01em;
+}
+.lang[data-lang="tw"] p, .lang[data-lang="cn"] p,
+.lang[data-lang="tw"] li, .lang[data-lang="cn"] li { line-height:2.0; }
+
+#progress { position:fixed; top:0; left:0; height:2px; width:0; background:var(--accent); z-index:200; transition:width .1s linear; }
+
+nav {
+  display:flex; align-items:center; justify-content:space-between; gap:18px;
+  padding:18px clamp(20px,5vw,60px);
+  border-bottom:1px solid var(--rule);
+  position:sticky; top:0; z-index:100;
+  background:rgba(10,12,16,.95); backdrop-filter:blur(12px);
+}
+.nav-brand { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); text-decoration:none; transition:opacity .2s; white-space:nowrap; }
+.nav-brand:hover { opacity:.7; }
+.nav-right { display:flex; align-items:center; gap:26px; }
+.nav-links { display:flex; gap:20px; }
+.nav-links a { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); text-decoration:none; transition:color .2s; white-space:nowrap; }
+.nav-links a:hover, .nav-links a.on { color:var(--paper); }
+.lang-switch { display:flex; gap:3px; border:1px solid var(--rule); border-radius:3px; overflow:hidden; }
+.lang-switch button {
+  background:transparent; border:none; cursor:pointer;
+  font-family:'DM Mono',monospace; font-size:9.5px; letter-spacing:.06em;
+  color:var(--muted); padding:6px 9px; transition:all .18s;
+}
+.lang-switch button:hover { color:var(--paper); background:rgba(245,242,236,.05); }
+.lang-switch button.on { background:var(--accent); color:var(--paper); }
+
+/* hero */
+.hero { padding:clamp(56px,8vw,110px) clamp(20px,5vw,60px) clamp(36px,5vw,64px); max-width:840px; margin:0 auto; }
+.hero-eyebrow { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.26em; text-transform:uppercase; color:var(--accent); margin-bottom:24px; display:flex; align-items:center; gap:12px; }
+.hero-eyebrow::before { content:''; width:28px; height:1px; background:var(--accent); }
+h1 { font-family:'DM Serif Display',serif; font-size:clamp(28px,4.4vw,48px); line-height:1.12; letter-spacing:-.015em; font-weight:400; margin-bottom:18px; }
+.hero-sub { font-family:'DM Serif Display',serif; font-style:italic; font-size:clamp(16px,2.1vw,22px); color:var(--accent); margin-bottom:26px; }
+.hero-meta { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); padding-top:22px; border-top:1px solid var(--rule); display:flex; gap:16px; flex-wrap:wrap; }
+.hero-meta span { color:var(--paper); }
+
+/* layout */
+.page { max-width:840px; margin:0 auto; padding:0 clamp(20px,5vw,60px) 60px; }
+section { padding:clamp(34px,5vw,54px) 0; border-top:1px solid var(--rule); }
+section:first-of-type { border-top:none; }
+
+.part-head { margin-bottom:30px; }
+.part-label { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.26em; text-transform:uppercase; color:var(--accent); margin-bottom:10px; }
+.part-title { font-family:'DM Serif Display',serif; font-size:clamp(20px,2.8vw,29px); line-height:1.22; font-weight:400; }
+.lang[data-lang="tw"] .part-title, .lang[data-lang="cn"] .part-title { font-family:'Noto Serif TC',serif; letter-spacing:.02em; }
+
+.art { margin-bottom:42px; }
+.art:last-child { margin-bottom:0; }
+.art-h { display:flex; gap:14px; align-items:baseline; margin-bottom:16px; }
+.art-num { font-family:'DM Mono',monospace; font-size:11px; color:var(--accent); letter-spacing:.1em; flex-shrink:0; padding-top:3px; }
+.art-title { font-size:clamp(16px,1.9vw,18.5px); font-weight:600; line-height:1.4; letter-spacing:-.005em; }
+
+p { font-size:16px; line-height:1.85; color:#d8d4cc; margin-bottom:16px; }
+p:last-child { margin-bottom:0; }
+p strong { color:var(--paper); font-weight:600; }
+
+ul.plain { list-style:none; margin:18px 0; }
+ul.plain li { position:relative; padding-left:20px; font-size:15.5px; line-height:1.8; color:#d8d4cc; margin-bottom:10px; }
+ul.plain li::before { content:''; position:absolute; left:0; top:.75em; width:7px; height:1px; background:var(--accent); }
+ol.steps { list-style:none; counter-reset:s; margin:18px 0; }
+ol.steps li { counter-increment:s; position:relative; padding-left:34px; font-size:15.5px; line-height:1.8; color:#d8d4cc; margin-bottom:12px; }
+ol.steps li::before { content:counter(s); position:absolute; left:0; top:2px; font-family:'DM Mono',monospace; font-size:10px; color:var(--accent); border:1px solid rgba(200,75,47,.35); border-radius:50%; width:21px; height:21px; display:flex; align-items:center; justify-content:center; }
+
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:22px 0; }
+.grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:22px 0; }
+.card { padding:20px 18px; background:var(--ink2); border:1px solid var(--rule); border-radius:4px; }
+.card-h { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-bottom:10px; }
+.card-t { font-size:14.5px; font-weight:600; margin-bottom:8px; line-height:1.45; }
+.card-p { font-size:13.5px; line-height:1.7; color:var(--muted); margin:0; }
+
+.bigfact { margin:26px 0 22px; padding:28px 24px; background:rgba(200,75,47,.06); border:1px solid rgba(200,75,47,.22); border-left:3px solid var(--accent); border-radius:0 4px 4px 0; }
+.bigfact-num { font-family:'DM Serif Display',serif; font-size:clamp(24px,4vw,38px); color:var(--paper); line-height:1.15; margin-bottom:8px; }
+.bigfact-num .c { color:var(--accent); }
+.bigfact-label { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); }
+
+.formula { font-family:'DM Mono',monospace; font-size:clamp(15px,2.2vw,19px); padding:18px 22px; margin:22px 0; border-left:3px solid var(--accent); background:rgba(200,75,47,.06); border-radius:0 4px 4px 0; letter-spacing:.04em; }
+.formula .num { color:var(--green); }
+.formula .den { color:var(--accent); }
+
+.flow { display:flex; align-items:stretch; gap:8px; flex-wrap:wrap; margin:24px 0; }
+.flow-n { flex:1; min-width:104px; padding:14px 10px; background:var(--ink2); border:1px solid var(--rule); border-radius:4px; text-align:center; }
+.flow-n.miss { border:1px dashed var(--accent); background:rgba(200,75,47,.07); }
+.flow-t { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); line-height:1.5; }
+.flow-n.miss .flow-t { color:var(--accent); }
+.flow-a { display:flex; align-items:center; color:var(--rule); font-size:14px; }
+
+.pull { margin:28px 0; padding:24px 26px; background:var(--ink2); border:1px solid var(--rule); border-left:3px solid var(--accent); border-radius:0 4px 4px 0; }
+.pull-q { font-family:'DM Serif Display',serif; font-size:clamp(17px,2.4vw,23px); line-height:1.5; color:var(--paper); margin-bottom:12px; }
+.lang[data-lang="tw"] .pull-q, .lang[data-lang="cn"] .pull-q { font-family:'Noto Serif TC',serif; line-height:1.7; }
+.pull-s { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
+
+.stance { margin:26px 0; padding:26px 22px; background:linear-gradient(160deg,#12161d,#0b0e13); border:1px solid rgba(200,75,47,.28); border-radius:6px; }
+.stance-line { font-family:'DM Mono',monospace; font-size:clamp(12px,1.9vw,15px); letter-spacing:.14em; text-transform:uppercase; color:var(--paper); line-height:2.1; }
+.stance-line b { color:var(--accent); font-weight:500; }
+
+.tbl { width:100%; border-collapse:collapse; margin:22px 0; font-size:14px; }
+.tbl th { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); text-align:left; padding:9px 12px; border-bottom:1px solid var(--rule); background:rgba(245,242,236,.03); }
+.tbl td { padding:10px 12px; border-bottom:1px solid rgba(245,242,236,.06); color:#d8d4cc; line-height:1.65; vertical-align:top; }
+.tbl td:first-child { color:var(--paper); font-weight:600; white-space:nowrap; }
+.tbl tr:last-child td { border-bottom:none; }
+
+.toc-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:22px 0; }
+.toc-item { display:block; padding:16px 18px; background:var(--ink2); border:1px solid var(--rule); border-radius:4px; text-decoration:none; transition:all .2s; }
+.toc-item:hover { background:var(--ink3); border-color:rgba(200,75,47,.4); transform:translateX(3px); }
+.toc-p { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); margin-bottom:6px; }
+.toc-t { font-size:14px; font-weight:600; color:var(--paper); line-height:1.4; margin-bottom:4px; }
+.toc-r { font-family:'DM Mono',monospace; font-size:9px; color:var(--muted); }
+
+footer { padding:30px clamp(20px,5vw,60px) 50px; border-top:1px solid var(--rule); max-width:840px; margin:0 auto; }
+.foot-cta { display:flex; gap:12px; margin-bottom:26px; flex-wrap:wrap; }
+.btn-p { background:var(--accent); color:var(--paper); padding:11px 22px; border-radius:3px; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; font-family:'DM Mono',monospace; text-decoration:none; transition:all .2s; }
+.btn-p:hover { background:#a83a20; transform:translateY(-1px); }
+.btn-g { background:transparent; color:var(--paper); padding:11px 22px; border-radius:3px; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; font-family:'DM Mono',monospace; border:1px solid rgba(245,242,236,.2); text-decoration:none; transition:all .2s; }
+.btn-g:hover { border-color:var(--paper); }
+.foot-brand { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+
+@media(max-width:640px) {
+  .grid2, .grid3, .toc-grid { grid-template-columns:1fr; }
+  .nav-links { display:none; }
+  .nav-right { gap:0; }
+  .flow { flex-direction:column; }
+  .flow-a { justify-content:center; transform:rotate(90deg); }
+  .hero-meta { flex-direction:column; gap:6px; }
+  .lang-switch button { padding:6px 7px; font-size:9px; }
+}
+
+/* ledger-layer extras */
+.stat-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:24px 0; }
+.stat { padding:18px 16px; background:var(--ink2); border:1px solid var(--rule); border-radius:4px; }
+.stat-n { font-family:'DM Serif Display',serif; font-size:clamp(20px,3vw,27px); color:var(--accent); line-height:1.15; margin-bottom:6px; }
+.stat-l { font-family:'DM Mono',monospace; font-size:8.5px; letter-spacing:.13em; text-transform:uppercase; color:var(--muted); line-height:1.6; }
+.compare { display:grid; grid-template-columns:1fr 1fr; gap:0; margin:24px 0; border:1px solid var(--rule); border-radius:4px; overflow:hidden; }
+.compare-col { padding:22px 20px; }
+.compare-col:first-child { border-right:1px solid var(--rule); background:rgba(200,75,47,.05); }
+.compare-col:last-child { background:rgba(45,106,159,.06); }
+.compare-h { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.16em; text-transform:uppercase; margin-bottom:10px; }
+.compare-col:first-child .compare-h { color:var(--accent); }
+.compare-col:last-child .compare-h { color:var(--accent2); }
+.compare-t { font-size:15px; font-weight:600; color:var(--paper); margin-bottom:8px; line-height:1.45; }
+.compare-p { font-size:13.5px; color:var(--muted); line-height:1.7; margin:0; }
+.test { margin:26px 0; padding:24px 22px; border:1px solid rgba(200,75,47,.3); border-radius:4px; background:rgba(200,75,47,.04); }
+.test-q { font-family:'DM Serif Display',serif; font-size:clamp(16px,2.3vw,21px); line-height:1.55; color:var(--paper); margin-bottom:14px; }
+.lang[data-lang="tw"] .test-q, .lang[data-lang="cn"] .test-q { font-family:'Noto Serif TC',serif; line-height:1.75; }
+.lang[data-lang="tw"] .stat-l, .lang[data-lang="cn"] .stat-l { letter-spacing:.04em; }
+.lang[data-lang="tw"] .compare-h, .lang[data-lang="cn"] .compare-h { letter-spacing:.06em; }
+.test-p { font-size:14px; color:#c9c5bd; line-height:1.8; margin:0; }
+.chain { margin:22px 0; }
+.chain-row { display:flex; gap:14px; padding:14px 0; border-bottom:1px solid rgba(245,242,236,.07); }
+.chain-row:last-child { border-bottom:none; }
+.chain-i { font-family:'DM Mono',monospace; font-size:10px; color:var(--accent); padding-top:3px; flex-shrink:0; width:22px; }
+.chain-b { flex:1; }
+.chain-t { font-size:15px; font-weight:600; color:var(--paper); margin-bottom:5px; }
+.chain-d { font-size:14px; color:#b8b4ac; line-height:1.75; }
+@media(max-width:640px) { .stat-grid, .compare { grid-template-columns:1fr; } .compare-col:first-child { border-right:none; border-bottom:1px solid var(--rule); }
+  .hero-meta { flex-direction:row; flex-wrap:nowrap; gap:7px; letter-spacing:.05em; font-size:9px; }
+  .stat-l { letter-spacing:.09em; } }
+
+.stat-t{font-family:'DM Serif Display',serif;font-size:clamp(14px,1.8vw,17px);color:var(--paper);line-height:1.45;margin-top:4px}
+.sources{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.04em;color:var(--muted);line-height:1.8;margin-top:30px;padding-top:18px;border-top:1px solid var(--rule)}
+.sources a{color:var(--accent2);text-decoration:none}
+.sources a:hover{color:var(--paper)}
+
+/* ── self-audit instrument ── */
+.formhead { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:24px 0 8px; }
+.field { padding:12px 14px; background:var(--ink2); border:1px solid var(--rule); border-radius:4px; }
+.field label { display:block; font-family:'DM Mono',monospace; font-size:8.5px; letter-spacing:.13em; text-transform:uppercase; color:var(--muted); margin-bottom:7px; }
+.field input { width:100%; background:transparent; border:none; border-bottom:1px dashed rgba(245,242,236,.18); color:var(--paper); font-family:'Outfit',sans-serif; font-size:14px; padding:3px 0; outline:none; }
+.field input:focus { border-bottom-color:var(--accent); }
+
+.qgroup { margin:30px 0; }
+.qgroup-h { display:flex; align-items:baseline; justify-content:space-between; gap:14px; padding-bottom:10px; border-bottom:1px solid var(--rule); margin-bottom:6px; }
+.qgroup-t { font-size:clamp(15px,1.9vw,18px); font-weight:600; color:var(--paper); }
+.qgroup-badge { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); border:1px solid var(--rule); border-radius:2px; padding:4px 8px; white-space:nowrap; }
+.qgroup-badge.pass { color:#6ee7b7; border-color:rgba(110,231,183,.4); }
+.qgroup-badge.part { color:#fbbf24; border-color:rgba(251,191,36,.4); }
+.qgroup-badge.fail { color:#f87171; border-color:rgba(248,113,113,.4); }
+.qgroup-hint { font-size:12.5px; color:var(--muted); margin:10px 0 4px; line-height:1.7; }
+
+.qitem { display:flex; gap:16px; align-items:flex-start; padding:13px 0; border-bottom:1px solid rgba(245,242,236,.06); }
+.qitem-t { flex:1; font-size:14.5px; line-height:1.7; color:#d8d4cc; }
+.qitem-n { font-family:'DM Mono',monospace; font-size:9.5px; color:var(--accent); padding-top:5px; flex-shrink:0; width:22px; }
+.qopts { display:flex; gap:4px; flex-shrink:0; }
+.qopts label { cursor:pointer; }
+.qopts input { position:absolute; opacity:0; pointer-events:none; }
+.qopts span {
+  display:inline-block; font-family:'DM Mono',monospace; font-size:9.5px; letter-spacing:.06em;
+  padding:5px 9px; border:1px solid var(--rule); border-radius:2px; color:var(--muted);
+  white-space:nowrap; transition:all .15s;
+}
+.qopts label:hover span { color:var(--paper); border-color:rgba(245,242,236,.28); }
+.qopts input:checked + span { background:rgba(200,75,47,.16); border-color:var(--accent); color:var(--paper); }
+.qopts input:focus-visible + span { outline:1px solid var(--accent2); }
+
+.verdict { margin:34px 0 8px; padding:26px 24px; background:linear-gradient(160deg,#12161d,#0b0e13); border:1px solid rgba(200,75,47,.3); border-radius:6px; }
+.verdict-h { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.22em; text-transform:uppercase; color:var(--accent); margin-bottom:14px; }
+.verdict-grade { font-family:'DM Serif Display',serif; font-size:clamp(26px,4vw,38px); color:var(--paper); line-height:1.1; margin-bottom:12px; }
+.verdict-body { font-size:15px; line-height:1.85; color:#d8d4cc; margin:0; }
+.verdict-body strong { color:var(--paper); }
+
+.acts { display:flex; gap:10px; flex-wrap:wrap; margin:22px 0 0; }
+.acts button { cursor:pointer; font-family:'DM Mono',monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase; padding:10px 18px; border-radius:3px; border:1px solid rgba(245,242,236,.2); background:transparent; color:var(--paper); transition:all .2s; }
+.acts button:hover { border-color:var(--paper); }
+.acts button.primary { background:var(--accent); border-color:var(--accent); }
+.acts button.primary:hover { background:#a83a20; }
+
+.note { margin:24px 0; padding:18px 20px; border:1px solid var(--rule); border-left:3px solid var(--accent2); border-radius:0 4px 4px 0; background:rgba(45,106,159,.05); }
+.note p { font-size:13.5px; color:#b8b4ac; margin:0; line-height:1.8; }
+
+@media(max-width:640px){
+  .formhead { grid-template-columns:1fr; }
+  .qitem { flex-direction:column; gap:9px; }
+  .qitem-n { padding-top:0; }
+  .qgroup-h { flex-wrap:wrap; }
+}
+@media print {
+  body { background:#fff; color:#111; }
+  body::before, nav, .lang-switch, #progress, .acts, .foot-cta, .sources { display:none !important; }
+  .hero, .page { max-width:none; padding:0; }
+  h1, .part-title, .qgroup-t, .verdict-grade { color:#111; }
+  .field, .verdict, .note { background:#fff; border-color:#bbb; }
+  .field input { color:#111; }
+  .qitem-t, .verdict-body, p { color:#222; }
+  .qgroup-badge { color:#333; border-color:#999; }
+  .qopts span { border-color:#999; color:#333; }
+  section { break-inside:avoid; }
+}
+</style>
+
+</head>
+<body>
+<div id="progress"></div>
+<div class="wrapper">
+
+<nav><a href="index.html" class="nav-brand">← GFI Flow Intelligence</a><div class="nav-right"><div class="nav-links"><a href="gl-framework-origin.html" data-nav="origin">Origin</a>
+      <a href="gl-ledger-layer.html" data-nav="ledger">Ledger Layer</a>
+      <a href="think-tank-anesthesia.html" data-nav="thinktank">Think Tanks</a>
+      <a href="g20-miami-2026.html" data-nav="g20">G20 Miami</a>
+      <a href="g20-self-audit.html" data-nav="audit" class="on">Self-Audit</a>
+      <a href="gl-demo.html" data-nav="demo">Demo</a>
+      </div><div class="lang-switch"><button data-lang-btn="en" class="on">EN</button><button data-lang-btn="tw">繁</button><button data-lang-btn="cn">簡</button><button data-lang-btn="es">ES</button></div></div></nav>
+
+<!-- ══════════ EN ══════════ -->
+<div class="lang lang-en active" data-lang="en"
+data-b-none="Not scored"data-b-pass="Pass"data-b-part="Partial"data-b-fail="Fail"data-pending="—"data-pending-hint="Answer all fifteen to see your standing."data-grade-a-h="Grade A — three groups clear"data-grade-a-b="You can take on any commitment that rests on a number. Your constraint is not arithmetic; it is whether you are willing to spend the political capital. Do not let a delegation that failed this sheet write the denominator for you."data-grade-b-h="Grade B — one group short"data-grade-b-b="You can negotiate conditions, but avoid any item that requires you to produce a comparable figure on the spot. Fix the failing group before you accept a headline target: a target you cannot recompute becomes the other side's instrument."data-grade-c-h="Grade C — two groups short"data-grade-c-b="Negotiate procedure, not quantities. Any clause that opens with a number you must report will expose that you cannot rebuild your own books. Ask for a verification mechanism first, and make your own commitment conditional on it."data-grade-d-h="Grade D — no group clear"data-grade-d-b="Sign nothing that carries a numeric ceiling, a reporting deadline or a peer review. The first task after landing is not negotiation but reclaiming the ledger; a state that cannot read its own account is negotiating with borrowed credibility.">
+<div class="hero"><div class="hero-eyebrow">GL Framework · Pre-Summit Instrument</div><h1>Fifteen Questions Before You Sit Down</h1><div class="hero-sub">One sheet, any economy, twelve minutes — and the list of what you must not commit to</div><div class="hero-meta"><span>Ping Xu</span> · GFI Flow Intelligence · 2026</div></div>
+<div class="page">
+<p>Every delegation walks into that room with figures it did not build. This sheet does not judge whether your country is well or badly run. It marks the specific places where you have no standing to make a promise, so that you do not make one.</p>
+<p>Fifteen questions, three groups. Answer honestly — nobody sees this sheet but you. The grade at the bottom converts directly into a list of topics you can take on and topics you should defer.</p>
+<div class="formhead">
+<div class="field"><label>Country or economy</label><input type="text" class="vfill"></div>
+<div class="field"><label>Ministry or agency</label><input type="text" class="vfill"></div>
+<div class="field"><label>Completed by</label><input type="text" class="vfill"></div>
+<div class="field"><label>Date</label><input type="text" class="vfill"></div>
+</div>
+<p class="qgroup-hint">Yes · Partial · No</p>
+<div class="qgroup"><div class="qgroup-h"><div class="qgroup-t">I. Can the figures be traced</div><div class="qgroup-badge">Not scored</div></div>
+<p class="qgroup-hint">Take your most recent completed fiscal year. Not the plan — the outturn.</p>
+<div class="qitem"><div class="qitem-n">01</div><div class="qitem-t">Every expenditure line resolves to a named recipient, not merely an agency or a programme.</div><div class="qopts">
+<label><input type="radio" name="q1" value="2"><span>Pass</span></label>
+<label><input type="radio" name="q1" value="1"><span>Partial</span></label>
+<label><input type="radio" name="q1" value="0"><span>Fail</span></label>
+</div></div>
+<div class="qitem"><div class="qitem-n">02</div><div class="qitem-t">Every expenditure line resolves to a delivered object or service, not merely a budget category.</div><div class="qopts">
+<label><input type="radio" name="q2" value="2"><span>Pass</span></label>
+<label><input type="radio" name="q2" value="1"><span>Partial</span></label>
+<label><input type="radio" name="q2" value="0"><span>Fail</span></label>
+</div></div>
+<div class="qitem"><div class="qitem-n">03</div><div class="qitem-t">The same transaction matches across budget, final account and payment system, with no reconciliation entry.</div><div class="qopts">
+<label><input type="radio" name="q3" value="2"><span>Pass</span></label>
+<label><input type="radio" name="q3" value="1"><span>Partial</span></label>
+<label><input type="radio" name="q3" value="0"><span>Fail</span></label>
+</div></div>
+<div class="qitem"><div class="qitem-n">04</div><div class="qitem-t">An outsider holding only public documents can recompute the annual total and land on your published figure.</div><div class="qopts">
+<label><input type="radio" name="q4" value="2"><span>Pass</span></label>
+<label><input type="radio" name="q4" value="1"><span>Partial</span></label>
+<label><input type="radio" name="q4" value="0"><span>Fail</span></label>
+</div></div>
+<div class="qitem"><div class="qitem-n">05</div><div class="qitem-t">Supplementary budgets and virements are recorded line by line, with the reason attached.</div><div class="qopts">
+<label><input type="radio" name="q5" value="2"><span>Pass</span></label>
+<label><input type="radio" name="q5" value="1"><span>Partial</span></label>
+<label><input type="radio" name="q5" value="0"><span>Fail</span></label>
+</div></div>
+</div>
+<div class="qgroup"><div class="qgroup-h"><div class="qgroup-t">II. Who writes the chart of accounts</div><div class="qgroup-badge">Not scored</div></div>
+<p class="qgroup-hint">The decisive question is not who prints the report. It is who defines the categories the report is printed in.</p>
+<div class="qitem"><div class="qitem-n">06</div><div class="qitem-t">The chart of accounts is enacted in law or by the legislature, not issued at administrative level.</div><div class="qopts">
+<label><input type="radio" name="q6" value="2"><span>Pass</span></label>
+<label><input type="radio" name="q6" value="1"><span>Partial</span></label>
+<label><input type="radio" name="q6" value="0"><span>Fail</span></label>
+</div></div>
+<div class="qitem"><div class="qitem-n">07</div><div class="qitem-t">Changes to the chart of accounts require consent outside the finance ministry.</div><div class="qopts">
+<label><input type="radio" name="q7" value="2"><span>Pass</span></label>
+<label><input type="radio" name="q7" value="1"><span>Partial</span></label>
+<label><input type="radio" name="q7" value="0"><span>Fail</span></label>
+</div></div>
+<div class="qitem"><div class="qitem-n">08</div><div class="qitem-t">Your government holds the data schema and the source code of the core financial system, or an escrow copy.</div><div class="qopts">
+<label><input type="radio" name="q8" value="2"><span>Pass</span></label>
+<label><input type="radio" name="q8" value="1"><span>Partial</span></label>
+<label><input type="radio" name="q8" value="0"><span>Fail</span></label>
+</div></div>
+<div class="qitem"><div class="qitem-n">09</div><div class="qitem-t">The system supplier does not also sell you the service of interpreting its own output.</div><div class="qopts">
+<label><input type="radio" name="q9" value="2"><span>Pass</span></label>
+<label><input type="radio" name="q9" value="1"><span>Partial</span></label>
+<label><input type="radio" name="q9" value="0"><span>Fail</span></label>
+</div></div>
+<div class="qitem"><div class="qitem-n">10</div><div class="qitem-t">Where international standards are adopted, the deviations and reservations are published, not absorbed silently.</div><div class="qopts">
+<label><input type="radio" name="q10" value="2"><span>Pass</span></label>
+<label><input type="radio" name="q10" value="1"><span>Partial</span></label>
+<label><input type="radio" name="q10" value="0"><span>Fail</span></label>
+</div></div>
+</div>
+<div class="qgroup"><div class="qgroup-h"><div class="qgroup-t">III. Is the audit outside the builder</div><div class="qgroup-badge">Not scored</div></div>
+<p class="qgroup-hint">Separation is not independence of opinion. It is independence of payroll, contract and career.</p>
+<div class="qitem"><div class="qitem-n">11</div><div class="qitem-t">The audit office sets its own budget and appoints its own staff without executive approval.</div><div class="qopts">
+<label><input type="radio" name="q11" value="2"><span>Pass</span></label>
+<label><input type="radio" name="q11" value="1"><span>Partial</span></label>
+<label><input type="radio" name="q11" value="0"><span>Fail</span></label>
+</div></div>
+<div class="qitem"><div class="qitem-n">12</div><div class="qitem-t">The audit office holds no commercial relationship with the firms that build or operate the ledger.</div><div class="qopts">
+<label><input type="radio" name="q12" value="2"><span>Pass</span></label>
+<label><input type="radio" name="q12" value="1"><span>Partial</span></label>
+<label><input type="radio" name="q12" value="0"><span>Fail</span></label>
+</div></div>
+<div class="qitem"><div class="qitem-n">13</div><div class="qitem-t">Audit methodology and working papers can be reviewed by an outside body.</div><div class="qopts">
+<label><input type="radio" name="q13" value="2"><span>Pass</span></label>
+<label><input type="radio" name="q13" value="1"><span>Partial</span></label>
+<label><input type="radio" name="q13" value="0"><span>Fail</span></label>
+</div></div>
+<div class="qitem"><div class="qitem-n">14</div><div class="qitem-t">Audit findings carry a statutory consequence, not merely a published recommendation.</div><div class="qopts">
+<label><input type="radio" name="q14" value="2"><span>Pass</span></label>
+<label><input type="radio" name="q14" value="1"><span>Partial</span></label>
+<label><input type="radio" name="q14" value="0"><span>Fail</span></label>
+</div></div>
+<div class="qitem"><div class="qitem-n">15</div><div class="qitem-t">State-owned enterprises and special-purpose funds fall inside the same audit perimeter.</div><div class="qopts">
+<label><input type="radio" name="q15" value="2"><span>Pass</span></label>
+<label><input type="radio" name="q15" value="1"><span>Partial</span></label>
+<label><input type="radio" name="q15" value="0"><span>Fail</span></label>
+</div></div>
+</div>
+<div class="verdict"><div class="verdict-h">Your standing at the table</div><div class="verdict-grade">—</div><p class="verdict-body">Answer all fifteen to see your standing.</p></div>
+<div class="acts"><button class="primary" data-print>Print / Save as PDF</button><button data-reset>Clear</button></div>
+<div class="note"><p>This instrument is for the delegation that intends to sign something. Filling it in is not a scoring exercise; it is a map of where your arithmetic cannot support your promises.</p></div>
+</div>
+<footer><div class="foot-cta"><a class="btn-p" href="g20-miami-2026.html?lang=en">Read the instrument's reasoning →</a><a class="btn-g" href="gl-ledger-layer.html?lang=en">The layer underneath</a><a class="btn-g" href="gl-demo.html?lang=en">Open Audit Core</a></div><div class="foot-brand"><span>Ping Xu · Creator of the Governance Legitimacy Framework</span><span>GFI Flow Intelligence · gfiintel.com</span></div></footer>
+</div>
+<!-- ══════════ TW ══════════ -->
+<div class="lang lang-tw" data-lang="tw"
+data-b-none="未計分"data-b-pass="通過"data-b-part="部分"data-b-fail="未通過"data-pending="—"data-pending-hint="填完十五題，才會顯示你的位置。"data-grade-a-h="A 級——三組皆清"data-grade-a-b="任何以數字為前提的承諾，你都可以承接。限制你的不是算術，是你願不願意付出政治資本。不要讓一份過不了這張表的代表團，替你寫分母。"data-grade-b-h="B 級——差一組"data-grade-b-b="你可以談條件，但要避開任何需要你當場提出可比數字的議題。先把未通過那組補上，再接受總量目標：一個你復算不出來的目標，會變成對方的工具。"data-grade-c-h="C 級——差兩組"data-grade-c-b="談程序，不談數量。任何以「你必須回報的數字」開頭的條款，都會暴露你重建不出自己的帳。先要求驗證機制，並把自己的承諾掛在那個機制上。"data-grade-d-h="D 級——三組皆未清"data-grade-d-b="不要簽任何帶數字上限、回報期限或同儕審查的文本。落地後第一件事不是談判，是收回帳本；一個讀不懂自己帳目的國家，是在用借來的信用談判。">
+<div class="hero"><div class="hero-eyebrow">GL 框架 · 會前工具</div><h1>坐下來之前，先答十五題</h1><div class="hero-sub">一張表，任何經濟體可用，十二分鐘——以及一份「哪些話你現在不能承諾」的清單</div><div class="hero-meta"><span>徐萍</span> · GFI Flow Intelligence · 2026</div></div>
+<div class="page">
+<p>每一個代表團走進那間屋子時，帶的都是自己沒有參與建造的數字。這張表不評斷你的國家治理得好或壞。它標出的是具體哪幾個位置你沒有立場作出承諾，好讓你別在那裡承諾。</p>
+<p>十五題，三組。照實填——除了你，沒有人會看到這張表。最下面的分級會直接換算成兩份清單：你可以承接的議題，以及你應該推遲的議題。</p>
+<div class="formhead">
+<div class="field"><label>國家或經濟體</label><input type="text" class="vfill"></div>
+<div class="field"><label>填寫機關</label><input type="text" class="vfill"></div>
+<div class="field"><label>填寫人</label><input type="text" class="vfill"></div>
+<div class="field"><label>日期</label><input type="text" class="vfill"></div>
+</div>
+<p class="qgroup-hint">有 · 部分 · 無</p>
+<div class="qgroup"><div class="qgroup-h"><div class="qgroup-t">一、數字追不追得到</div><div class="qgroup-badge">未計分</div></div>
+<p class="qgroup-hint">取最近一個已完成的財政年度。不是預算，是決算。</p>
+<div class="qitem"><div class="qitem-n">01</div><div class="qitem-t">每一筆支出都能對到具體收款人，不只是機關或計畫名稱。</div><div class="qopts">
+<label><input type="radio" name="q1" value="2"><span>通過</span></label>
+<label><input type="radio" name="q1" value="1"><span>部分</span></label>
+<label><input type="radio" name="q1" value="0"><span>未通過</span></label>
+</div></div>
+<div class="qitem"><div class="qitem-n">02</div><div class="qitem-t">每一筆支出都能對到具體交付物或服務，不只是預算科目。</div><div class="qopts">
+<label><input type="radio" name="q2" value="2"><span>通過</span></label>
+<label><input type="radio" name="q2" value="1"><span>部分</span></label>
+<label><input type="radio" name="q2" value="0"><span>未通過</span></label>
+</div></div>
+<div class="qitem"><div class="qitem-n">03</div><div class="qitem-t">同一筆交易在預算書、決算書與支付系統三處金額一致，沒有調節分錄。</div><div class="qopts">
+<label><input type="radio" name="q3" value="2"><span>通過</span></label>
+<label><input type="radio" name="q3" value="1"><span>部分</span></label>
+<label><input type="radio" name="q3" value="0"><span>未通過</span></label>
+</div></div>
+<div class="qitem"><div class="qitem-n">04</div><div class="qitem-t">只拿到公開文件的外部人，能自行復算出年度總量，且與你公布的数字相符。</div><div class="qopts">
+<label><input type="radio" name="q4" value="2"><span>通過</span></label>
+<label><input type="radio" name="q4" value="1"><span>部分</span></label>
+<label><input type="radio" name="q4" value="0"><span>未通過</span></label>
+</div></div>
+<div class="qitem"><div class="qitem-n">05</div><div class="qitem-t">追加預算與科目間移用逐筆記錄，並附理由。</div><div class="qopts">
+<label><input type="radio" name="q5" value="2"><span>通過</span></label>
+<label><input type="radio" name="q5" value="1"><span>部分</span></label>
+<label><input type="radio" name="q5" value="0"><span>未通過</span></label>
+</div></div>
+</div>
+<div class="qgroup"><div class="qgroup-h"><div class="qgroup-t">二、科目表是誰寫的</div><div class="qgroup-badge">未計分</div></div>
+<p class="qgroup-hint">決定性的問題不是誰印報告，而是誰定義了報告印在哪些格子裡。</p>
+<div class="qitem"><div class="qitem-n">06</div><div class="qitem-t">科目表由法律或立法機關頒定，不是行政層級發布。</div><div class="qopts">
+<label><input type="radio" name="q6" value="2"><span>通過</span></label>
+<label><input type="radio" name="q6" value="1"><span>部分</span></label>
+<label><input type="radio" name="q6" value="0"><span>未通過</span></label>
+</div></div>
+<div class="qitem"><div class="qitem-n">07</div><div class="qitem-t">科目表的變更，需要財政部以外的同意。</div><div class="qopts">
+<label><input type="radio" name="q7" value="2"><span>通過</span></label>
+<label><input type="radio" name="q7" value="1"><span>部分</span></label>
+<label><input type="radio" name="q7" value="0"><span>未通過</span></label>
+</div></div>
+<div class="qitem"><div class="qitem-n">08</div><div class="qitem-t">核心財務系統的資料結構與原始碼由政府掌握，或至少有託管副本。</div><div class="qopts">
+<label><input type="radio" name="q8" value="2"><span>通過</span></label>
+<label><input type="radio" name="q8" value="1"><span>部分</span></label>
+<label><input type="radio" name="q8" value="0"><span>未通過</span></label>
+</div></div>
+<div class="qitem"><div class="qitem-n">09</div><div class="qitem-t">系統供應商不同時販售「解讀自家輸出」的服務。</div><div class="qopts">
+<label><input type="radio" name="q9" value="2"><span>通過</span></label>
+<label><input type="radio" name="q9" value="1"><span>部分</span></label>
+<label><input type="radio" name="q9" value="0"><span>未通過</span></label>
+</div></div>
+<div class="qitem"><div class="qitem-n">10</div><div class="qitem-t">採行國際準則時，差異與保留條款公開發布，不是默默吸收。</div><div class="qopts">
+<label><input type="radio" name="q10" value="2"><span>通過</span></label>
+<label><input type="radio" name="q10" value="1"><span>部分</span></label>
+<label><input type="radio" name="q10" value="0"><span>未通過</span></label>
+</div></div>
+</div>
+<div class="qgroup"><div class="qgroup-h"><div class="qgroup-t">三、審計在不在建造者之外</div><div class="qgroup-badge">未計分</div></div>
+<p class="qgroup-hint">分離不是意見獨立，是薪水、合約與職涯的獨立。</p>
+<div class="qitem"><div class="qitem-n">11</div><div class="qitem-t">審計機關自定預算、自聘人員，不需行政機關核定。</div><div class="qopts">
+<label><input type="radio" name="q11" value="2"><span>通過</span></label>
+<label><input type="radio" name="q11" value="1"><span>部分</span></label>
+<label><input type="radio" name="q11" value="0"><span>未通過</span></label>
+</div></div>
+<div class="qitem"><div class="qitem-n">12</div><div class="qitem-t">審計機關與建帳、操作帳本的機構沒有任何商業關係。</div><div class="qopts">
+<label><input type="radio" name="q12" value="2"><span>通過</span></label>
+<label><input type="radio" name="q12" value="1"><span>部分</span></label>
+<label><input type="radio" name="q12" value="0"><span>未通過</span></label>
+</div></div>
+<div class="qitem"><div class="qitem-n">13</div><div class="qitem-t">審計方法與工作底稿可被外部機構覆核。</div><div class="qopts">
+<label><input type="radio" name="q13" value="2"><span>通過</span></label>
+<label><input type="radio" name="q13" value="1"><span>部分</span></label>
+<label><input type="radio" name="q13" value="0"><span>未通過</span></label>
+</div></div>
+<div class="qitem"><div class="qitem-n">14</div><div class="qitem-t">審計發現具有法定後續處置，不只是公布建議。</div><div class="qopts">
+<label><input type="radio" name="q14" value="2"><span>通過</span></label>
+<label><input type="radio" name="q14" value="1"><span>部分</span></label>
+<label><input type="radio" name="q14" value="0"><span>未通過</span></label>
+</div></div>
+<div class="qitem"><div class="qitem-n">15</div><div class="qitem-t">國有企業與特別基金納入同一審計範圍。</div><div class="qopts">
+<label><input type="radio" name="q15" value="2"><span>通過</span></label>
+<label><input type="radio" name="q15" value="1"><span>部分</span></label>
+<label><input type="radio" name="q15" value="0"><span>未通過</span></label>
+</div></div>
+</div>
+<div class="verdict"><div class="verdict-h">你在桌上的位置</div><div class="verdict-grade">—</div><p class="verdict-body">填完十五題，才會顯示你的位置。</p></div>
+<div class="acts"><button class="primary" data-print>列印 / 存為 PDF</button><button data-reset>清除</button></div>
+<div class="note"><p>這份工具是給打算簽字的代表團用的。填它不是打分遊戲，是把「你的算術撐不住你的承諾」這件事畫成一張地圖。</p></div>
+</div>
+<footer><div class="foot-cta"><a class="btn-p" href="g20-miami-2026.html?lang=tw">讀這套判準的推導 →</a><a class="btn-g" href="gl-ledger-layer.html?lang=tw">底下那一層</a><a class="btn-g" href="gl-demo.html?lang=tw">開源審計引擎</a></div><div class="foot-brand"><span>徐萍 · 治理正當性框架創建者</span><span>GFI Flow Intelligence · gfiintel.com</span></div></footer>
+</div>
+<!-- ══════════ CN ══════════ -->
+<div class="lang lang-cn" data-lang="cn"
+data-b-none="未计分"data-b-pass="通过"data-b-part="部分"data-b-fail="未通过"data-pending="—"data-pending-hint="填完十五题，才会显示你的位置。"data-grade-a-h="A 级——三组皆清"data-grade-a-b="任何以数字为前提的承诺，你都可以承接。限制你的不是算术，是你愿不愿意付出政治资本。不要让一份过不了这张表的代表团，替你写分母。"data-grade-b-h="B 级——差一组"data-grade-b-b="你可以谈条件，但要避开任何需要你当场提出可比数字的议题。先把未通过那组补上，再接受总量目标：一个你复算不出来的目标，会变成对方的工具。"data-grade-c-h="C 级——差两组"data-grade-c-b="谈程序，不谈数量。任何以「你必须回报的数字」开头的条款，都会暴露你重建不出自己的账。先要求验证机制，并把自己的承诺挂在那套机制上。"data-grade-d-h="D 级——三组皆未清"data-grade-d-b="不要签任何带数字上限、回报期限或同侪审查的文本。落地后第一件事不是谈判，是收回账本；一个读不懂自己账目的国家，是在用借来的信用谈判。">
+<div class="hero"><div class="hero-eyebrow">GL 框架 · 会前工具</div><h1>坐下来之前，先答十五题</h1><div class="hero-sub">一张表，任何经济体可用，十二分钟——以及一份「哪些话你现在不能承诺」的清单</div><div class="hero-meta"><span>徐萍</span> · GFI Flow Intelligence · 2026</div></div>
+<div class="page">
+<p>每一个代表团走进那间屋子时，带的都是自己没有参与建造的数字。这张表不评断你的国家治理得好或坏。它标出的是具体哪几个位置你没有立场作出承诺，好让你别在那里承诺。</p>
+<p>十五题，三组。照实填——除了你，没有人会看到这张表。最下面的分级会直接换算成两份清单：你可以承接的议题，以及你应该推迟的议题。</p>
+<div class="formhead">
+<div class="field"><label>国家或经济体</label><input type="text" class="vfill"></div>
+<div class="field"><label>填写机关</label><input type="text" class="vfill"></div>
+<div class="field"><label>填写人</label><input type="text" class="vfill"></div>
+<div class="field"><label>日期</label><input type="text" class="vfill"></div>
+</div>
+<p class="qgroup-hint">有 · 部分 · 无</p>
+<div class="qgroup"><div class="qgroup-h"><div class="qgroup-t">一、数字追不追得到</div><div class="qgroup-badge">未计分</div></div>
+<p class="qgroup-hint">取最近一个已完成的财政年度。不是预算，是决算。</p>
+<div class="qitem"><div class="qitem-n">01</div><div class="qitem-t">每一笔支出都能对到具体收款人，不只是机关或计划名称。</div><div class="qopts">
+<label><input type="radio" name="q1" value="2"><span>通过</span></label>
+<label><input type="radio" name="q1" value="1"><span>部分</span></label>
+<label><input type="radio" name="q1" value="0"><span>未通过</span></label>
+</div></div>
+<div class="qitem"><div class="qitem-n">02</div><div class="qitem-t">每一笔支出都能对到具体交付物或服务，不只是预算科目。</div><div class="qopts">
+<label><input type="radio" name="q2" value="2"><span>通过</span></label>
+<label><input type="radio" name="q2" value="1"><span>部分</span></label>
+<label><input type="radio" name="q2" value="0"><span>未通过</span></label>
+</div></div>
+<div class="qitem"><div class="qitem-n">03</div><div class="qitem-t">同一笔交易在预算书、决算书与支付系统三处金额一致，没有调节分录。</div><div class="qopts">
+<label><input type="radio" name="q3" value="2"><span>通过</span></label>
+<label><input type="radio" name="q3" value="1"><span>部分</span></label>
+<label><input type="radio" name="q3" value="0"><span>未通过</span></label>
+</div></div>
+<div class="qitem"><div class="qitem-n">04</div><div class="qitem-t">只拿到公开文件的外部人，能自行复算出年度总量，且与你公布的数字相符。</div><div class="qopts">
+<label><input type="radio" name="q4" value="2"><span>通过</span></label>
+<label><input type="radio" name="q4" value="1"><span>部分</span></label>
+<label><input type="radio" name="q4" value="0"><span>未通过</span></label>
+</div></div>
+<div class="qitem"><div class="qitem-n">05</div><div class="qitem-t">追加预算与科目间移用逐笔记录，并附理由。</div><div class="qopts">
+<label><input type="radio" name="q5" value="2"><span>通过</span></label>
+<label><input type="radio" name="q5" value="1"><span>部分</span></label>
+<label><input type="radio" name="q5" value="0"><span>未通过</span></label>
+</div></div>
+</div>
+<div class="qgroup"><div class="qgroup-h"><div class="qgroup-t">二、科目表是谁写的</div><div class="qgroup-badge">未计分</div></div>
+<p class="qgroup-hint">决定性的问题不是谁印报告，而是谁定义了报告印在哪些格子里。</p>
+<div class="qitem"><div class="qitem-n">06</div><div class="qitem-t">科目表由法律或立法机关颁定，不是行政层级发布。</div><div class="qopts">
+<label><input type="radio" name="q6" value="2"><span>通过</span></label>
+<label><input type="radio" name="q6" value="1"><span>部分</span></label>
+<label><input type="radio" name="q6" value="0"><span>未通过</span></label>
+</div></div>
+<div class="qitem"><div class="qitem-n">07</div><div class="qitem-t">科目表的变更，需要财政部以外的同意。</div><div class="qopts">
+<label><input type="radio" name="q7" value="2"><span>通过</span></label>
+<label><input type="radio" name="q7" value="1"><span>部分</span></label>
+<label><input type="radio" name="q7" value="0"><span>未通过</span></label>
+</div></div>
+<div class="qitem"><div class="qitem-n">08</div><div class="qitem-t">核心财务系统的数据结构与源码由政府掌握，或至少有托管副本。</div><div class="qopts">
+<label><input type="radio" name="q8" value="2"><span>通过</span></label>
+<label><input type="radio" name="q8" value="1"><span>部分</span></label>
+<label><input type="radio" name="q8" value="0"><span>未通过</span></label>
+</div></div>
+<div class="qitem"><div class="qitem-n">09</div><div class="qitem-t">系统供应商不同时贩售「解读自家输出」的服务。</div><div class="qopts">
+<label><input type="radio" name="q9" value="2"><span>通过</span></label>
+<label><input type="radio" name="q9" value="1"><span>部分</span></label>
+<label><input type="radio" name="q9" value="0"><span>未通过</span></label>
+</div></div>
+<div class="qitem"><div class="qitem-n">10</div><div class="qitem-t">采行国际准则时，差异与保留条款公开发布，不是默默吸收。</div><div class="qopts">
+<label><input type="radio" name="q10" value="2"><span>通过</span></label>
+<label><input type="radio" name="q10" value="1"><span>部分</span></label>
+<label><input type="radio" name="q10" value="0"><span>未通过</span></label>
+</div></div>
+</div>
+<div class="qgroup"><div class="qgroup-h"><div class="qgroup-t">三、审计在不在建造者之外</div><div class="qgroup-badge">未计分</div></div>
+<p class="qgroup-hint">分离不是意见独立，是薪水、合约与职涯的独立。</p>
+<div class="qitem"><div class="qitem-n">11</div><div class="qitem-t">审计机关自定预算、自聘人员，不需行政机关核定。</div><div class="qopts">
+<label><input type="radio" name="q11" value="2"><span>通过</span></label>
+<label><input type="radio" name="q11" value="1"><span>部分</span></label>
+<label><input type="radio" name="q11" value="0"><span>未通过</span></label>
+</div></div>
+<div class="qitem"><div class="qitem-n">12</div><div class="qitem-t">审计机关与建账、操作账本的机构没有任何商业关系。</div><div class="qopts">
+<label><input type="radio" name="q12" value="2"><span>通过</span></label>
+<label><input type="radio" name="q12" value="1"><span>部分</span></label>
+<label><input type="radio" name="q12" value="0"><span>未通过</span></label>
+</div></div>
+<div class="qitem"><div class="qitem-n">13</div><div class="qitem-t">审计方法与工作底稿可被外部机构复核。</div><div class="qopts">
+<label><input type="radio" name="q13" value="2"><span>通过</span></label>
+<label><input type="radio" name="q13" value="1"><span>部分</span></label>
+<label><input type="radio" name="q13" value="0"><span>未通过</span></label>
+</div></div>
+<div class="qitem"><div class="qitem-n">14</div><div class="qitem-t">审计发现具有法定后续处置，不只是公布建议。</div><div class="qopts">
+<label><input type="radio" name="q14" value="2"><span>通过</span></label>
+<label><input type="radio" name="q14" value="1"><span>部分</span></label>
+<label><input type="radio" name="q14" value="0"><span>未通过</span></label>
+</div></div>
+<div class="qitem"><div class="qitem-n">15</div><div class="qitem-t">国有企业与特别基金纳入同一审计范围。</div><div class="qopts">
+<label><input type="radio" name="q15" value="2"><span>通过</span></label>
+<label><input type="radio" name="q15" value="1"><span>部分</span></label>
+<label><input type="radio" name="q15" value="0"><span>未通过</span></label>
+</div></div>
+</div>
+<div class="verdict"><div class="verdict-h">你在桌上的位置</div><div class="verdict-grade">—</div><p class="verdict-body">填完十五题，才会显示你的位置。</p></div>
+<div class="acts"><button class="primary" data-print>打印 / 存为 PDF</button><button data-reset>清除</button></div>
+<div class="note"><p>这份工具是给打算签字的代表团用的。填它不是打分游戏，是把「你的算术撑不住你的承诺」这件事画成一张地图。</p></div>
+</div>
+<footer><div class="foot-cta"><a class="btn-p" href="g20-miami-2026.html?lang=cn">读这套判准的推导 →</a><a class="btn-g" href="gl-ledger-layer.html?lang=cn">底下那一层</a><a class="btn-g" href="gl-demo.html?lang=cn">开源审计引擎</a></div><div class="foot-brand"><span>徐萍 · 治理正当性框架创建者</span><span>GFI Flow Intelligence · gfiintel.com</span></div></footer>
+</div>
+<!-- ══════════ ES ══════════ -->
+<div class="lang lang-es" data-lang="es"
+data-b-none="Sin puntuar"data-b-pass="Aprobado"data-b-part="Parcial"data-b-fail="No aprobado"data-pending="—"data-pending-hint="Responde las quince para ver tu posición."data-grade-a-h="Grado A — tres grupos en claro"data-grade-a-b="Puedes asumir cualquier compromiso que descanse en una cifra. Tu límite no es la aritmética, sino tu disposición a gastar capital político. No dejes que una delegación que falló esta hoja escriba el denominador por ti."data-grade-b-h="Grado B — un grupo corto"data-grade-b-b="Puedes negociar condiciones, pero evita cualquier punto que exija producir una cifra comparable en el momento. Cierra el grupo que falla antes de aceptar un objetivo global: un objetivo que no puedes recalcular se convierte en el instrumento del otro."data-grade-c-h="Grado C — dos grupos cortos"data-grade-c-b="Negocia procedimiento, no cantidades. Toda cláusula que empiece con una cifra que debes reportar expondrá que no puedes reconstruir tus libros. Pide primero un mecanismo de verificación y condiciona tu compromiso a él."data-grade-d-h="Grado D — ningún grupo en claro"data-grade-d-b="No firmes nada con techo numérico, plazo de reporte o revisión entre pares. La primera tarea al aterrizar no es negociar, sino recuperar el libro: un Estado que no sabe leer su propia cuenta negocia con crédito prestado.">
+<div class="hero"><div class="hero-eyebrow">Marco GL · Instrumento previo a la cumbre</div><h1>Quince preguntas antes de sentarte</h1><div class="hero-sub">Una hoja, cualquier economía, doce minutos — y la lista de lo que no debes comprometer</div><div class="hero-meta"><span>Ping Xu</span> · GFI Flow Intelligence · 2026</div></div>
+<div class="page">
+<p>Cada delegación entra a esa sala con cifras que no construyó. Esta hoja no juzga si tu país está bien o mal gobernado. Señala los puntos concretos donde no tienes posición para prometer, para que no prometas allí.</p>
+<p>Quince preguntas, tres grupos. Responde con honestidad: nadie más verá esta hoja. La calificación final se convierte directamente en dos listas: los temas que puedes asumir y los que debes aplazar.</p>
+<div class="formhead">
+<div class="field"><label>País o economía</label><input type="text" class="vfill"></div>
+<div class="field"><label>Ministerio u organismo</label><input type="text" class="vfill"></div>
+<div class="field"><label>Completado por</label><input type="text" class="vfill"></div>
+<div class="field"><label>Fecha</label><input type="text" class="vfill"></div>
+</div>
+<p class="qgroup-hint">Sí · Parcial · No</p>
+<div class="qgroup"><div class="qgroup-h"><div class="qgroup-t">I. ¿Se pueden rastrear las cifras</div><div class="qgroup-badge">Sin puntuar</div></div>
+<p class="qgroup-hint">Toma el último ejercicio fiscal cerrado. No el presupuesto: la liquidación.</p>
+<div class="qitem"><div class="qitem-n">01</div><div class="qitem-t">Cada línea de gasto llega a un receptor identificado, no solo a un organismo o programa.</div><div class="qopts">
+<label><input type="radio" name="q1" value="2"><span>Aprobado</span></label>
+<label><input type="radio" name="q1" value="1"><span>Parcial</span></label>
+<label><input type="radio" name="q1" value="0"><span>No aprobado</span></label>
+</div></div>
+<div class="qitem"><div class="qitem-n">02</div><div class="qitem-t">Cada línea de gasto llega a un bien o servicio entregado, no solo a una categoría presupuestaria.</div><div class="qopts">
+<label><input type="radio" name="q2" value="2"><span>Aprobado</span></label>
+<label><input type="radio" name="q2" value="1"><span>Parcial</span></label>
+<label><input type="radio" name="q2" value="0"><span>No aprobado</span></label>
+</div></div>
+<div class="qitem"><div class="qitem-n">03</div><div class="qitem-t">La misma transacción coincide en presupuesto, cuenta final y sistema de pagos, sin asientos de conciliación.</div><div class="qopts">
+<label><input type="radio" name="q3" value="2"><span>Aprobado</span></label>
+<label><input type="radio" name="q3" value="1"><span>Parcial</span></label>
+<label><input type="radio" name="q3" value="0"><span>No aprobado</span></label>
+</div></div>
+<div class="qitem"><div class="qitem-n">04</div><div class="qitem-t">Un externo con solo documentos públicos puede recalcular el total anual y llegar a tu cifra publicada.</div><div class="qopts">
+<label><input type="radio" name="q4" value="2"><span>Aprobado</span></label>
+<label><input type="radio" name="q4" value="1"><span>Parcial</span></label>
+<label><input type="radio" name="q4" value="0"><span>No aprobado</span></label>
+</div></div>
+<div class="qitem"><div class="qitem-n">05</div><div class="qitem-t">Los presupuestos ampliados y las transferencias entre partidas quedan registrados línea por línea, con su motivo.</div><div class="qopts">
+<label><input type="radio" name="q5" value="2"><span>Aprobado</span></label>
+<label><input type="radio" name="q5" value="1"><span>Parcial</span></label>
+<label><input type="radio" name="q5" value="0"><span>No aprobado</span></label>
+</div></div>
+</div>
+<div class="qgroup"><div class="qgroup-h"><div class="qgroup-t">II. ¿Quién escribe el plan de cuentas</div><div class="qgroup-badge">Sin puntuar</div></div>
+<p class="qgroup-hint">La pregunta decisiva no es quién imprime el informe, sino quién define las casillas en que se imprime.</p>
+<div class="qitem"><div class="qitem-n">06</div><div class="qitem-t">El plan de cuentas se aprueba por ley o por el legislativo, no a nivel administrativo.</div><div class="qopts">
+<label><input type="radio" name="q6" value="2"><span>Aprobado</span></label>
+<label><input type="radio" name="q6" value="1"><span>Parcial</span></label>
+<label><input type="radio" name="q6" value="0"><span>No aprobado</span></label>
+</div></div>
+<div class="qitem"><div class="qitem-n">07</div><div class="qitem-t">Cambiar el plan de cuentas exige un consentimiento fuera del ministerio de Hacienda.</div><div class="qopts">
+<label><input type="radio" name="q7" value="2"><span>Aprobado</span></label>
+<label><input type="radio" name="q7" value="1"><span>Parcial</span></label>
+<label><input type="radio" name="q7" value="0"><span>No aprobado</span></label>
+</div></div>
+<div class="qitem"><div class="qitem-n">08</div><div class="qitem-t">Tu gobierno posee el esquema de datos y el código fuente del sistema financiero central, o una copia en custodia.</div><div class="qopts">
+<label><input type="radio" name="q8" value="2"><span>Aprobado</span></label>
+<label><input type="radio" name="q8" value="1"><span>Parcial</span></label>
+<label><input type="radio" name="q8" value="0"><span>No aprobado</span></label>
+</div></div>
+<div class="qitem"><div class="qitem-n">09</div><div class="qitem-t">El proveedor del sistema no te vende además el servicio de interpretar su propio producto.</div><div class="qopts">
+<label><input type="radio" name="q9" value="2"><span>Aprobado</span></label>
+<label><input type="radio" name="q9" value="1"><span>Parcial</span></label>
+<label><input type="radio" name="q9" value="0"><span>No aprobado</span></label>
+</div></div>
+<div class="qitem"><div class="qitem-n">10</div><div class="qitem-t">Cuando se adoptan normas internacionales, las desviaciones y reservas se publican, no se absorben en silencio.</div><div class="qopts">
+<label><input type="radio" name="q10" value="2"><span>Aprobado</span></label>
+<label><input type="radio" name="q10" value="1"><span>Parcial</span></label>
+<label><input type="radio" name="q10" value="0"><span>No aprobado</span></label>
+</div></div>
+</div>
+<div class="qgroup"><div class="qgroup-h"><div class="qgroup-t">III. ¿Está la auditoría fuera del constructor</div><div class="qgroup-badge">Sin puntuar</div></div>
+<p class="qgroup-hint">La separación no es independencia de opinión. Es independencia de nómina, contrato y carrera.</p>
+<div class="qitem"><div class="qitem-n">11</div><div class="qitem-t">La entidad fiscalizadora fija su presupuesto y nombra su personal sin aprobación del ejecutivo.</div><div class="qopts">
+<label><input type="radio" name="q11" value="2"><span>Aprobado</span></label>
+<label><input type="radio" name="q11" value="1"><span>Parcial</span></label>
+<label><input type="radio" name="q11" value="0"><span>No aprobado</span></label>
+</div></div>
+<div class="qitem"><div class="qitem-n">12</div><div class="qitem-t">La entidad fiscalizadora no tiene relación comercial con las firmas que construyen u operan el libro.</div><div class="qopts">
+<label><input type="radio" name="q12" value="2"><span>Aprobado</span></label>
+<label><input type="radio" name="q12" value="1"><span>Parcial</span></label>
+<label><input type="radio" name="q12" value="0"><span>No aprobado</span></label>
+</div></div>
+<div class="qitem"><div class="qitem-n">13</div><div class="qitem-t">La metodología y los papeles de trabajo pueden ser revisados por un órgano externo.</div><div class="qopts">
+<label><input type="radio" name="q13" value="2"><span>Aprobado</span></label>
+<label><input type="radio" name="q13" value="1"><span>Parcial</span></label>
+<label><input type="radio" name="q13" value="0"><span>No aprobado</span></label>
+</div></div>
+<div class="qitem"><div class="qitem-n">14</div><div class="qitem-t">Los hallazgos de auditoría conllevan una consecuencia legal, no solo una recomendación publicada.</div><div class="qopts">
+<label><input type="radio" name="q14" value="2"><span>Aprobado</span></label>
+<label><input type="radio" name="q14" value="1"><span>Parcial</span></label>
+<label><input type="radio" name="q14" value="0"><span>No aprobado</span></label>
+</div></div>
+<div class="qitem"><div class="qitem-n">15</div><div class="qitem-t">Las empresas públicas y los fondos especiales quedan dentro del mismo perímetro de auditoría.</div><div class="qopts">
+<label><input type="radio" name="q15" value="2"><span>Aprobado</span></label>
+<label><input type="radio" name="q15" value="1"><span>Parcial</span></label>
+<label><input type="radio" name="q15" value="0"><span>No aprobado</span></label>
+</div></div>
+</div>
+<div class="verdict"><div class="verdict-h">Tu posición en la mesa</div><div class="verdict-grade">—</div><p class="verdict-body">Responde las quince para ver tu posición.</p></div>
+<div class="acts"><button class="primary" data-print>Imprimir / Guardar PDF</button><button data-reset>Borrar</button></div>
+<div class="note"><p>Este instrumento es para la delegación que piensa firmar algo. Rellenarlo no es un ejercicio de puntuación: es el mapa de dónde tu aritmética no sostiene tus promesas.</p></div>
+</div>
+<footer><div class="foot-cta"><a class="btn-p" href="g20-miami-2026.html?lang=es">El razonamiento del instrumento →</a><a class="btn-g" href="gl-ledger-layer.html?lang=es">La capa de abajo</a><a class="btn-g" href="gl-demo.html?lang=es">Open Audit Core</a></div><div class="foot-brand"><span>Ping Xu · Creator of the Governance Legitimacy Framework</span><span>GFI Flow Intelligence · gfiintel.com</span></div></footer>
+</div>
+</div>
+<script>
+
+(function(){
+  var bar=document.getElementById('progress');
+  function onScroll(){var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max*100):0)+'%';}
+  window.addEventListener('scroll',onScroll,{passive:true});
+
+  var NAV={"en": {"origin": "Origin", "ledger": "Ledger Layer", "thinktank": "Think Tanks", "g20": "G20 Miami", "audit": "Self-Audit", "demo": "Demo"}, "tw": {"origin": "起源", "ledger": "帳本層", "thinktank": "智庫麻醉", "g20": "邁阿密 G20", "audit": "三問自查", "demo": "演示"}, "cn": {"origin": "起源", "ledger": "账本层", "thinktank": "智库麻醉", "g20": "迈阿密 G20", "audit": "三问自查", "demo": "演示"}, "es": {"origin": "Origen", "ledger": "Capa del Libro", "thinktank": "Think Tanks", "g20": "G20 Miami", "audit": "Autoauditoría", "demo": "Demo"}};
+  var HTML_LANG={en:'en',tw:'zh-Hant',cn:'zh-Hans',es:'es'};
+
+  function snap(){
+    var r=document.querySelector('.lang.active'), o={}, f={};
+    if(!r) return {o:o,f:f};
+    var rs=r.querySelectorAll('input[type=radio]:checked');
+    for(var i=0;i<rs.length;i++) o[rs[i].name]=rs[i].value;
+    var fs=r.querySelectorAll('.vfill');
+    for(var k=0;k<fs.length;k++) f['f'+k]=fs[k].value;
+    return {o:o,f:f};
+  }
+  function applyS(s){
+    var r=document.querySelector('.lang.active');
+    if(!r) return;
+    for(var n in s.o){
+      var el=r.querySelector('input[name="'+n+'"][value="'+s.o[n]+'"]');
+      if(el) el.checked=true;
+    }
+    var fs=r.querySelectorAll('.vfill');
+    for(var k=0;k<fs.length;k++){ if(s.f['f'+k]!==undefined) fs[k].value=s.f['f'+k]; }
+  }
+
+  function setLang(l){
+    if(!HTML_LANG[l]) l='en';
+    var saved=snap();
+    var blocks=document.querySelectorAll('.lang');
+    for(var i=0;i<blocks.length;i++) blocks[i].classList.toggle('active', blocks[i].getAttribute('data-lang')===l);
+    var btns=document.querySelectorAll('[data-lang-btn]');
+    for(var j=0;j<btns.length;j++) btns[j].classList.toggle('on', btns[j].getAttribute('data-lang-btn')===l);
+    var nav=NAV[l]||NAV.en, links=document.querySelectorAll('[data-nav]');
+    for(var k=0;k<links.length;k++){var key=links[k].getAttribute('data-nav'); if(nav[key]) links[k].textContent=nav[key];}
+    document.documentElement.lang=HTML_LANG[l];
+    try{localStorage.setItem('gfi_lang',l);}catch(e){}
+    applyS(saved); onScroll(); score();
+  }
+
+  function score(){
+    var root=document.querySelector('.lang.active');
+    if(!root) return;
+    var badges=root.querySelectorAll('.qgroup');
+    var passCount=0, total=0, answeredAll=true;
+    for(var g=0; g<badges.length; g++){
+      var items=badges[g].querySelectorAll('.qitem');
+      var sum=0, answered=0;
+      for(var i=0;i<items.length;i++){
+        var checked=items[i].querySelector('input[type=radio]:checked');
+        if(checked){sum+=parseInt(checked.value,10); answered++;}
+      }
+      if(answered<items.length) answeredAll=false;
+      var badge=badges[g].querySelector('.qgroup-badge');
+      var L=root.dataset;
+      badge.className='qgroup-badge';
+      if(answered===0){ badge.textContent=L.bNone; }
+      else if(sum>=9){ badge.textContent=L.bPass; badge.classList.add('pass'); passCount++; }
+      else if(sum>=5){ badge.textContent=L.bPart; badge.classList.add('part'); }
+      else { badge.textContent=L.bFail; badge.classList.add('fail'); }
+      total+=sum;
+    }
+    var box=root.querySelector('.verdict');
+    var gradeEl=root.querySelector('.verdict-grade');
+    var bodyEl=root.querySelector('.verdict-body');
+    var grade;
+    if(!answeredAll) grade='—';
+    else if(passCount===3) grade='A';
+    else if(passCount===2) grade='B';
+    else if(passCount===1) grade='C';
+    else grade='D';
+    if(grade==='—'){
+      gradeEl.textContent=root.dataset.pending;
+      bodyEl.textContent=root.dataset.pendingHint;
+      return;
+    }
+    var g=root.dataset;
+    gradeEl.textContent=g['grade'+grade+'H'];
+    bodyEl.textContent=g['grade'+grade+'B'];
+  }
+
+  var btns=document.querySelectorAll('[data-lang-btn]');
+  for(var i=0;i<btns.length;i++) btns[i].addEventListener('click',function(){setLang(this.getAttribute('data-lang-btn'));});
+  document.addEventListener('change',function(e){ if(e.target.type==='radio') score(); });
+  document.addEventListener('input',function(e){ if(e.target.classList.contains('vfill')) score(); });
+
+  var pbtn=document.querySelectorAll('[data-print]');
+  for(var p=0;p<pbtn.length;p++) pbtn[p].addEventListener('click',function(){window.print();});
+  var rbtn=document.querySelectorAll('[data-reset]');
+  for(var r=0;r<rbtn.length;r++) rbtn[r].addEventListener('click',function(){
+    var root=document.querySelector('.lang.active');
+    var ins=root.querySelectorAll('input');
+    for(var q=0;q<ins.length;q++){ if(ins[q].type==='radio') ins[q].checked=false; else ins[q].value=''; }
+    score();
+  });
+
+  var init='en';
+  try{
+    var qp=new URLSearchParams(location.search).get('lang'), st=localStorage.getItem('gfi_lang');
+    if(qp&&HTML_LANG[qp]) init=qp; else if(st&&HTML_LANG[st]) init=st;
+  }catch(e){}
+  setLang(init);
+
+  document.addEventListener('click',function(ev){
+    var a=ev.target.closest&&ev.target.closest('a[href$=".html"], a[href*=".html?"]');
+    if(!a) return;
+    var cur=document.documentElement.lang;
+    var code=cur==='zh-Hant'?'tw':cur==='zh-Hans'?'cn':cur;
+    var href=a.getAttribute('href');
+    if(href.indexOf('lang=')===-1 && href.indexOf('#')===-1 && href.indexOf('http')===-1){
+      a.setAttribute('href', href + (href.indexOf('?')>-1?'&':'?') + 'lang=' + code);
+    }
+  },false);
+})();
+</script>
+</body>
+</html>
