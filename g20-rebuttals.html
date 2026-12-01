@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Objection Rehearsal · G20 Miami · GL Framework</title>
+<meta name="description" content="Three objections every delegation will meet in Miami — open-source audit, land value capture, barter settlement — with the answer, the one line to say, and the counter-question that moves the ground.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;600;700&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0a0c10;
+  --ink2: #111318;
+  --ink3: #1a1d23;
+  --paper: #f5f2ec;
+  --accent: #c84b2f;
+  --accent2: #2d6a9f;
+  --green: #2a7a4b;
+  --amber: #c47d15;
+  --muted: #6b6860;
+  --rule: #2a2d33;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background:var(--ink); color:var(--paper);
+  font-family:'Outfit',sans-serif; min-height:100vh; overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body::before {
+  content:''; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-image:
+    linear-gradient(rgba(245,242,236,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245,242,236,.025) 1px, transparent 1px);
+  background-size:48px 48px;
+}
+.wrapper { position:relative; z-index:1; }
+
+/* language switching */
+.lang { display:none; }
+.lang.active { display:block; }
+.lang[data-lang="tw"] p, .lang[data-lang="tw"] li, .lang[data-lang="tw"] .card-p,
+.lang[data-lang="cn"] p, .lang[data-lang="cn"] li, .lang[data-lang="cn"] .card-p,
+.lang[data-lang="tw"] .art-title, .lang[data-lang="cn"] .art-title,
+.lang[data-lang="tw"] .card-t, .lang[data-lang="cn"] .card-t {
+  font-family:'Noto Serif TC','Outfit',serif;
+  letter-spacing:.01em;
+}
+.lang[data-lang="tw"] p, .lang[data-lang="cn"] p,
+.lang[data-lang="tw"] li, .lang[data-lang="cn"] li { line-height:2.0; }
+
+#progress { position:fixed; top:0; left:0; height:2px; width:0; background:var(--accent); z-index:200; transition:width .1s linear; }
+
+nav {
+  display:flex; align-items:center; justify-content:space-between; gap:18px;
+  padding:18px clamp(20px,5vw,60px);
+  border-bottom:1px solid var(--rule);
+  position:sticky; top:0; z-index:100;
+  background:rgba(10,12,16,.95); backdrop-filter:blur(12px);
+}
+.nav-brand { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); text-decoration:none; transition:opacity .2s; white-space:nowrap; }
+.nav-brand:hover { opacity:.7; }
+.nav-right { display:flex; align-items:center; gap:26px; }
+.nav-links { display:flex; gap:20px; }
+.nav-links a { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); text-decoration:none; transition:color .2s; white-space:nowrap; }
+.nav-links a:hover, .nav-links a.on { color:var(--paper); }
+.lang-switch { display:flex; gap:3px; border:1px solid var(--rule); border-radius:3px; overflow:hidden; }
+.lang-switch button {
+  background:transparent; border:none; cursor:pointer;
+  font-family:'DM Mono',monospace; font-size:9.5px; letter-spacing:.06em;
+  color:var(--muted); padding:6px 9px; transition:all .18s;
+}
+.lang-switch button:hover { color:var(--paper); background:rgba(245,242,236,.05); }
+.lang-switch button.on { background:var(--accent); color:var(--paper); }
+
+/* hero */
+.hero { padding:clamp(56px,8vw,110px) clamp(20px,5vw,60px) clamp(36px,5vw,64px); max-width:840px; margin:0 auto; }
+.hero-eyebrow { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.26em; text-transform:uppercase; color:var(--accent); margin-bottom:24px; display:flex; align-items:center; gap:12px; }
+.hero-eyebrow::before { content:''; width:28px; height:1px; background:var(--accent); }
+h1 { font-family:'DM Serif Display',serif; font-size:clamp(28px,4.4vw,48px); line-height:1.12; letter-spacing:-.015em; font-weight:400; margin-bottom:18px; }
+.hero-sub { font-family:'DM Serif Display',serif; font-style:italic; font-size:clamp(16px,2.1vw,22px); color:var(--accent); margin-bottom:26px; }
+.hero-meta { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); padding-top:22px; border-top:1px solid var(--rule); display:flex; gap:16px; flex-wrap:wrap; }
+.hero-meta span { color:var(--paper); }
+
+/* layout */
+.page { max-width:840px; margin:0 auto; padding:0 clamp(20px,5vw,60px) 60px; }
+section { padding:clamp(34px,5vw,54px) 0; border-top:1px solid var(--rule); }
+section:first-of-type { border-top:none; }
+
+.part-head { margin-bottom:30px; }
+.part-label { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.26em; text-transform:uppercase; color:var(--accent); margin-bottom:10px; }
+.part-title { font-family:'DM Serif Display',serif; font-size:clamp(20px,2.8vw,29px); line-height:1.22; font-weight:400; }
+.lang[data-lang="tw"] .part-title, .lang[data-lang="cn"] .part-title { font-family:'Noto Serif TC',serif; letter-spacing:.02em; }
+
+.art { margin-bottom:42px; }
+.art:last-child { margin-bottom:0; }
+.art-h { display:flex; gap:14px; align-items:baseline; margin-bottom:16px; }
+.art-num { font-family:'DM Mono',monospace; font-size:11px; color:var(--accent); letter-spacing:.1em; flex-shrink:0; padding-top:3px; }
+.art-title { font-size:clamp(16px,1.9vw,18.5px); font-weight:600; line-height:1.4; letter-spacing:-.005em; }
+
+p { font-size:16px; line-height:1.85; color:#d8d4cc; margin-bottom:16px; }
+p:last-child { margin-bottom:0; }
+p strong { color:var(--paper); font-weight:600; }
+
+ul.plain { list-style:none; margin:18px 0; }
+ul.plain li { position:relative; padding-left:20px; font-size:15.5px; line-height:1.8; color:#d8d4cc; margin-bottom:10px; }
+ul.plain li::before { content:''; position:absolute; left:0; top:.75em; width:7px; height:1px; background:var(--accent); }
+ol.steps { list-style:none; counter-reset:s; margin:18px 0; }
+ol.steps li { counter-increment:s; position:relative; padding-left:34px; font-size:15.5px; line-height:1.8; color:#d8d4cc; margin-bottom:12px; }
+ol.steps li::before { content:counter(s); position:absolute; left:0; top:2px; font-family:'DM Mono',monospace; font-size:10px; color:var(--accent); border:1px solid rgba(200,75,47,.35); border-radius:50%; width:21px; height:21px; display:flex; align-items:center; justify-content:center; }
+
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:22px 0; }
+.grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:22px 0; }
+.card { padding:20px 18px; background:var(--ink2); border:1px solid var(--rule); border-radius:4px; }
+.card-h { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-bottom:10px; }
+.card-t { font-size:14.5px; font-weight:600; margin-bottom:8px; line-height:1.45; }
+.card-p { font-size:13.5px; line-height:1.7; color:var(--muted); margin:0; }
+
+.bigfact { margin:26px 0 22px; padding:28px 24px; background:rgba(200,75,47,.06); border:1px solid rgba(200,75,47,.22); border-left:3px solid var(--accent); border-radius:0 4px 4px 0; }
+.bigfact-num { font-family:'DM Serif Display',serif; font-size:clamp(24px,4vw,38px); color:var(--paper); line-height:1.15; margin-bottom:8px; }
+.bigfact-num .c { color:var(--accent); }
+.bigfact-label { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); }
+
+.formula { font-family:'DM Mono',monospace; font-size:clamp(15px,2.2vw,19px); padding:18px 22px; margin:22px 0; border-left:3px solid var(--accent); background:rgba(200,75,47,.06); border-radius:0 4px 4px 0; letter-spacing:.04em; }
+.formula .num { color:var(--green); }
+.formula .den { color:var(--accent); }
+
+.flow { display:flex; align-items:stretch; gap:8px; flex-wrap:wrap; margin:24px 0; }
+.flow-n { flex:1; min-width:104px; padding:14px 10px; background:var(--ink2); border:1px solid var(--rule); border-radius:4px; text-align:center; }
+.flow-n.miss { border:1px dashed var(--accent); background:rgba(200,75,47,.07); }
+.flow-t { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); line-height:1.5; }
+.flow-n.miss .flow-t { color:var(--accent); }
+.flow-a { display:flex; align-items:center; color:var(--rule); font-size:14px; }
+
+.pull { margin:28px 0; padding:24px 26px; background:var(--ink2); border:1px solid var(--rule); border-left:3px solid var(--accent); border-radius:0 4px 4px 0; }
+.pull-q { font-family:'DM Serif Display',serif; font-size:clamp(17px,2.4vw,23px); line-height:1.5; color:var(--paper); margin-bottom:12px; }
+.lang[data-lang="tw"] .pull-q, .lang[data-lang="cn"] .pull-q { font-family:'Noto Serif TC',serif; line-height:1.7; }
+.pull-s { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
+
+.stance { margin:26px 0; padding:26px 22px; background:linear-gradient(160deg,#12161d,#0b0e13); border:1px solid rgba(200,75,47,.28); border-radius:6px; }
+.stance-line { font-family:'DM Mono',monospace; font-size:clamp(12px,1.9vw,15px); letter-spacing:.14em; text-transform:uppercase; color:var(--paper); line-height:2.1; }
+.stance-line b { color:var(--accent); font-weight:500; }
+
+.tbl { width:100%; border-collapse:collapse; margin:22px 0; font-size:14px; }
+.tbl th { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); text-align:left; padding:9px 12px; border-bottom:1px solid var(--rule); background:rgba(245,242,236,.03); }
+.tbl td { padding:10px 12px; border-bottom:1px solid rgba(245,242,236,.06); color:#d8d4cc; line-height:1.65; vertical-align:top; }
+.tbl td:first-child { color:var(--paper); font-weight:600; white-space:nowrap; }
+.tbl tr:last-child td { border-bottom:none; }
+
+.toc-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:22px 0; }
+.toc-item { display:block; padding:16px 18px; background:var(--ink2); border:1px solid var(--rule); border-radius:4px; text-decoration:none; transition:all .2s; }
+.toc-item:hover { background:var(--ink3); border-color:rgba(200,75,47,.4); transform:translateX(3px); }
+.toc-p { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); margin-bottom:6px; }
+.toc-t { font-size:14px; font-weight:600; color:var(--paper); line-height:1.4; margin-bottom:4px; }
+.toc-r { font-family:'DM Mono',monospace; font-size:9px; color:var(--muted); }
+
+footer { padding:30px clamp(20px,5vw,60px) 50px; border-top:1px solid var(--rule); max-width:840px; margin:0 auto; }
+.foot-cta { display:flex; gap:12px; margin-bottom:26px; flex-wrap:wrap; }
+.btn-p { background:var(--accent); color:var(--paper); padding:11px 22px; border-radius:3px; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; font-family:'DM Mono',monospace; text-decoration:none; transition:all .2s; }
+.btn-p:hover { background:#a83a20; transform:translateY(-1px); }
+.btn-g { background:transparent; color:var(--paper); padding:11px 22px; border-radius:3px; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; font-family:'DM Mono',monospace; border:1px solid rgba(245,242,236,.2); text-decoration:none; transition:all .2s; }
+.btn-g:hover { border-color:var(--paper); }
+.foot-brand { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+
+@media(max-width:640px) {
+  .grid2, .grid3, .toc-grid { grid-template-columns:1fr; }
+  .nav-links { display:none; }
+  .nav-right { gap:0; }
+  .flow { flex-direction:column; }
+  .flow-a { justify-content:center; transform:rotate(90deg); }
+  .hero-meta { flex-direction:column; gap:6px; }
+  .lang-switch button { padding:6px 7px; font-size:9px; }
+}
+
+/* ledger-layer extras */
+.stat-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:24px 0; }
+.stat { padding:18px 16px; background:var(--ink2); border:1px solid var(--rule); border-radius:4px; }
+.stat-n { font-family:'DM Serif Display',serif; font-size:clamp(20px,3vw,27px); color:var(--accent); line-height:1.15; margin-bottom:6px; }
+.stat-l { font-family:'DM Mono',monospace; font-size:8.5px; letter-spacing:.13em; text-transform:uppercase; color:var(--muted); line-height:1.6; }
+.compare { display:grid; grid-template-columns:1fr 1fr; gap:0; margin:24px 0; border:1px solid var(--rule); border-radius:4px; overflow:hidden; }
+.compare-col { padding:22px 20px; }
+.compare-col:first-child { border-right:1px solid var(--rule); background:rgba(200,75,47,.05); }
+.compare-col:last-child { background:rgba(45,106,159,.06); }
+.compare-h { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.16em; text-transform:uppercase; margin-bottom:10px; }
+.compare-col:first-child .compare-h { color:var(--accent); }
+.compare-col:last-child .compare-h { color:var(--accent2); }
+.compare-t { font-size:15px; font-weight:600; color:var(--paper); margin-bottom:8px; line-height:1.45; }
+.compare-p { font-size:13.5px; color:var(--muted); line-height:1.7; margin:0; }
+.test { margin:26px 0; padding:24px 22px; border:1px solid rgba(200,75,47,.3); border-radius:4px; background:rgba(200,75,47,.04); }
+.test-q { font-family:'DM Serif Display',serif; font-size:clamp(16px,2.3vw,21px); line-height:1.55; color:var(--paper); margin-bottom:14px; }
+.lang[data-lang="tw"] .test-q, .lang[data-lang="cn"] .test-q { font-family:'Noto Serif TC',serif; line-height:1.75; }
+.lang[data-lang="tw"] .stat-l, .lang[data-lang="cn"] .stat-l { letter-spacing:.04em; }
+.lang[data-lang="tw"] .compare-h, .lang[data-lang="cn"] .compare-h { letter-spacing:.06em; }
+.test-p { font-size:14px; color:#c9c5bd; line-height:1.8; margin:0; }
+.chain { margin:22px 0; }
+.chain-row { display:flex; gap:14px; padding:14px 0; border-bottom:1px solid rgba(245,242,236,.07); }
+.chain-row:last-child { border-bottom:none; }
+.chain-i { font-family:'DM Mono',monospace; font-size:10px; color:var(--accent); padding-top:3px; flex-shrink:0; width:22px; }
+.chain-b { flex:1; }
+.chain-t { font-size:15px; font-weight:600; color:var(--paper); margin-bottom:5px; }
+.chain-d { font-size:14px; color:#b8b4ac; line-height:1.75; }
+@media(max-width:640px) { .stat-grid, .compare { grid-template-columns:1fr; } .compare-col:first-child { border-right:none; border-bottom:1px solid var(--rule); }
+  .hero-meta { flex-direction:row; flex-wrap:nowrap; gap:7px; letter-spacing:.05em; font-size:9px; }
+  .stat-l { letter-spacing:.09em; } }
+
+.stat-t{font-family:'DM Serif Display',serif;font-size:clamp(14px,1.8vw,17px);color:var(--paper);line-height:1.45;margin-top:4px}
+.sources{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.04em;color:var(--muted);line-height:1.8;margin-top:30px;padding-top:18px;border-top:1px solid var(--rule)}
+.sources a{color:var(--accent2);text-decoration:none}
+.sources a:hover{color:var(--paper)}
+
+/* ── objection blocks ── */
+.obj { margin:26px 0; border:1px solid var(--rule); border-radius:5px; overflow:hidden; }
+.obj-top { display:flex; align-items:baseline; gap:12px; padding:16px 20px; background:rgba(200,75,47,.06); border-bottom:1px solid rgba(200,75,47,.2); }
+.obj-n { font-family:'DM Mono',monospace; font-size:9.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); white-space:nowrap; }
+.obj-q { font-family:'DM Serif Display',serif; font-style:italic; font-size:clamp(15px,2vw,19px); color:var(--paper); line-height:1.5; }
+.lang[data-lang="tw"] .obj-q, .lang[data-lang="cn"] .obj-q { font-family:'Noto Serif TC',serif; font-style:normal; line-height:1.7; }
+.obj-row { display:flex; gap:16px; padding:16px 20px; border-bottom:1px solid rgba(245,242,236,.07); }
+.obj-row:last-child { border-bottom:none; }
+.obj-k { flex-shrink:0; width:104px; font-family:'DM Mono',monospace; font-size:8.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); padding-top:4px; line-height:1.6; }
+.obj-v { flex:1; font-size:14.5px; line-height:1.8; color:#d8d4cc; }
+.obj-v p { font-size:14.5px; margin-bottom:10px; color:#d8d4cc; }
+.obj-v p:last-child { margin-bottom:0; }
+.obj-v ul { list-style:none; margin:10px 0; }
+.obj-v ul li { position:relative; padding-left:16px; font-size:14px; line-height:1.75; color:#c9c5bd; margin-bottom:7px; }
+.obj-v ul li::before { content:''; position:absolute; left:0; top:.7em; width:6px; height:1px; background:var(--accent2); }
+.obj-row.say { background:rgba(45,106,159,.06); }
+.obj-row.say .obj-k { color:var(--accent2); }
+.obj-row.say .obj-v { font-family:'DM Serif Display',serif; font-size:clamp(15px,2vw,18px); color:var(--paper); line-height:1.6; }
+.lang[data-lang="tw"] .obj-row.say .obj-v, .lang[data-lang="cn"] .obj-row.say .obj-v { font-family:'Noto Serif TC',serif; line-height:1.8; }
+.obj-row.ask .obj-k { color:var(--accent); }
+.warn { margin:26px 0; padding:22px 22px; border:1px solid rgba(200,75,47,.3); border-radius:5px; background:rgba(200,75,47,.04); }
+.warn-h { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); margin-bottom:12px; }
+.warn ol { list-style:none; counter-reset:w; }
+.warn li { counter-increment:w; position:relative; padding-left:30px; font-size:14.5px; line-height:1.8; color:#d8d4cc; margin-bottom:12px; }
+.warn li:last-child { margin-bottom:0; }
+.warn li::before { content:'×'; position:absolute; left:6px; top:0; font-family:'DM Mono',monospace; font-size:11px; color:var(--accent); }
+.warn li b { color:var(--paper); }
+@media(max-width:640px){
+  .obj-row { flex-direction:column; gap:8px; }
+  .obj-k { width:auto; padding-top:0; }
+}
+@media print { .obj, .warn { break-inside:avoid; } }
+</style>
+
+</head>
+<body>
+<div id="progress"></div>
+<div class="wrapper">
+
+<nav><a href="index.html" class="nav-brand">← GFI Flow Intelligence</a><div class="nav-right"><div class="nav-links"><a href="gl-framework-origin.html" data-nav="origin">Origin</a>
+      <a href="gl-ledger-layer.html" data-nav="ledger">Ledger Layer</a>
+      <a href="think-tank-anesthesia.html" data-nav="thinktank">Think Tanks</a>
+      <a href="g20-miami-2026.html" data-nav="g20">G20 Miami</a>
+      <a href="g20-self-audit.html" data-nav="audit">Self-Audit</a>
+      <a href="g20-rebuttals.html" data-nav="rebut" class="on">Rebuttals</a>
+      <a href="gl-demo.html" data-nav="demo">Demo</a>
+      </div><div class="lang-switch"><button data-lang-btn="en" class="on">EN</button><button data-lang-btn="tw">繁</button><button data-lang-btn="cn">簡</button><button data-lang-btn="es">ES</button></div></div></nav>
+
+<!-- ══════════ EN ══════════ -->
+<div class="lang lang-en active" data-lang="en">
+<div class="hero"><div class="hero-eyebrow">GL Framework · Pre-Summit Rehearsal</div><h1>Three Objections, Rehearsed</h1><div class="hero-sub">What they will say in the first hour, what they are actually protecting, and the one line that moves the ground</div><div class="hero-meta"><span>Ping Xu</span> · GFI Flow Intelligence · <span>2026</span></div></div>
+<div class="page">
+<p>The first hour is not about your argument. It is about whether your argument survives being relabelled. Three phrases will be used against any delegation that raises the ledger: open-source audit is unreliable, land value capture drives investment away, barter is sanctions evasion.</p>
+<p>Each one sounds technical. Each one is a defence of a position, not a claim about the world. Answer the claim and you lose the hour; answer the position and the room shifts.</p>
+<section><div class="part-head"><div class="part-label">Structure</div><div class="part-title">The shape every answer takes</div></div>
+<div class="chain">
+<div class="chain-row"><div class="chain-i">1</div><div class="chain-b"><div class="chain-t">Concede the reasonable core</div><div class="chain-d">There is a real worry inside each objection. Name it before they do — otherwise you look like you are dismissing safety, investment or the law.</div></div></div>
+<div class="chain-row"><div class="chain-i">2</div><div class="chain-b"><div class="chain-t">Turn it into a technical question</div><div class="chain-d">Reliability, investment impact and legality all have verifiable answers with dates, statutes and audit trails. Move the question there.</div></div></div>
+<div class="chain-row"><div class="chain-i">3</div><div class="chain-b"><div class="chain-t">Demand the same standard</div><div class="chain-d">Whatever test they apply to your proposal, apply it to the status quo. Almost always the status quo fails its own test.</div></div></div>
+</div></section>
+<section><div class="part-head"><div class="part-label">Objections</div><div class="part-title">The three</div></div>
+<div class="obj"><div class="obj-top"><div class="obj-n">Objection 01</div><div class="obj-q">“Open-source audit is unreliable — nobody certifies it, anyone can change the code.”</div></div>
+<div class="obj-row"><div class="obj-k">What they protect</div><div class="obj-v"><p>Not reliability. Signature authority. A closed ledger is one that only the vendor and its auditor can pronounce on; opening it removes the monopoly on pronouncement, not the accuracy.</p></div></div>
+<div class="obj-row"><div class="obj-k">Your answer</div><div class="obj-v">
+<p>Reliability is not a function of whether the code is published. It is a function of whether an outsider can recompute the figure and reach the same number. A closed system asks the room to trust a signature; that signature has already failed at scale — the largest single account on earth has gone decades without a clean opinion and continues to spend.</p>
+<p>Publishing the schema and the calculation engine does not publish the data. The boundary is between the rule and the record: rules open, personal and operational data closed. That is a technical line, not a binary choice.</p>
+<p>Liability does not disappear when code is open. It moves to where it belongs: the government that deploys the system and the auditor who signs. Open code makes the excuse of commercial confidentiality unavailable — which is the point.</p>
+<p>Security threat model: the danger to a national ledger is internal alteration and control over the chart of accounts, not a stranger reading the source. Many reviewers is a defensive advantage, not an attack surface.</p>
+</div></div>
+<div class="obj-row say"><div class="obj-k">One line</div><div class="obj-v">“You do not need a secret program. You need an account someone else can recompute.”</div></div>
+<div class="obj-row ask"><div class="obj-k">Counter-question</div><div class="obj-v">“Show me the third-party review rights and working papers for your current system. If you cannot, then ‘reliable’ means ‘not checkable’.”</div></div>
+</div>
+<div class="obj"><div class="obj-top"><div class="obj-n">Objection 02</div><div class="obj-q">“Land value capture will drive investment away.”</div></div>
+<div class="obj-row"><div class="obj-k">What they protect</div><div class="obj-v"><p>Not investment. The rent that accrues to holding land idle. The two are separable in policy and are deliberately merged in the objection.</p></div></div>
+<div class="obj-row"><div class="obj-k">Your answer</div><div class="obj-v">
+<p>The objection conflates a tax on land with a tax on capital. Value capture takes location rent; it does not take buildings, equipment, or profit. Structures are exempted or treated favourably, so the marginal penalty on building is negative: holding a vacant site becomes expensive, developing it becomes cheaper than waiting.</p>
+<p>The flight mechanism does not exist. Capital can move; land cannot. A tax on something that cannot leave cannot cause it to leave. What does leave is the speculative position that depended on the rent staying untaxed.</p>
+<p>The real deterrent to investment is uncertainty and double taxation, not the base. Design principle is revenue-neutral: rent capture replaces transaction taxes, stamp duties and part of the corporate charge. Total burden does not rise; its incidence shifts from production to possession.</p>
+<p>Transition is engineering, not principle: phased rates, thresholds for owner-occupied and farmland, deferral for sites under active development, and lagged official valuations to prevent a shock assessment. All of it is done somewhere already.</p>
+</div></div>
+<div class="obj-row say"><div class="obj-k">One line</div><div class="obj-v">“Land does not move, so taxing it cannot chase it away. What leaves is the position that lived on untaxed rent.”</div></div>
+<div class="obj-row ask"><div class="obj-k">Counter-question</div><div class="obj-v">“Are you protecting house prices, or the landlord's rent? Policy can separate the two — which one are you defending?”</div></div>
+</div>
+<div class="obj"><div class="obj-top"><div class="obj-n">Objection 03</div><div class="obj-q">“Barter settlement is sanctions evasion.”</div></div>
+<div class="obj-row"><div class="obj-k">What they protect</div><div class="obj-v"><p>Not the rules. The single point of veto. A settlement channel that only one capital can switch off is a political instrument, and its defence is dressed as legal order.</p></div></div>
+<div class="obj-row"><div class="obj-k">Your answer</div><div class="obj-v">
+<p>Countertrade is not a loophole invented yesterday; it is a long-standing, lawful form of trade, and bilateral clearing arrangements are not prohibited by the multilateral financial framework. Calling every non-dollar channel evasion treats one jurisdiction's domestic law as international law — that is a legal claim, and it should be argued as one, case by case, with citations.</p>
+<p>Where obligations arise from Security Council resolutions, every member is bound; unilateral measures do not carry the same standing, and third parties have no duty to enforce them. This is the distinction to insist on, calmly and in writing.</p>
+<p>The transparency critique is fair and should be accepted, then turned: barter is distrusted because valuation is opaque. The remedy is not prohibition but a published price benchmark — commodity indices — and clearing accounts that sit inside the same auditable ledger as everything else.</p>
+<p>Dependence on one channel is itself the risk: a single switch means a single point of refusal, and that switch has been used. Diversification is risk management, not an assault on order.</p>
+</div></div>
+<div class="obj-row say"><div class="obj-k">One line</div><div class="obj-v">“Refusing a single point of veto is not refusing the rules. Put the clearing account into the auditable ledger and we will sign it.”</div></div>
+<div class="obj-row ask"><div class="obj-k">Counter-question</div><div class="obj-v">“Would you accept the same verifiability standard for correspondent banking and the dominant messaging channel? If not, the objection is about control, not transparency.”</div></div>
+</div>
+</section>
+<section><div class="part-head"><div class="part-label">Discipline</div><div class="part-title">Three sentences not to say</div></div>
+<div class="warn"><ol>
+<li><b>“Sanctions are illegal.”</b> That is a legal claim requiring a cited instrument and a forum. Stated as a general proposition it reclassifies you as a political actor and the topic leaves the table within a minute. Say instead: this measure has no binding force on my state, under this provision.</li>
+<li><b>“Open source is more secure.”</b> Security is not a camp. Overclaiming hands them the counter-example. Say instead: the portion that can be independently recomputed is larger.</li>
+<li><b>“A land tax will bring prices down.”</b> It merges landlord rent with house price and confirms their premise that you are attacking owners. Say instead: the base is location value, structures are exempt, and the revenue is returned.</li>
+</ol></div>
+<div class="pull"><div class="pull-q">The first hour is not won. It is survived — with the subject still where you put it.</div></div>
+</section>
+</div>
+<footer><div class="foot-cta"><a class="btn-p" href="g20-self-audit.html?lang=en">The sheet this protects</a><a class="btn-g" href="g20-miami-2026.html?lang=en">The diagnosis behind it</a><a class="btn-g" href="gl-ledger-layer.html?lang=en">The layer underneath</a></div><div class="foot-brand"><span>Ping Xu · Creator of the Governance Legitimacy Framework</span><span>GFI Flow Intelligence · gfiintel.com</span></div></footer>
+</div>
+<!-- ══════════ TW ══════════ -->
+<div class="lang lang-tw" data-lang="tw">
+<div class="hero"><div class="hero-eyebrow">GL 框架 · 會前預演</div><h1>三種反駁，先演一遍</h1><div class="hero-sub">第一個小時他們會說什麼、他們真正在保什麼，以及那句能把地面挪動的話</div><div class="hero-meta"><span>徐萍</span> · GFI Flow Intelligence · <span>2026</span></div></div>
+<div class="page">
+<p>第一個小時不是在辯你的論證，是在測你的論證能不能被換掉標籤。任何一個把帳本搬上桌的代表團，都會聽到三句話：開源審計不可靠、土地租值稅會嚇跑投資、易貨是規避制裁。</p>
+<p>三句聽起來都是技術問題。三句其實都是在保一個位置，不是在陳述世界。你去答那個陳述，這一小時就輸了；你去答那個位置，屋子會鬆動。</p>
+<section><div class="part-head"><div class="part-label">Structure</div><div class="part-title">每一個回答都要走完的三步</div></div>
+<div class="chain">
+<div class="chain-row"><div class="chain-i">1</div><div class="chain-b"><div class="chain-t">先承認合理核心</div><div class="chain-d">每個反駁裡都有一個真實的擔憂。你要在對方之前把它說出來，否則你看起來像在輕視安全、投資或法律。</div></div></div>
+<div class="chain-row"><div class="chain-i">2</div><div class="chain-b"><div class="chain-t">把它變成技術問題</div><div class="chain-d">可靠性、投資影響、合法性，全都有可驗證的答案：日期、法條、審計軌跡。把問題移到那裡。</div></div></div>
+<div class="chain-row"><div class="chain-i">3</div><div class="chain-b"><div class="chain-t">要求同一個標準</div><div class="chain-d">他們用什麼標準審你的提案，就用同一個標準審現狀。幾乎每一次，現狀過不了自己的標準。</div></div></div>
+</div></section>
+<section><div class="part-head"><div class="part-label">Objections</div><div class="part-title">三種說法</div></div>
+<div class="obj"><div class="obj-top"><div class="obj-n">反駁 01</div><div class="obj-q">「開源審計不可靠——沒有人認證，程式碼誰都能改。」</div></div>
+<div class="obj-row"><div class="obj-k">他真正在保什麼</div><div class="obj-v"><p>他在保的不是可靠性，是簽字權。封閉帳本的意思是：只有供應商和它的審計師能對它下判斷。打開它，拿走的是「下判斷的壟斷」，不是準確性。</p></div></div>
+<div class="obj-row"><div class="obj-k">你這樣答</div><div class="obj-v">
+<p>可靠性不是由程式碼公不公開決定的，是由「外部人能不能重算並得到同一個數」決定的。封閉系統要全場相信一個簽名；而那個簽名已經在大規模上失效過——地球上最大的單一帳戶，幾十年拿不到乾淨意見，卻照樣花錢。</p>
+<p>公開資料結構與計算引擎，不等於公開資料。界線在「規則」與「紀錄」之間：規則開放，個人與操作資料封閉。這是一條技術界線，不是二選一。</p>
+<p>責任不會因為開源而消失，它會回到該在的地方：部署系統的政府，與簽字的審計者。開源讓「商業機密」這個藉口不能再被使用——這正是重點。</p>
+<p>安全威脅模型要說清楚：國帳的危險是內部篡改與科目定義權，不是外人讀了原始碼。多一雙眼睛審查，是防守優勢，不是攻擊面。</p>
+</div></div>
+<div class="obj-row say"><div class="obj-k">一句話</div><div class="obj-v">「你要的不是一份秘密的程式，是一本別人能重算的帳。」</div></div>
+<div class="obj-row ask"><div class="obj-k">你的反問</div><div class="obj-v">「請把你現行系統的第三方覆核權限與工作底稿給我。拿不出來，你說的『可靠』就只是『不可查』。」</div></div>
+</div>
+<div class="obj"><div class="obj-top"><div class="obj-n">反駁 02</div><div class="obj-q">「土地租值稅會把投資嚇跑。」</div></div>
+<div class="obj-row"><div class="obj-k">他真正在保什麼</div><div class="obj-v"><p>他要保的不是投資，是持有土地不動所能拿到的那份租值。這兩件事在政策上可以分開，這個反駁故意把它們合成一件。</p></div></div>
+<div class="obj-row"><div class="obj-k">你這樣答</div><div class="obj-v">
+<p>這個說法把「對土地課稅」和「對資本課稅」混為一談。租值捕捉課的是位置租值，不課建築、不課設備、不課利潤。建築物免稅或優惠，所以對新建的邊際懲罰是負的：空地持有變貴，開發比等待便宜。</p>
+<p>外逃的機制根本不存在。資本會移動，土地不會。對一個搬不走的東西課稅，不會把它課走。會走的，是那個靠地租不被課而成立的投機部位。</p>
+<p>真正嚇跑投資的是不確定性與重複課稅，不是稅基。設計原則是收入中性：租值稅替代交易稅、印花稅與部分企業稅，總負擔不升，落點從「生產」移到「持有」。</p>
+<p>過渡是工程問題，不是原則問題：分階段稅率、自住與農地設門檻、開發中的地塊遞延、公告地價採落後評估以避免暴漲衝擊。這些別的地方都做過。</p>
+</div></div>
+<div class="obj-row say"><div class="obj-k">一句話</div><div class="obj-v">「土地不會搬走，所以課它不會把它趕走。走的只是那個靠不被課租而活的位置。」</div></div>
+<div class="obj-row ask"><div class="obj-k">你的反問</div><div class="obj-v">「你保的是房價，還是地主的地租？政策上這兩件事可以分開——你在保哪一個？」</div></div>
+</div>
+<div class="obj"><div class="obj-top"><div class="obj-n">反駁 03</div><div class="obj-q">「易貨結算就是規避制裁。」</div></div>
+<div class="obj-row"><div class="obj-k">他真正在保什麼</div><div class="obj-v"><p>他在保的不是規則，是單點否決權。只有一個資本能關掉的結算通道，本身就是政治工具，而它的辯護被包裝成法律秩序。</p></div></div>
+<div class="obj-row"><div class="obj-k">你這樣答</div><div class="obj-v">
+<p>對銷貿易不是昨天才發明的漏洞，它是長期存在且合法的貿易形式；雙邊清算安排也不被多邊金融框架禁止。把所有非美元通道都叫做規避，等於把一國國內法當成國際法——這是法律主張，就該按法律主張來談，逐案、附條文。</p>
+<p>由安理會決議產生的義務，每一個成員都受約束；單邊措施不具同等效力，第三國沒有執行義務。這個區別要堅持，冷靜地、書面地堅持。</p>
+<p>透明度的批評是對的，應該接受，然後轉向：易貨之所以被質疑，是因為估價不透明。解法不是禁止，是要求以公開商品指數計價，並把清算帳放進同一套可審計帳本。</p>
+<p>依賴單一通道本身就是風險：一個開關就是一個拒絕點，而那個開關已經被用過。多元化是風險管理，不是攻擊秩序。</p>
+</div></div>
+<div class="obj-row say"><div class="obj-k">一句話</div><div class="obj-v">「拒絕單點否決，不等於拒絕規則。把清算帳放進可審計的帳本，我簽。」</div></div>
+<div class="obj-row ask"><div class="obj-k">你的反問</div><div class="obj-v">「代理行與那個主導的訊息通道，你願意接受同一套可核查標準嗎？不願意，這個反駁談的就是控制，不是透明。」</div></div>
+</div>
+</section>
+<section><div class="part-head"><div class="part-label">Discipline</div><div class="part-title">不要說的三句話</div></div>
+<div class="warn"><ol>
+<li><b>「制裁不合法。」</b> 這是法律主張，需要引用具體文件與場合。說成通則，你會被歸類為政治行為者，題目一分鐘內就被移走。改說：依某條款，該措施對本國不具約束力。</li>
+<li><b>「開源一定更安全。」</b> 安全不是陣營屬性。過度主張等於把反例送到對方手上。改說：可被獨立重算的範圍更大。</li>
+<li><b>「土地稅會讓房價下跌。」</b> 這把地主租值與房價混為一談，正好證實他預設你在打擊所有權人。改說：稅基是位置價值，建築免稅，收入返還。</li>
+</ol></div>
+<div class="pull"><div class="pull-q">第一個小時不是贏下來的，是撐過去的——而且題目還留在你放的位置上。</div></div>
+</section>
+</div>
+<footer><div class="foot-cta"><a class="btn-p" href="g20-self-audit.html?lang=tw">這套反駁在保的那張表</a><a class="btn-g" href="g20-miami-2026.html?lang=tw">背後的診斷</a><a class="btn-g" href="gl-ledger-layer.html?lang=tw">底下那一層</a></div><div class="foot-brand"><span>徐萍 · 治理正當性框架創建者</span><span>GFI Flow Intelligence · gfiintel.com</span></div></footer>
+</div>
+<!-- ══════════ CN ══════════ -->
+<div class="lang lang-cn" data-lang="cn">
+<div class="hero"><div class="hero-eyebrow">GL 框架 · 会前预演</div><h1>三种反驳，先演一遍</h1><div class="hero-sub">第一个小时他们会说什么、他们真正在保什么，以及那句能把地面挪动的话</div><div class="hero-meta"><span>徐萍</span> · GFI Flow Intelligence · <span>2026</span></div></div>
+<div class="page">
+<p>第一个小时不是在辩你的论证，是在测你的论证能不能被换掉标签。任何一个把账本搬上桌的代表团，都会听到三句话：开源审计不可靠、土地租值税会吓跑投资、易货是规避制裁。</p>
+<p>三句听起来都是技术问题。三句其实都是在保一个位置，不是在陈述世界。你去答那个陈述，这一小时就输了；你去答那个位置，屋子会松动。</p>
+<section><div class="part-head"><div class="part-label">Structure</div><div class="part-title">每一个回答都要走完的三步</div></div>
+<div class="chain">
+<div class="chain-row"><div class="chain-i">1</div><div class="chain-b"><div class="chain-t">先承认合理核心</div><div class="chain-d">每个反驳里都有一个真实的担忧。你要在对方之前把它说出来，否则你看起来像在轻视安全、投资或法律。</div></div></div>
+<div class="chain-row"><div class="chain-i">2</div><div class="chain-b"><div class="chain-t">把它变成技术问题</div><div class="chain-d">可靠性、投资影响、合法性，全都有可验证的答案：日期、法条、审计轨迹。把问题移到那里。</div></div></div>
+<div class="chain-row"><div class="chain-i">3</div><div class="chain-b"><div class="chain-t">要求同一个标准</div><div class="chain-d">他们用什么标准审你的提案，就用同一个标准审现状。几乎每一次，现状过不了自己的标准。</div></div></div>
+</div></section>
+<section><div class="part-head"><div class="part-label">Objections</div><div class="part-title">三种说法</div></div>
+<div class="obj"><div class="obj-top"><div class="obj-n">反驳 01</div><div class="obj-q">“开源审计不可靠——没有人认证，代码谁都能改。”</div></div>
+<div class="obj-row"><div class="obj-k">他真正在保什么</div><div class="obj-v"><p>他在保的不是可靠性，是签字权。封闭账本的意思是：只有供应商和它的审计师能对它下判断。打开它，拿走的是“下判断的垄断”，不是准确性。</p></div></div>
+<div class="obj-row"><div class="obj-k">你这样答</div><div class="obj-v">
+<p>可靠性不是由代码公不公开决定的，是由“外部人能不能重算并得到同一个数”决定的。封闭系统要全场相信一个签名；而那个签名已经在大规模上失效过——地球上最大的单一账户，几十年拿不到干净意见，却照样花钱。</p>
+<p>公开数据结构与计算引擎，不等于公开数据。界线在“规则”与“记录”之间：规则开放，个人与操作数据封闭。这是一条技术界线，不是二选一。</p>
+<p>责任不会因为开源而消失，它会回到该在的地方：部署系统的政府，与签字的审计者。开源让“商业机密”这个借口不能再被使用——这正是重点。</p>
+<p>安全威胁模型要说清楚：国账的危险是内部篡改与科目定义权，不是外人读了源码。多一双眼睛审查，是防守优势，不是攻击面。</p>
+</div></div>
+<div class="obj-row say"><div class="obj-k">一句话</div><div class="obj-v">“你要的不是一份秘密的程序，是一本别人能重算的账。”</div></div>
+<div class="obj-row ask"><div class="obj-k">你的反问</div><div class="obj-v">“请把你现行系统的第三方复核权限与工作底稿给我。拿不出来，你说的‘可靠’就只是‘不可查’。”</div></div>
+</div>
+<div class="obj"><div class="obj-top"><div class="obj-n">反驳 02</div><div class="obj-q">“土地租值税会把投资吓跑。”</div></div>
+<div class="obj-row"><div class="obj-k">他真正在保什么</div><div class="obj-v"><p>他要保的不是投资，是持有土地不动所能拿到的那份租值。这两件事在政策上可以分开，这个反驳故意把它们合成一件。</p></div></div>
+<div class="obj-row"><div class="obj-k">你这样答</div><div class="obj-v">
+<p>这个说法把“对土地课税”和“对资本课税”混为一谈。租值捕捉课的是位置租值，不课建筑、不课设备、不课利润。建筑物免税或优惠，所以对新建的边际惩罚是负的：空地持有变贵，开发比等待便宜。</p>
+<p>外逃的机制根本不存在。资本会移动，土地不会。对一个搬不走的东西课税，不会把它课走。会走的，是那个靠地租不被课而成立的投机部位。</p>
+<p>真正吓跑投资的是不确定性与重复课税，不是税基。设计原则是收入中性：租值税替代交易税、印花税与部分企业税，总负担不升，落点从“生产”移到“持有”。</p>
+<p>过渡是工程问题，不是原则问题：分阶段税率、自住与农地设门槛、开发中的地块递延、公告地价采落后评估以避免暴涨冲击。这些别的地方都做过。</p>
+</div></div>
+<div class="obj-row say"><div class="obj-k">一句话</div><div class="obj-v">“土地不会搬走，所以课它不会把它赶走。走的只是那个靠不被课租而活的位置。”</div></div>
+<div class="obj-row ask"><div class="obj-k">你的反问</div><div class="obj-v">“你保的是房价，还是地主的地租？政策上这两件事可以分开——你在保哪一个？”</div></div>
+</div>
+<div class="obj"><div class="obj-top"><div class="obj-n">反驳 03</div><div class="obj-q">“易货结算就是规避制裁。”</div></div>
+<div class="obj-row"><div class="obj-k">他真正在保什么</div><div class="obj-v"><p>他在保的不是规则，是单点否决权。只有一个资本能关掉的结算通道，本身就是政治工具，而它的辩护被包装成法律秩序。</p></div></div>
+<div class="obj-row"><div class="obj-k">你这样答</div><div class="obj-v">
+<p>对销贸易不是昨天才发明的漏洞，它是长期存在且合法的贸易形式；双边清算安排也不被多边金融框架禁止。把所有非美元通道都叫做规避，等于把一国国内法当成国际法——这是法律主张，就该按法律主张来谈，逐案、附条文。</p>
+<p>由安理会决议产生的义务，每一个成员都受约束；单边措施不具同等效力，第三国没有执行义务。这个区别要坚持，冷静地、书面地坚持。</p>
+<p>透明度的批评是对的，应该接受，然后转向：易货之所以被质疑，是因为估价不透明。解法不是禁止，是要求以公开商品指数计价，并把清算账放进同一套可审计账本。</p>
+<p>依赖单一通道本身就是风险：一个开关就是一个拒绝点，而那个开关已经被用过。多元化是风险管理，不是攻击秩序。</p>
+</div></div>
+<div class="obj-row say"><div class="obj-k">一句话</div><div class="obj-v">“拒绝单点否决，不等于拒绝规则。把清算账放进可审计的账本，我签。”</div></div>
+<div class="obj-row ask"><div class="obj-k">你的反问</div><div class="obj-v">“代理行与那个主导的讯息通道，你愿意接受同一套可核查标准吗？不愿意，这个反驳谈的就是控制，不是透明。”</div></div>
+</div>
+</section>
+<section><div class="part-head"><div class="part-label">Discipline</div><div class="part-title">不要说的三句话</div></div>
+<div class="warn"><ol>
+<li><b>“制裁不合法。”</b> 这是法律主张，需要引用具体文件与场合。说成通则，你被归类为政治行为者，题目一分钟内就被移走。改说：依某条款，该措施对本国不具约束力。</li>
+<li><b>“开源一定更安全。”</b> 安全不是阵营属性。过度主张等于把反例送到对方手上。改说：可被独立重算的范围更大。</li>
+<li><b>“土地税会让房价下跌。”</b> 这把地主租值与房价混为一谈，正好证实他预设你在打击所有权人。改说：税基是位置价值，建筑免税，收入返还。</li>
+</ol></div>
+<div class="pull"><div class="pull-q">第一个小时不是赢下来的，是撑过去的——而且题目还留在你放的位置上。</div></div>
+</section>
+</div>
+<footer><div class="foot-cta"><a class="btn-p" href="g20-self-audit.html?lang=cn">这套反驳在保的那张表</a><a class="btn-g" href="g20-miami-2026.html?lang=cn">背后的诊断</a><a class="btn-g" href="gl-ledger-layer.html?lang=cn">底下那一层</a></div><div class="foot-brand"><span>徐萍 · 治理正当性框架创建者</span><span>GFI Flow Intelligence · gfiintel.com</span></div></footer>
+</div>
+<!-- ══════════ ES ══════════ -->
+<div class="lang lang-es" data-lang="es">
+<div class="hero"><div class="hero-eyebrow">Marco GL · Ensayo previo a la cumbre</div><h1>Tres objeciones, ensayadas</h1><div class="hero-sub">Lo que dirán en la primera hora, lo que en realidad están protegiendo, y la frase que mueve el suelo</div><div class="hero-meta"><span>Ping Xu</span> · GFI Flow Intelligence · <span>2026</span></div></div>
+<div class="page">
+<p>La primera hora no trata de tu argumento, sino de si tu argumento sobrevive a que le cambien la etiqueta. A cualquier delegación que ponga el libro sobre la mesa le dirán tres cosas: la auditoría abierta no es fiable, capturar la renta del suelo espanta la inversión, el trueque es evasión de sanciones.</p>
+<p>Las tres suenan a técnica. Las tres defienden una posición, no describen el mundo. Si respondes a la descripción, pierdes la hora; si respondes a la posición, la sala se mueve.</p>
+<section><div class="part-head"><div class="part-label">Structure</div><div class="part-title">La forma que debe tomar toda respuesta</div></div>
+<div class="chain">
+<div class="chain-row"><div class="chain-i">1</div><div class="chain-b"><div class="chain-t">Concede el núcleo razonable</div><div class="chain-d">Dentro de cada objeción hay una preocupación real. Nómbrala antes que ellos, o parecerás desestimar la seguridad, la inversión o la ley.</div></div></div>
+<div class="chain-row"><div class="chain-i">2</div><div class="chain-b"><div class="chain-t">Conviértelo en cuestión técnica</div><div class="chain-d">Fiabilidad, impacto en la inversión y legalidad tienen respuestas verificables: fechas, normas, rastros de auditoría. Lleva la pregunta ahí.</div></div></div>
+<div class="chain-row"><div class="chain-i">3</div><div class="chain-b"><div class="chain-t">Exige el mismo estándar</div><div class="chain-d">El criterio con que juzgan tu propuesta, aplícalo al statu quo. Casi siempre el statu quo no pasa su propio examen.</div></div></div>
+</div></section>
+<section><div class="part-head"><div class="part-label">Objections</div><div class="part-title">Las tres</div></div>
+<div class="obj"><div class="obj-top"><div class="obj-n">Objeción 01</div><div class="obj-q">«La auditoría abierta no es fiable: nadie la certifica, cualquiera puede cambiar el código.»</div></div>
+<div class="obj-row"><div class="obj-k">Qué protegen</div><div class="obj-v"><p>No protege la fiabilidad: protege la potestad de firmar. Un libro cerrado es aquel sobre el que solo el proveedor y su auditor pueden pronunciarse; abrirlo quita el monopolio del pronunciamiento, no la exactitud.</p></div></div>
+<div class="obj-row"><div class="obj-k">Tu respuesta</div><div class="obj-v">
+<p>La fiabilidad no depende de si el código se publica, sino de si un externo puede recalcular la cifra y llegar al mismo número. Un sistema cerrado pide a la sala que confíe en una firma; esa firma ya falló a gran escala: la mayor cuenta única del planeta lleva décadas sin opinión limpia y sigue gastando.</p>
+<p>Publicar el esquema y el motor de cálculo no publica los datos. La frontera está entre la regla y el registro: reglas abiertas, datos personales y operativos cerrados. Es una línea técnica, no una elección binaria.</p>
+<p>La responsabilidad no desaparece con el código abierto: vuelve a donde corresponde, al gobierno que despliega el sistema y al auditor que firma. El código abierto elimina la excusa de la confidencialidad comercial, que es justamente el punto.</p>
+<p>Modelo de amenaza: el peligro para un libro nacional es la alteración interna y el control del plan de cuentas, no que un extraño lea el código. Muchos revisores son una ventaja defensiva, no una superficie de ataque.</p>
+</div></div>
+<div class="obj-row say"><div class="obj-k">Una frase</div><div class="obj-v">«No necesitas un programa secreto. Necesitas una cuenta que otro pueda recalcular.»</div></div>
+<div class="obj-row ask"><div class="obj-k">Contrapregunta</div><div class="obj-v">«Muéstrame los derechos de revisión externa y los papeles de trabajo de tu sistema actual. Si no puedes, “fiable” significa “no comprobable”.»</div></div>
+</div>
+<div class="obj"><div class="obj-top"><div class="obj-n">Objeción 02</div><div class="obj-q">«Capturar la renta del suelo ahuyentará la inversión.»</div></div>
+<div class="obj-row"><div class="obj-k">Qué protegen</div><div class="obj-v"><p>No protege la inversión: protege la renta de mantener suelo ocioso. Ambas cosas son separables en política y la objeción las fusiona a propósito.</p></div></div>
+<div class="obj-row"><div class="obj-k">Tu respuesta</div><div class="obj-v">
+<p>La objeción confunde un impuesto al suelo con un impuesto al capital. La captura toma renta de localización; no toma edificios, equipos ni beneficios. Las estructuras quedan exentas o con trato favorable, así que la penalización marginal a construir es negativa: mantener un solar vacío se encarece y desarrollar sale más barato que esperar.</p>
+<p>El mecanismo de fuga no existe. El capital se mueve; el suelo no. Un impuesto sobre lo que no puede irse no puede expulsarlo. Lo que se va es la posición especulativa que vivía de que la renta no se gravara.</p>
+<p>Lo que espanta la inversión es la incertidumbre y la doble imposición, no la base. El principio de diseño es neutralidad recaudatoria: la captura sustituye impuestos a las transacciones, timbres y parte del impuesto societario. La carga total no sube; su incidencia pasa de producir a poseer.</p>
+<p>La transición es ingeniería, no principio: tipos por fases, umbrales para vivienda habitual y suelo agrícola, diferimiento para solares en desarrollo y valoraciones oficiales rezagadas para evitar shocks. Todo esto ya se hace en algún lugar.</p>
+</div></div>
+<div class="obj-row say"><div class="obj-k">Una frase</div><div class="obj-v">«El suelo no se mueve, así que gravarlo no puede espantarlo. Lo que se va es la posición que vivía de la renta no gravada.»</div></div>
+<div class="obj-row ask"><div class="obj-k">Contrapregunta</div><div class="obj-v">«¿Proteges el precio de la vivienda o la renta del propietario? La política puede separar ambas cosas: ¿cuál defiendes?»</div></div>
+</div>
+<div class="obj"><div class="obj-top"><div class="obj-n">Objeción 03</div><div class="obj-q">«El trueque es evasión de sanciones.»</div></div>
+<div class="obj-row"><div class="obj-k">Qué protegen</div><div class="obj-v"><p>No protege las reglas: protege el punto único de veto. Un canal de liquidación que solo un capital puede apagar es un instrumento político, y su defensa se viste de orden jurídico.</p></div></div>
+<div class="obj-row"><div class="obj-k">Tu respuesta</div><div class="obj-v">
+<p>El countertrade no es un agujero inventado ayer: es una forma de comercio legal y duradera, y los acuerdos de compensación bilateral no están prohibidos por el marco financiero multilateral. Llamar evasión a todo canal no dólar convierte el derecho interno de una jurisdicción en derecho internacional: es una afirmación jurídica y debe discutirse como tal, caso por caso y con citas.</p>
+<p>Cuando la obligación nace de resoluciones del Consejo de Seguridad, todo miembro queda obligado; las medidas unilaterales no tienen el mismo rango y terceros no tienen deber de aplicarlas. Esa distinción hay que sostenerla, con calma y por escrito.</p>
+<p>La crítica de transparencia es justa y conviene aceptarla, y luego girarla: el trueque genera desconfianza porque la valoración es opaca. El remedio no es prohibir, sino exigir un índice público de precios y cuentas de compensación dentro del mismo libro auditable.</p>
+<p>Depender de un solo canal es el riesgo: un interruptor es un punto único de negativa, y ese interruptor ya se usó. Diversificar es gestión de riesgo, no un asalto al orden.</p>
+</div></div>
+<div class="obj-row say"><div class="obj-k">Una frase</div><div class="obj-v">«Rechazar un punto único de veto no es rechazar las reglas. Pon la cuenta de compensación en el libro auditable y la firmo.»</div></div>
+<div class="obj-row ask"><div class="obj-k">Contrapregunta</div><div class="obj-v">«¿Aceptarías el mismo estándar de verificabilidad para la banca corresponsal y el canal de mensajería dominante? Si no, la objeción es sobre control, no sobre transparencia.»</div></div>
+</div>
+</section>
+<section><div class="part-head"><div class="part-label">Discipline</div><div class="part-title">Tres frases que no debes decir</div></div>
+<div class="warn"><ol>
+<li><b>«Las sanciones son ilegales.»</b> Es una afirmación jurídica que exige instrumento citado y foro. Dicha como principio general te reclasifica como actor político y el tema sale de la mesa en un minuto. Di: esta medida no tiene fuerza vinculante para mi Estado, conforme a tal disposición.</li>
+<li><b>«El código abierto es más seguro.»</b> La seguridad no es un bando. Sobreafirmar les entrega el contraejemplo. Di: la porción que puede recalcularse de forma independiente es mayor.</li>
+<li><b>«Un impuesto al suelo bajará los precios.»</b> Fusiona la renta del propietario con el precio de la vivienda y confirma su premisa de que atacas a los dueños. Di: la base es el valor de localización, las estructuras están exentas y la recaudación se devuelve.</li>
+</ol></div>
+<div class="pull"><div class="pull-q">La primera hora no se gana. Se sobrevive, con el tema todavía donde lo pusiste.</div></div>
+</section>
+</div>
+<footer><div class="foot-cta"><a class="btn-p" href="g20-self-audit.html?lang=es">La hoja que esto protege</a><a class="btn-g" href="g20-miami-2026.html?lang=es">El diagnóstico detrás</a><a class="btn-g" href="gl-ledger-layer.html?lang=es">La capa de abajo</a></div><div class="foot-brand"><span>Ping Xu · Creator of the Governance Legitimacy Framework</span><span>GFI Flow Intelligence · gfiintel.com</span></div></footer>
+</div>
+</div>
+<script>
+
+(function(){
+  var bar=document.getElementById('progress');
+  function onScroll(){var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max*100):0)+'%';}
+  window.addEventListener('scroll',onScroll,{passive:true});
+  var NAV={"en": {"origin": "Origin", "ledger": "Ledger Layer", "thinktank": "Think Tanks", "g20": "G20 Miami", "audit": "Self-Audit", "rebut": "Rebuttals", "demo": "Demo"}, "tw": {"origin": "起源", "ledger": "帳本層", "thinktank": "智庫麻醉", "g20": "邁阿密 G20", "audit": "三問自查", "rebut": "反駁預演", "demo": "演示"}, "cn": {"origin": "起源", "ledger": "账本层", "thinktank": "智库麻醉", "g20": "迈阿密 G20", "audit": "三问自查", "rebut": "反驳预演", "demo": "演示"}, "es": {"origin": "Origen", "ledger": "Capa del Libro", "thinktank": "Think Tanks", "g20": "G20 Miami", "audit": "Autoauditoría", "rebut": "Refutaciones", "demo": "Demo"}};
+  var HTML_LANG={en:'en',tw:'zh-Hant',cn:'zh-Hans',es:'es'};
+  function setLang(l){
+    if(!HTML_LANG[l]) l='en';
+    var blocks=document.querySelectorAll('.lang');
+    for(var i=0;i<blocks.length;i++) blocks[i].classList.toggle('active', blocks[i].getAttribute('data-lang')===l);
+    var btns=document.querySelectorAll('[data-lang-btn]');
+    for(var j=0;j<btns.length;j++) btns[j].classList.toggle('on', btns[j].getAttribute('data-lang-btn')===l);
+    var nav=NAV[l]||NAV.en, links=document.querySelectorAll('[data-nav]');
+    for(var k=0;k<links.length;k++){var key=links[k].getAttribute('data-nav'); if(nav[key]) links[k].textContent=nav[key];}
+    document.documentElement.lang=HTML_LANG[l];
+    try{localStorage.setItem('gfi_lang',l);}catch(e){}
+    onScroll();
+  }
+  var btns=document.querySelectorAll('[data-lang-btn]');
+  for(var i=0;i<btns.length;i++) btns[i].addEventListener('click',function(){setLang(this.getAttribute('data-lang-btn'));});
+  var init='en';
+  try{var q=new URLSearchParams(location.search).get('lang'), st=localStorage.getItem('gfi_lang');
+    if(q&&HTML_LANG[q]) init=q; else if(st&&HTML_LANG[st]) init=st;}catch(e){}
+  setLang(init);
+  document.addEventListener('click',function(ev){
+    var a=ev.target.closest&&ev.target.closest('a[href$=".html"], a[href*=".html?"]');
+    if(!a) return;
+    var cur=document.documentElement.lang;
+    var code=cur==='zh-Hant'?'tw':cur==='zh-Hans'?'cn':cur;
+    var href=a.getAttribute('href');
+    if(href.indexOf('lang=')===-1 && href.indexOf('#')===-1 && href.indexOf('http')===-1){
+      a.setAttribute('href', href + (href.indexOf('?')>-1?'&':'?') + 'lang=' + code);
+    }
+  },false);
+})();
+</script>
+</body>
+</html>
