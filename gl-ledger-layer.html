@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Ledger Layer · GL Framework</title>
+<meta name="description" content="The ledger layer: bookkeeping is the first layer of fiscal power. A government that cannot read its own books has already outsourced the power to govern.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;600;700&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0a0c10;
+  --ink2: #111318;
+  --ink3: #1a1d23;
+  --paper: #f5f2ec;
+  --accent: #c84b2f;
+  --accent2: #2d6a9f;
+  --green: #2a7a4b;
+  --amber: #c47d15;
+  --muted: #6b6860;
+  --rule: #2a2d33;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background:var(--ink); color:var(--paper);
+  font-family:'Outfit',sans-serif; min-height:100vh; overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body::before {
+  content:''; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-image:
+    linear-gradient(rgba(245,242,236,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245,242,236,.025) 1px, transparent 1px);
+  background-size:48px 48px;
+}
+.wrapper { position:relative; z-index:1; }
+
+/* language switching */
+.lang { display:none; }
+.lang.active { display:block; }
+.lang[data-lang="tw"] p, .lang[data-lang="tw"] li, .lang[data-lang="tw"] .card-p,
+.lang[data-lang="cn"] p, .lang[data-lang="cn"] li, .lang[data-lang="cn"] .card-p,
+.lang[data-lang="tw"] .art-title, .lang[data-lang="cn"] .art-title,
+.lang[data-lang="tw"] .card-t, .lang[data-lang="cn"] .card-t {
+  font-family:'Noto Serif TC','Outfit',serif;
+  letter-spacing:.01em;
+}
+.lang[data-lang="tw"] p, .lang[data-lang="cn"] p,
+.lang[data-lang="tw"] li, .lang[data-lang="cn"] li { line-height:2.0; }
+
+#progress { position:fixed; top:0; left:0; height:2px; width:0; background:var(--accent); z-index:200; transition:width .1s linear; }
+
+nav {
+  display:flex; align-items:center; justify-content:space-between; gap:18px;
+  padding:18px clamp(20px,5vw,60px);
+  border-bottom:1px solid var(--rule);
+  position:sticky; top:0; z-index:100;
+  background:rgba(10,12,16,.95); backdrop-filter:blur(12px);
+}
+.nav-brand { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); text-decoration:none; transition:opacity .2s; white-space:nowrap; }
+.nav-brand:hover { opacity:.7; }
+.nav-right { display:flex; align-items:center; gap:26px; }
+.nav-links { display:flex; gap:20px; }
+.nav-links a { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); text-decoration:none; transition:color .2s; white-space:nowrap; }
+.nav-links a:hover, .nav-links a.on { color:var(--paper); }
+.lang-switch { display:flex; gap:3px; border:1px solid var(--rule); border-radius:3px; overflow:hidden; }
+.lang-switch button {
+  background:transparent; border:none; cursor:pointer;
+  font-family:'DM Mono',monospace; font-size:9.5px; letter-spacing:.06em;
+  color:var(--muted); padding:6px 9px; transition:all .18s;
+}
+.lang-switch button:hover { color:var(--paper); background:rgba(245,242,236,.05); }
+.lang-switch button.on { background:var(--accent); color:var(--paper); }
+
+/* hero */
+.hero { padding:clamp(56px,8vw,110px) clamp(20px,5vw,60px) clamp(36px,5vw,64px); max-width:840px; margin:0 auto; }
+.hero-eyebrow { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.26em; text-transform:uppercase; color:var(--accent); margin-bottom:24px; display:flex; align-items:center; gap:12px; }
+.hero-eyebrow::before { content:''; width:28px; height:1px; background:var(--accent); }
+h1 { font-family:'DM Serif Display',serif; font-size:clamp(28px,4.4vw,48px); line-height:1.12; letter-spacing:-.015em; font-weight:400; margin-bottom:18px; }
+.hero-sub { font-family:'DM Serif Display',serif; font-style:italic; font-size:clamp(16px,2.1vw,22px); color:var(--accent); margin-bottom:26px; }
+.hero-meta { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); padding-top:22px; border-top:1px solid var(--rule); display:flex; gap:16px; flex-wrap:wrap; }
+.hero-meta span { color:var(--paper); }
+
+/* layout */
+.page { max-width:840px; margin:0 auto; padding:0 clamp(20px,5vw,60px) 60px; }
+section { padding:clamp(34px,5vw,54px) 0; border-top:1px solid var(--rule); }
+section:first-of-type { border-top:none; }
+
+.part-head { margin-bottom:30px; }
+.part-label { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.26em; text-transform:uppercase; color:var(--accent); margin-bottom:10px; }
+.part-title { font-family:'DM Serif Display',serif; font-size:clamp(20px,2.8vw,29px); line-height:1.22; font-weight:400; }
+.lang[data-lang="tw"] .part-title, .lang[data-lang="cn"] .part-title { font-family:'Noto Serif TC',serif; letter-spacing:.02em; }
+
+.art { margin-bottom:42px; }
+.art:last-child { margin-bottom:0; }
+.art-h { display:flex; gap:14px; align-items:baseline; margin-bottom:16px; }
+.art-num { font-family:'DM Mono',monospace; font-size:11px; color:var(--accent); letter-spacing:.1em; flex-shrink:0; padding-top:3px; }
+.art-title { font-size:clamp(16px,1.9vw,18.5px); font-weight:600; line-height:1.4; letter-spacing:-.005em; }
+
+p { font-size:16px; line-height:1.85; color:#d8d4cc; margin-bottom:16px; }
+p:last-child { margin-bottom:0; }
+p strong { color:var(--paper); font-weight:600; }
+
+ul.plain { list-style:none; margin:18px 0; }
+ul.plain li { position:relative; padding-left:20px; font-size:15.5px; line-height:1.8; color:#d8d4cc; margin-bottom:10px; }
+ul.plain li::before { content:''; position:absolute; left:0; top:.75em; width:7px; height:1px; background:var(--accent); }
+ol.steps { list-style:none; counter-reset:s; margin:18px 0; }
+ol.steps li { counter-increment:s; position:relative; padding-left:34px; font-size:15.5px; line-height:1.8; color:#d8d4cc; margin-bottom:12px; }
+ol.steps li::before { content:counter(s); position:absolute; left:0; top:2px; font-family:'DM Mono',monospace; font-size:10px; color:var(--accent); border:1px solid rgba(200,75,47,.35); border-radius:50%; width:21px; height:21px; display:flex; align-items:center; justify-content:center; }
+
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:22px 0; }
+.grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:22px 0; }
+.card { padding:20px 18px; background:var(--ink2); border:1px solid var(--rule); border-radius:4px; }
+.card-h { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-bottom:10px; }
+.card-t { font-size:14.5px; font-weight:600; margin-bottom:8px; line-height:1.45; }
+.card-p { font-size:13.5px; line-height:1.7; color:var(--muted); margin:0; }
+
+.bigfact { margin:26px 0 22px; padding:28px 24px; background:rgba(200,75,47,.06); border:1px solid rgba(200,75,47,.22); border-left:3px solid var(--accent); border-radius:0 4px 4px 0; }
+.bigfact-num { font-family:'DM Serif Display',serif; font-size:clamp(24px,4vw,38px); color:var(--paper); line-height:1.15; margin-bottom:8px; }
+.bigfact-num .c { color:var(--accent); }
+.bigfact-label { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); }
+
+.formula { font-family:'DM Mono',monospace; font-size:clamp(15px,2.2vw,19px); padding:18px 22px; margin:22px 0; border-left:3px solid var(--accent); background:rgba(200,75,47,.06); border-radius:0 4px 4px 0; letter-spacing:.04em; }
+.formula .num { color:var(--green); }
+.formula .den { color:var(--accent); }
+
+.flow { display:flex; align-items:stretch; gap:8px; flex-wrap:wrap; margin:24px 0; }
+.flow-n { flex:1; min-width:104px; padding:14px 10px; background:var(--ink2); border:1px solid var(--rule); border-radius:4px; text-align:center; }
+.flow-n.miss { border:1px dashed var(--accent); background:rgba(200,75,47,.07); }
+.flow-t { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); line-height:1.5; }
+.flow-n.miss .flow-t { color:var(--accent); }
+.flow-a { display:flex; align-items:center; color:var(--rule); font-size:14px; }
+
+.pull { margin:28px 0; padding:24px 26px; background:var(--ink2); border:1px solid var(--rule); border-left:3px solid var(--accent); border-radius:0 4px 4px 0; }
+.pull-q { font-family:'DM Serif Display',serif; font-size:clamp(17px,2.4vw,23px); line-height:1.5; color:var(--paper); margin-bottom:12px; }
+.lang[data-lang="tw"] .pull-q, .lang[data-lang="cn"] .pull-q { font-family:'Noto Serif TC',serif; line-height:1.7; }
+.pull-s { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
+
+.stance { margin:26px 0; padding:26px 22px; background:linear-gradient(160deg,#12161d,#0b0e13); border:1px solid rgba(200,75,47,.28); border-radius:6px; }
+.stance-line { font-family:'DM Mono',monospace; font-size:clamp(12px,1.9vw,15px); letter-spacing:.14em; text-transform:uppercase; color:var(--paper); line-height:2.1; }
+.stance-line b { color:var(--accent); font-weight:500; }
+
+.tbl { width:100%; border-collapse:collapse; margin:22px 0; font-size:14px; }
+.tbl th { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); text-align:left; padding:9px 12px; border-bottom:1px solid var(--rule); background:rgba(245,242,236,.03); }
+.tbl td { padding:10px 12px; border-bottom:1px solid rgba(245,242,236,.06); color:#d8d4cc; line-height:1.65; vertical-align:top; }
+.tbl td:first-child { color:var(--paper); font-weight:600; white-space:nowrap; }
+.tbl tr:last-child td { border-bottom:none; }
+
+.toc-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:22px 0; }
+.toc-item { display:block; padding:16px 18px; background:var(--ink2); border:1px solid var(--rule); border-radius:4px; text-decoration:none; transition:all .2s; }
+.toc-item:hover { background:var(--ink3); border-color:rgba(200,75,47,.4); transform:translateX(3px); }
+.toc-p { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); margin-bottom:6px; }
+.toc-t { font-size:14px; font-weight:600; color:var(--paper); line-height:1.4; margin-bottom:4px; }
+.toc-r { font-family:'DM Mono',monospace; font-size:9px; color:var(--muted); }
+
+footer { padding:30px clamp(20px,5vw,60px) 50px; border-top:1px solid var(--rule); max-width:840px; margin:0 auto; }
+.foot-cta { display:flex; gap:12px; margin-bottom:26px; flex-wrap:wrap; }
+.btn-p { background:var(--accent); color:var(--paper); padding:11px 22px; border-radius:3px; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; font-family:'DM Mono',monospace; text-decoration:none; transition:all .2s; }
+.btn-p:hover { background:#a83a20; transform:translateY(-1px); }
+.btn-g { background:transparent; color:var(--paper); padding:11px 22px; border-radius:3px; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; font-family:'DM Mono',monospace; border:1px solid rgba(245,242,236,.2); text-decoration:none; transition:all .2s; }
+.btn-g:hover { border-color:var(--paper); }
+.foot-brand { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+
+@media(max-width:640px) {
+  .grid2, .grid3, .toc-grid { grid-template-columns:1fr; }
+  .nav-links { display:none; }
+  .nav-right { gap:0; }
+  .flow { flex-direction:column; }
+  .flow-a { justify-content:center; transform:rotate(90deg); }
+  .hero-meta { flex-direction:column; gap:6px; }
+  .lang-switch button { padding:6px 7px; font-size:9px; }
+}
+
+/* ledger-layer extras */
+.stat-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:24px 0; }
+.stat { padding:18px 16px; background:var(--ink2); border:1px solid var(--rule); border-radius:4px; }
+.stat-n { font-family:'DM Serif Display',serif; font-size:clamp(20px,3vw,27px); color:var(--accent); line-height:1.15; margin-bottom:6px; }
+.stat-l { font-family:'DM Mono',monospace; font-size:8.5px; letter-spacing:.13em; text-transform:uppercase; color:var(--muted); line-height:1.6; }
+.compare { display:grid; grid-template-columns:1fr 1fr; gap:0; margin:24px 0; border:1px solid var(--rule); border-radius:4px; overflow:hidden; }
+.compare-col { padding:22px 20px; }
+.compare-col:first-child { border-right:1px solid var(--rule); background:rgba(200,75,47,.05); }
+.compare-col:last-child { background:rgba(45,106,159,.06); }
+.compare-h { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.16em; text-transform:uppercase; margin-bottom:10px; }
+.compare-col:first-child .compare-h { color:var(--accent); }
+.compare-col:last-child .compare-h { color:var(--accent2); }
+.compare-t { font-size:15px; font-weight:600; color:var(--paper); margin-bottom:8px; line-height:1.45; }
+.compare-p { font-size:13.5px; color:var(--muted); line-height:1.7; margin:0; }
+.test { margin:26px 0; padding:24px 22px; border:1px solid rgba(200,75,47,.3); border-radius:4px; background:rgba(200,75,47,.04); }
+.test-q { font-family:'DM Serif Display',serif; font-size:clamp(16px,2.3vw,21px); line-height:1.55; color:var(--paper); margin-bottom:14px; }
+.lang[data-lang="tw"] .test-q, .lang[data-lang="cn"] .test-q { font-family:'Noto Serif TC',serif; line-height:1.75; }
+.lang[data-lang="tw"] .stat-l, .lang[data-lang="cn"] .stat-l { letter-spacing:.04em; }
+.lang[data-lang="tw"] .compare-h, .lang[data-lang="cn"] .compare-h { letter-spacing:.06em; }
+.test-p { font-size:14px; color:#c9c5bd; line-height:1.8; margin:0; }
+.chain { margin:22px 0; }
+.chain-row { display:flex; gap:14px; padding:14px 0; border-bottom:1px solid rgba(245,242,236,.07); }
+.chain-row:last-child { border-bottom:none; }
+.chain-i { font-family:'DM Mono',monospace; font-size:10px; color:var(--accent); padding-top:3px; flex-shrink:0; width:22px; }
+.chain-b { flex:1; }
+.chain-t { font-size:15px; font-weight:600; color:var(--paper); margin-bottom:5px; }
+.chain-d { font-size:14px; color:#b8b4ac; line-height:1.75; }
+@media(max-width:640px) { .stat-grid, .compare { grid-template-columns:1fr; } .compare-col:first-child { border-right:none; border-bottom:1px solid var(--rule); }
+  .hero-meta { flex-direction:row; flex-wrap:nowrap; gap:7px; letter-spacing:.05em; font-size:9px; }
+  .stat-l { letter-spacing:.09em; } }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div class="wrapper">
+
+<nav>
+  <a href="index.html" class="nav-brand">← GFI Flow Intelligence</a>
+  <div class="nav-right">
+    <div class="nav-links">
+      <a href="gl-framework-origin.html" data-nav="origin">Origin</a>
+      <a href="gl-ledger-layer.html" class="on" data-nav="ledger">Ledger Layer</a>
+      <a href="think-tank-anesthesia.html" data-nav="thinktank">Think Tanks</a>
+      <a href="gl-demo.html" data-nav="demo">Demo</a>
+    </div>
+    <div class="lang-switch">
+      <button data-lang-btn="en" class="on">EN</button>
+      <button data-lang-btn="tw">繁</button>
+      <button data-lang-btn="cn">簡</button>
+      <button data-lang-btn="es">ES</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════ ENGLISH ══════════ -->
+<div class="lang lang-en active" data-lang="en">
+<div class="hero">
+  <div class="hero-eyebrow">GL Framework · Companion Note</div>
+  <h1>The Ledger Layer</h1>
+  <div class="hero-sub">Bookkeeping is the first layer of fiscal power</div>
+  <div class="hero-meta"><span>Ping Xu</span> · GFI Flow Intelligence · <span>2026</span></div>
+</div>
+<div class="page">
+
+<section>
+  <div class="part-head"><div class="part-label">1</div><div class="part-title">The Proposition</div></div>
+  <p>Fiscal power is not the power to tax and spend. It is the power to know where the money went.</p>
+  <p>Whatever a government cannot see is not inside its fiscal system. It is inside someone else's. The budget document may still carry the number, and the minister may still sign it, but a number whose composition cannot be reconstructed is not an accounting entry — it is a claim about an accounting entry, made by a party with an interest in the claim.</p>
+  <p>So when officials say they cannot work out the fiscal position, they are not describing incompetence. They are describing a structural condition: <strong>they are reading a ledger written by someone else, under rules set by someone else.</strong></p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">2</div><div class="part-title">How the Chain Breaks: Four Steps</div></div>
+  <div class="chain">
+    <div class="chain-row"><div class="chain-i">01</div><div class="chain-b"><div class="chain-t">The chart of accounts is defined by the vendor</div><div class="chain-d">What counts as one line item, what gets split into three sub-items, what falls into "other" — all of this is fixed in the system architecture before the first official takes office. What can be seen has already been decided.</div></div></div>
+    <div class="chain-row"><div class="chain-i">02</div><div class="chain-b"><div class="chain-t">Data ownership moves with the system</div><div class="chain-d">The transaction-level detail sits on the vendor's servers. The government receives aggregates and reports. To learn which specific payment inside a programme is a duplicate, the agency must file a request, wait for development capacity, and pay for it.</div></div></div>
+    <div class="chain-row"><div class="chain-i">03</div><div class="chain-b"><div class="chain-t">Marginal judgement disappears</div><div class="chain-d">The only real act of fiscal policy is moving one unit of resource from A to B and observing what changes. That act requires detail. Without detail, the only available operation is: take last year's number and multiply by a coefficient. The budget becomes copy-and-paste; "review" becomes checking whether someone else's figures are internally consistent.</div></div></div>
+    <div class="chain-row"><div class="chain-i">04</div><div class="chain-b"><div class="chain-t">The object of verification disappears</div><div class="chain-d">In the GL Framework, the missing layer is outcome verification. Here the break is one step earlier. It is not that nobody verifies. <strong>It is that there is nothing left to verify.</strong></div></div></div>
+  </div>
+  <p>This is why the ledger layer belongs in the framework ahead of procurement outsourcing. Procurement outsourcing loses control of a system. Ledger outsourcing loses control of the instrument by which any system could be judged.</p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">3</div><div class="part-title">The Hardest Evidence: The Pentagon</div></div>
+  <p>The strongest case is also the one that destroys the comfortable explanation that outsourcing will eventually fix this.</p>
+  <div class="stat-grid">
+    <div class="stat"><div class="stat-n">&gt;$1T</div><div class="stat-l">Annual spending · nearly half of federal discretionary spending · ~82% of federal physical assets</div></div>
+    <div class="stat"><div class="stat-n">8th</div><div class="stat-l">Consecutive failed audit · FY2025 · disclaimer of opinion</div></div>
+    <div class="stat"><div class="stat-n">26</div><div class="stat-l">Material weaknesses identified · 6 of them IT-related</div></div>
+  </div>
+  <p>The U.S. Department of Defense has never received a clean audit opinion. Not once in three decades. In FY2025 the Inspector General again issued a disclaimer — meaning the evidence was insufficient to form an opinion at all — against $4.65 trillion in reported assets and $4.7 trillion in liabilities. Of the 24 agencies subject to the Chief Financial Officers Act, it is the only one that has never passed.</p>
+  <p>Now the detail that matters: the Pentagon spends billions every year on business and financial systems, and has been on the GAO's high-risk list continuously since 1995. More money on systems, the largest accounting firms available, and the ledger is still unreadable.</p>
+  <p><strong>This is the proof that the problem is not budget. It is structure. A government can buy the most expensive accounting machinery in the world and still not know where its money went.</strong></p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">4</div><div class="part-title">Why Outsourcing Cannot Fix It</div></div>
+  <p>Because outsourcing does not sell readability. It sells auditability. The two are not the same thing, and the gap between them is exactly where the money hides.</p>
+  <div class="compare">
+    <div class="compare-col"><div class="compare-h">Auditability</div><div class="compare-t">A defensible set of statements on the day of inspection</div><div class="compare-p">Requires traceability, documentation, and a narrative that survives challenge. Can be assembled. Can be purchased. Expires the moment the inspectors leave.</div></div>
+    <div class="compare-col"><div class="compare-h">Readability</div><div class="compare-t">A continuous account that an official can reason from</div><div class="compare-p">Requires detail that never leaves the government's hands, in a chart of accounts the government itself defined. Cannot be assembled retrospectively. Cannot be purchased at year-end.</div></div>
+  </div>
+  <p>Then the deeper problem. In the outsourcing model, the same party defines the system, operates it, and — directly or through an affiliated entity — audits it. <strong>It sets the question, answers it, and marks its own paper.</strong></p>
+  <p>This is not primarily a corruption problem. Corruption requires a concealed act. This requires no concealment at all, because in a structure where designer and examiner are the same, the concept of "wrong" has no operational definition. There is only "consistent with the framework we built."</p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">5</div><div class="part-title">Where It Sits in the GL Framework</div></div>
+  <p>The ledger layer is not a sub-item of Cf. It is the boundary condition of Cf.</p>
+  <p>GL = (Fs × Vn) / (Pd × Cf). When the ledger is unreadable, the denominator is not a number. It is an interval — and the width of that interval is itself unknown. You cannot compute the width of a shadow with a ruler that is inside the shadow.</p>
+  <p>This has one immediate consequence for method: <strong>verification must precede optimisation.</strong></p>
+  <p>A system that cannot be verified does not improve when you give it more freedom. It accumulates. Every "streamlining" applied to an unreadable system is an additional layer of discretion, granted to whoever writes the numbers. The 95 cents are not burned by stupidity. They are burned by a process nobody can see, which is precisely why it survives every reform.</p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">6</div><div class="part-title">The Test: One Question</div></div>
+  <div class="test">
+    <div class="test-q">Last fiscal year, can every dollar spent be traced to a specific recipient and a specific delivered thing?</div>
+    <p class="test-p">Not "was the budget executed." Not "did the audit pass." Traced — one dollar, one recipient, one delivered thing, reconstructable without asking the vendor.</p>
+  </div>
+  <p>If the answer is no, then every subsequent policy discussion is speculation. Fiscal consolidation, efficiency programmes, welfare reform, anti-waste campaigns — all of them operate on numbers whose composition nobody can reconstruct. You are not reallocating resources. You are reallocating descriptions of resources.</p>
+  <p>Three checks make the answer verifiable, and none of them require a value judgement:</p>
+  <ul class="plain">
+    <li><strong>Detail access.</strong> Can the ministry pull transaction-level records without a vendor request, a development ticket, or a fee?</li>
+    <li><strong>Chart ownership.</strong> Who has the authority to define, merge and retire account codes — the government, or the system supplier?</li>
+    <li><strong>Separation.</strong> Is the entity that designed or operates the system distinct from the entity that audits it, with no shared ownership, no shared personnel, and no shared revenue?</li>
+  </ul>
+  <p>All three can be answered yes or no from documents. That is what makes this the hardest part of the framework and the easiest to prove.</p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">7</div><div class="part-title">Conclusion: Repair the Ledger First</div></div>
+  <p>Every argument in this framework — flow weight, cost transfer, land value capture, UBI — assumes one thing: that someone can see the money. Remove that assumption and the rest becomes rhetoric.</p>
+  <p>So the first act of fiscal sovereignty is not tax reform. It is reclaiming the ledger. And this requires no political consensus, no new revenue, and no constitutional amendment. It requires one demand, repeated until it is granted:</p>
+  <div class="pull"><div class="pull-q">Show the detail. One dollar, one recipient, one delivered thing.</div><div class="pull-s">The only demand that comes before all others</div></div>
+  <p>A government that cannot answer this is not doing fiscal policy. It is multiplying last year's number by a coefficient and calling the result a plan.</p>
+  <div class="pull"><div class="pull-q">"A government that cannot read its own ledger has already outsourced the power to govern."</div><div class="pull-s">First Principle · GL Framework</div></div>
+</section>
+
+</div>
+<footer>
+  <div class="foot-cta">
+    <a class="btn-p" href="gl-framework-origin.html">Read the Origin Document →</a>
+    <a class="btn-g" href="gl-demo.html">Run the Diagnostic Engine</a>
+  </div>
+  <div class="foot-brand"><span>Ping Xu · Creator of the Governance Legitimacy Framework</span><span>GFI Flow Intelligence · gfiintel.com</span></div>
+</footer>
+</div>
+
+<!-- ══════════ 繁體中文 ══════════ -->
+<div class="lang lang-tw" data-lang="tw">
+<div class="hero">
+  <div class="hero-eyebrow">GL 框架 · 補充文件</div>
+  <h1>帳本層</h1>
+  <div class="hero-sub">記帳權，是財政權的第一層</div>
+  <div class="hero-meta"><span>徐萍</span> · GFI Flow Intelligence · <span>2026</span></div>
+</div>
+<div class="page">
+
+<section>
+  <div class="part-head"><div class="part-label">1</div><div class="part-title">命題</div></div>
+  <p>財政權不是收稅和花錢的權力。是知道錢去了哪裡的權力。</p>
+  <p>政府看不見的部分，不在它的財政系統裡，在別人的系統裡。預算書上那個數字還在，部長也還會簽字，但一個組成無法被重建的數字，不是一筆帳——是一個對某筆帳的宣稱，而且是由對這個宣稱有利害關係的一方做出的。</p>
+  <p>所以當官員說「搞不清財政狀況」，他描述的不是無能。他描述的是一個結構狀態：<strong>他在讀一本別人寫的帳，用的是別人定的規則。</strong></p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">2</div><div class="part-title">鏈是怎麼斷的：四步</div></div>
+  <div class="chain">
+    <div class="chain-row"><div class="chain-i">01</div><div class="chain-b"><div class="chain-t">科目表由供應商定義</div><div class="chain-d">什麼算一個科目、什麼被拆成三個子項、什麼掉進「其他」——這些在第一位官員上任之前就已經在系統架構裡定死了。能被看見什麼，早就被決定了。</div></div></div>
+    <div class="chain-row"><div class="chain-i">02</div><div class="chain-b"><div class="chain-t">數據所有權跟著系統走</div><div class="chain-d">明細在對方的伺服器上。政府拿到的是彙總和報表。想知道某個計畫裡哪一筆是重複的，得提需求、等開發、付錢。</div></div></div>
+    <div class="chain-row"><div class="chain-i">03</div><div class="chain-b"><div class="chain-t">邊際判斷能力消失</div><div class="chain-d">財政唯一真實的動作，是把一單位資源從 A 移到 B，然後看什麼變了。這個動作需要明細。沒有明細，唯一能做的運算就是：拿去年的數字，乘一個係數。預算變成複製貼上，「核查」變成核對別人給的數字是否自洽。</div></div></div>
+    <div class="chain-row"><div class="chain-i">04</div><div class="chain-b"><div class="chain-t">核查的對象消失</div><div class="chain-d">在 GL 框架裡，缺失層是結果驗證。這裡斷得更前一環。不是沒有人驗證，<strong>而是已經沒有東西可供驗證。</strong></div></div></div>
+  </div>
+  <p>這就是為什麼帳本層要放在採購外包之前。採購外包失去的是對一個系統的控制。帳本外包失去的是判斷任何系統的那件工具。</p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">3</div><div class="part-title">最硬的證據：五角大廈</div></div>
+  <p>最強的案例，恰好也是摧毀「外包最終會解決這件事」這個舒服解釋的案例。</p>
+  <div class="stat-grid">
+    <div class="stat"><div class="stat-n">&gt;1 兆</div><div class="stat-l">年度支出（美元）· 聯邦可支配支出近半 · 聯邦實物資產約 82%</div></div>
+    <div class="stat"><div class="stat-n">第 8 次</div><div class="stat-l">連續審計失敗 · 2025 財年 · 無法表示意見</div></div>
+    <div class="stat"><div class="stat-n">26</div><div class="stat-l">重大缺陷 · 其中 6 項與 IT 系統相關</div></div>
+  </div>
+  <p>美國國防部從未獲得過一次乾淨的審計意見。三十年來一次都沒有。2025 財年，監察長辦公室再度出具「無法表示意見」——意思是證據不足以形成任何意見——對象是 4.65 兆美元資產與 4.7 兆美元負債。在受《 CFO 法》約束的 24 個聯邦機構裡，它是唯一一個從未通過的。</p>
+  <p>關鍵在細節：五角大廈每年在業務與財務系統上花數十億美元，而且自 1995 年起就一直在政府問責署的高風險名單上。更多錢砸在系統上，請得到最大的會計師事務所，帳本依然不可讀。</p>
+  <p><strong>這就是證明：問題不在預算，在結構。一個政府可以買下全世界最貴的記帳機器，依然不知道錢去了哪裡。</strong></p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">4</div><div class="part-title">為什麼外包解決不了</div></div>
+  <p>因為外包賣的不是可讀，是可審。這兩件事不是同一件事，而它們之間的差距，正是錢藏身的地方。</p>
+  <div class="compare">
+    <div class="compare-col"><div class="compare-h">可審</div><div class="compare-t">在檢查那一天，湊得出一套站得住腳的說法</div><div class="compare-p">需要可追溯、有文件、能承受質疑的敘事。可以臨時組裝。可以採購。檢查人員一走就失效。</div></div>
+    <div class="compare-col"><div class="compare-h">可讀</div><div class="compare-t">一本官員可以據以推理的連續帳</div><div class="compare-p">需要不離開政府手上的明細，用的是政府自己定義的科目表。不能事後組裝。不能年底採購。</div></div>
+  </div>
+  <p>再往下一層。在外包模式裡，定義系統的、操作系統的、以及——直接或透過關聯機構——審計系統的，是同一方。<strong>自己出題，自己答題，自己判卷。</strong></p>
+  <p>這首先不是舞弊問題。舞弊需要一個被隱藏的行為。這裡根本不需要隱藏，因為在設計者與檢查者是同一個人的結構裡，「錯」這個概念沒有可操作的定義。只剩下「符合我們蓋的那套框架」。</p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">5</div><div class="part-title">它在 GL 框架裡的位置</div></div>
+  <p>帳本層不是 Cf 的子項。它是 Cf 的邊界條件。</p>
+  <p>GL =（Fs × Vn）/（Pd × Cf）。當帳本不可讀，分母不是一個數，是一個區間——而這個區間的寬度本身未知。你不能用一把在影子裡的尺，去量影子的寬度。</p>
+  <p>這對方法論有一個直接後果：<strong>核查必須先於優化。</strong></p>
+  <p>一個無法被核查的系統，不會因為你給它更多自由而改善。它會累積。每一次施加在不可讀系統上的「精簡」，都是多一層裁量權，交給那個寫數字的人。那 95 分不是被愚蠢燒掉的，是被一個沒有人看得見的流程燒掉的——而這正是它能活過每一次改革的原因。</p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">6</div><div class="part-title">判準：一個問題</div></div>
+  <div class="test">
+    <div class="test-q">上一個財年，花出去的每一塊錢，能不能追到一個具體的收款人和一件具體的交付物？</div>
+    <p class="test-p">不是「預算有沒有執行完」。不是「審計有沒有通過」。是追到——一塊錢、一個收款人、一件交付物，而且不必去問供應商就能重建。</p>
+  </div>
+  <p>如果答不出來，後面所有的政策討論都是猜。財政整頓、效率計畫、福利改革、反浪費運動——全部在操作一批沒有人能重建其組成的數字。你重新分配的不是資源，是對資源的描述。</p>
+  <p>三個檢查，可以讓這個答案變成可驗證的，而且都不需要任何價值判斷：</p>
+  <ul class="plain">
+    <li><strong>明細可得性。</strong>部會能不能不經供應商申請、不開開發單、不付費，就取出交易級紀錄？</li>
+    <li><strong>科目定義權。</strong>誰有權定義、合併、廢止會計科目——政府，還是系統供應商？</li>
+    <li><strong>分離。</strong>設計或操作系統的實體，與審計它的實體，是不是分開的？沒有共同持股、沒有共同人員、沒有共同收入？</li>
+  </ul>
+  <p>三題全部可以從文件上答是或否。這就是它成為框架裡最硬、也最容易證明的一塊的原因。</p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">7</div><div class="part-title">結論：先修帳本</div></div>
+  <p>這個框架裡的每一個論證——流程重量、成本轉嫁、土地價值捕獲、UBI——都預設了一件事：有人看得見錢。把這個預設拿掉，其餘全部變成修辭。</p>
+  <p>所以財政主權的第一個動作不是稅改，是把帳本拿回來。而這件事不需要政治共識、不需要新財源、不需要修憲。它需要一個要求，重複到被答應為止：</p>
+  <div class="pull"><div class="pull-q">把明細拿出來。一塊錢、一個收款人、一件交付物。</div><div class="pull-s">唯一排在其他所有要求之前的要求</div></div>
+  <p>答不出這個問題的政府，做的不是財政政策。它是在把去年的數字乘一個係數，然後把結果叫做計畫。</p>
+  <div class="pull"><div class="pull-q">「一個讀不懂自己帳本的政府，早就把統治的權力外包出去了。」</div><div class="pull-s">第一原理 · GL 框架</div></div>
+</section>
+
+</div>
+<footer>
+  <div class="foot-cta">
+    <a class="btn-p" href="gl-framework-origin.html?lang=tw">讀起源文件 →</a>
+    <a class="btn-g" href="gl-demo.html?lang=tw">啟動診斷引擎</a>
+  </div>
+  <div class="foot-brand"><span>徐萍 · 治理正當性框架創建者</span><span>GFI Flow Intelligence · gfiintel.com</span></div>
+</footer>
+</div>
+
+<!-- ══════════ 简体中文 ══════════ -->
+<div class="lang lang-cn" data-lang="cn">
+<div class="hero">
+  <div class="hero-eyebrow">GL 框架 · 补充文件</div>
+  <h1>账本层</h1>
+  <div class="hero-sub">记账权，是财政权的第一层</div>
+  <div class="hero-meta"><span>徐萍</span> · GFI Flow Intelligence · <span>2026</span></div>
+</div>
+<div class="page">
+
+<section>
+  <div class="part-head"><div class="part-label">1</div><div class="part-title">命题</div></div>
+  <p>财政权不是收税和花钱的权力。是知道钱去了哪里的权力。</p>
+  <p>政府看不见的部分，不在它的财政系统里，在别人的系统里。预算书上那个数字还在，部长也还会签字，但一个组成无法被重建的数字，不是一笔账——是一个对某笔账的宣称，而且是由对这个宣称有利害关系的一方做出的。</p>
+  <p>所以当官员说“搞不清财政状况”，他描述的不是无能。他描述的是一个结构状态：<strong>他在读一本别人写的账，用的是别人定的规则。</strong></p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">2</div><div class="part-title">链是怎么断的：四步</div></div>
+  <div class="chain">
+    <div class="chain-row"><div class="chain-i">01</div><div class="chain-b"><div class="chain-t">科目表由供应商定义</div><div class="chain-d">什么算一个科目、什么被拆成三个子项、什么掉进“其他”——这些在第一位官员上任之前就已经在系统架构里定死了。能被看见什么，早就被决定了。</div></div></div>
+    <div class="chain-row"><div class="chain-i">02</div><div class="chain-b"><div class="chain-t">数据所有权跟着系统走</div><div class="chain-d">明细在对方的服务器上。政府拿到的是汇总和报表。想知道某个计划里哪一笔是重复的，得提需求、等开发、付钱。</div></div></div>
+    <div class="chain-row"><div class="chain-i">03</div><div class="chain-b"><div class="chain-t">边际判断能力消失</div><div class="chain-d">财政唯一真实的动作，是把一单位资源从 A 移到 B，然后看什么变了。这个动作需要明细。没有明细，唯一能做的运算就是：拿去年的数字，乘一个系数。预算变成复制粘贴，“核查”变成核对别人给的数字是否自洽。</div></div></div>
+    <div class="chain-row"><div class="chain-i">04</div><div class="chain-b"><div class="chain-t">核查的对象消失</div><div class="chain-d">在 GL 框架里，缺失层是结果验证。这里断得更前一环。不是没有人验证，<strong>而是已经没有东西可供验证。</strong></div></div></div>
+  </div>
+  <p>这就是为什么账本层要放在采购外包之前。采购外包失去的是对一个系统的控制。账本外包失去的是判断任何系统的那件工具。</p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">3</div><div class="part-title">最硬的证据：五角大楼</div></div>
+  <p>最强的案例，恰好也是摧毁“外包最终会解决这件事”这个舒服解释的案例。</p>
+  <div class="stat-grid">
+    <div class="stat"><div class="stat-n">&gt;1 万亿</div><div class="stat-l">年度支出（美元）· 联邦可支配支出近半 · 联邦实物资产约 82%</div></div>
+    <div class="stat"><div class="stat-n">第 8 次</div><div class="stat-l">连续审计失败 · 2025 财年 · 无法表示意见</div></div>
+    <div class="stat"><div class="stat-n">26</div><div class="stat-l">重大缺陷 · 其中 6 项与 IT 系统相关</div></div>
+  </div>
+  <p>美国国防部从未获得过一次干净的审计意见。三十年来一次都没有。2025 财年，监察长办公室再度出具“无法表示意见”——意思是证据不足以形成任何意见——对象是 4.65 万亿美元资产与 4.7 万亿美元负债。在受《 CFO 法》约束的 24 个联邦机构里，它是唯一一个从未通过的。</p>
+  <p>关键在细节：五角大楼每年在业务与财务系统上花数十亿美元，而且自 1995 年起就一直在政府问责署的高风险名单上。更多钱砸在系统上，请得到最大的会计师事务所，账本依然不可读。</p>
+  <p><strong>这就是证明：问题不在预算，在结构。一个政府可以买下全世界最贵的记账机器，依然不知道钱去了哪里。</strong></p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">4</div><div class="part-title">为什么外包解决不了</div></div>
+  <p>因为外包卖的不是可读，是可审。这两件事不是同一件事，而它们之间的差距，正是钱藏身的地方。</p>
+  <div class="compare">
+    <div class="compare-col"><div class="compare-h">可审</div><div class="compare-t">在检查那一天，凑得出一套站得住脚的说法</div><div class="compare-p">需要可追溯、有文件、能承受质疑的叙事。可以临时组装。可以采购。检查人员一走就失效。</div></div>
+    <div class="compare-col"><div class="compare-h">可读</div><div class="compare-t">一本官员可以据以推理的连续账</div><div class="compare-p">需要不离开政府手上的明细，用的是政府自己定义的科目表。不能事后组装。不能年底采购。</div></div>
+  </div>
+  <p>再往下一层。在外包模式里，定义系统的、操作系统的、以及——直接或通过关联机构——审计系统的，是同一方。<strong>自己出题，自己答题，自己判卷。</strong></p>
+  <p>这首先不是舞弊问题。舞弊需要一个被隐藏的行为。这里根本不需要隐藏，因为在设计者与检查者是同一个人的结构里，“错”这个概念没有可操作的定义。只剩下“符合我们盖的那套框架”。</p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">5</div><div class="part-title">它在 GL 框架里的位置</div></div>
+  <p>账本层不是 Cf 的子项。它是 Cf 的边界条件。</p>
+  <p>GL =（Fs × Vn）/（Pd × Cf）。当账本不可读，分母不是一个数，是一个区间——而这个区间的宽度本身未知。你不能用一把在影子里的尺，去量影子的宽度。</p>
+  <p>这对方法论有一个直接后果：<strong>核查必须先于优化。</strong></p>
+  <p>一个无法被核查的系统，不会因为你给它更多自由而改善。它会累积。每一次施加在不可读系统上的“精简”，都是多一层裁量权，交给那个写数字的人。那 95 分不是被愚蠢烧掉的，是被一个没有人看得见的流程烧掉的——而这正是它能活过每一次改革的原因。</p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">6</div><div class="part-title">判准：一个问题</div></div>
+  <div class="test">
+    <div class="test-q">上一个财年，花出去的每一块钱，能不能追到一个具体的收款人和一件具体的交付物？</div>
+    <p class="test-p">不是“预算有没有执行完”。不是“审计有没有通过”。是追到——一块钱、一个收款人、一件交付物，而且不必去问供应商就能重建。</p>
+  </div>
+  <p>如果答不出来，后面所有的政策讨论都是猜。财政整顿、效率计划、福利改革、反浪费运动——全部在操作一批没有人能重建其组成的数字。你重新分配的不是资源，是对资源的描述。</p>
+  <p>三个检查，可以让这个答案变成可验证的，而且都不需要任何价值判断：</p>
+  <ul class="plain">
+    <li><strong>明细可得性。</strong>部委能不能不经供应商申请、不开开发单、不付费，就取出交易级记录？</li>
+    <li><strong>科目定义权。</strong>谁有权定义、合并、废止会计科目——政府，还是系统供应商？</li>
+    <li><strong>分离。</strong>设计或操作系统的实体，与审计它的实体，是不是分开的？没有共同持股、没有共同人员、没有共同收入？</li>
+  </ul>
+  <p>三题全部可以从文件上答是或否。这就是它成为框架里最硬、也最容易证明的一块的原因。</p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">7</div><div class="part-title">结论：先修账本</div></div>
+  <p>这个框架里的每一个论证——流程重量、成本转嫁、土地价值捕获、UBI——都预设了一件事：有人看得见钱。把这个预设拿掉，其余全部变成修辞。</p>
+  <p>所以财政主权的第一个动作不是税改，是把账本拿回来。而这件事不需要政治共识、不需要新财源、不需要修宪。它需要一个要求，重复到被答应为止：</p>
+  <div class="pull"><div class="pull-q">把明细拿出来。一块钱、一个收款人、一件交付物。</div><div class="pull-s">唯一排在其他所有要求之前的要求</div></div>
+  <p>答不出这个问题的政府，做的不是财政政策。它是在把去年的数字乘一个系数，然后把结果叫做计划。</p>
+  <div class="pull"><div class="pull-q">“一个读不懂自己账本的政府，早就把统治的权力外包出去了。”</div><div class="pull-s">第一原理 · GL 框架</div></div>
+</section>
+
+</div>
+<footer>
+  <div class="foot-cta">
+    <a class="btn-p" href="gl-framework-origin.html?lang=cn">读起源文件 →</a>
+    <a class="btn-g" href="gl-demo.html?lang=cn">启动诊断引擎</a>
+  </div>
+  <div class="foot-brand"><span>徐萍 · 治理正当性框架创建者</span><span>GFI Flow Intelligence · gfiintel.com</span></div>
+</footer>
+</div>
+
+<!-- ══════════ ESPAÑOL ══════════ -->
+<div class="lang lang-es" data-lang="es">
+<div class="hero">
+  <div class="hero-eyebrow">Marco GL · Nota Complementaria</div>
+  <h1>La capa del libro</h1>
+  <div class="hero-sub">La contabilidad es la primera capa del poder fiscal</div>
+  <div class="hero-meta"><span>Ping Xu</span> · GFI Flow Intelligence · <span>2026</span></div>
+</div>
+<div class="page">
+
+<section>
+  <div class="part-head"><div class="part-label">1</div><div class="part-title">La tesis</div></div>
+  <p>El poder fiscal no es el poder de recaudar y gastar. Es el poder de saber a dónde fue el dinero.</p>
+  <p>Lo que un gobierno no puede ver no está dentro de su sistema fiscal. Está dentro del de otro. El documento presupuestario puede seguir llevando la cifra y el ministro puede seguir firmándola, pero una cifra cuya composición no puede reconstruirse no es un asiento contable: es una afirmación sobre un asiento contable, hecha por una parte interesada en esa afirmación.</p>
+  <p>Así que cuando un funcionario dice que no logra determinar la posición fiscal, no está describiendo incompetencia. Está describiendo una condición estructural: <strong>está leyendo un libro escrito por otro, bajo reglas fijadas por otro.</strong></p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">2</div><div class="part-title">Cómo se rompe la cadena: cuatro pasos</div></div>
+  <div class="chain">
+    <div class="chain-row"><div class="chain-i">01</div><div class="chain-b"><div class="chain-t">El plan de cuentas lo define el proveedor</div><div class="chain-d">Qué cuenta como una partida, qué se divide en tres subpartidas, qué cae en «otros»: todo eso queda fijado en la arquitectura del sistema antes de que el primer funcionario asuma el cargo. Lo que puede verse ya está decidido.</div></div></div>
+    <div class="chain-row"><div class="chain-i">02</div><div class="chain-b"><div class="chain-t">La propiedad del dato se va con el sistema</div><div class="chain-d">El detalle a nivel de transacción está en los servidores del proveedor. El gobierno recibe agregados e informes. Para saber qué pago concreto dentro de un programa está duplicado, el organismo debe presentar una solicitud, esperar capacidad de desarrollo y pagar por ello.</div></div></div>
+    <div class="chain-row"><div class="chain-i">03</div><div class="chain-b"><div class="chain-t">Desaparece el juicio marginal</div><div class="chain-d">El único acto real de política fiscal es mover una unidad de recurso de A a B y observar qué cambia. Ese acto exige detalle. Sin detalle, la única operación disponible es: tomar la cifra del año pasado y multiplicarla por un coeficiente. El presupuesto se vuelve copiar y pegar; la «revisión» se vuelve comprobar si las cifras de otro son internamente coherentes.</div></div></div>
+    <div class="chain-row"><div class="chain-i">04</div><div class="chain-b"><div class="chain-t">Desaparece el objeto de la verificación</div><div class="chain-d">En el Marco GL, la capa faltante es la verificación de resultados. Aquí la ruptura es un paso anterior. No es que nadie verifique. <strong>Es que ya no queda nada que verificar.</strong></div></div></div>
+  </div>
+  <p>Por eso la capa del libro pertenece al marco antes que la externalización de compras. Externalizar compras hace perder el control de un sistema. Externalizar el libro hace perder el control del instrumento con el que cualquier sistema podría ser juzgado.</p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">3</div><div class="part-title">La evidencia más dura: el Pentágono</div></div>
+  <p>El caso más fuerte es también el que destruye la explicación cómoda de que la externalización acabará arreglando esto.</p>
+  <div class="stat-grid">
+    <div class="stat"><div class="stat-n">&gt;US$1 Bn</div><div class="stat-l">Gasto anual · casi la mitad del gasto discrecional federal · ~82% de los activos físicos federales</div></div>
+    <div class="stat"><div class="stat-n">8.º</div><div class="stat-l">Auditoría fallida consecutiva · FY2025 · abstención de opinión</div></div>
+    <div class="stat"><div class="stat-n">26</div><div class="stat-l">Debilidades materiales · 6 de ellas relacionadas con sistemas de TI</div></div>
+  </div>
+  <p>El Departamento de Defensa de Estados Unidos nunca ha recibido una opinión de auditoría limpia. Ni una vez en tres décadas. En el ejercicio 2025 el Inspector General volvió a emitir una abstención de opinión —es decir, la evidencia fue insuficiente para formar opinión alguna— sobre 4,65 billones de dólares en activos declarados y 4,7 billones en pasivos. De las 24 agencias sujetas a la Ley de Directores Financieros, es la única que nunca ha aprobado.</p>
+  <p>Ahora el detalle que importa: el Pentágono gasta miles de millones cada año en sistemas administrativos y financieros, y lleva en la lista de alto riesgo de la GAO de forma continua desde 1995. Más dinero en sistemas, las mayores firmas contables disponibles, y el libro sigue siendo ilegible.</p>
+  <p><strong>Esta es la prueba de que el problema no es el presupuesto. Es la estructura. Un gobierno puede comprar la maquinaria contable más cara del mundo y seguir sin saber a dónde fue su dinero.</strong></p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">4</div><div class="part-title">Por qué la externalización no puede arreglarlo</div></div>
+  <p>Porque la externalización no vende legibilidad. Vende auditabilidad. No son lo mismo, y la brecha entre ambas es exactamente donde se esconde el dinero.</p>
+  <div class="compare">
+    <div class="compare-col"><div class="compare-h">Auditabilidad</div><div class="compare-t">Un conjunto defendible de estados el día de la inspección</div><div class="compare-p">Requiere trazabilidad, documentación y una narrativa que resista el cuestionamiento. Se puede montar. Se puede comprar. Caduca en cuanto se van los inspectores.</div></div>
+    <div class="compare-col"><div class="compare-h">Legibilidad</div><div class="compare-t">Una cuenta continua sobre la que un funcionario puede razonar</div><div class="compare-p">Requiere detalle que nunca salga de manos del gobierno, en un plan de cuentas definido por el propio gobierno. No se puede montar a posteriori. No se puede comprar a fin de año.</div></div>
+  </div>
+  <p>Y el problema más profundo. En el modelo de externalización, la misma parte define el sistema, lo opera y —directamente o mediante una entidad afiliada— lo audita. <strong>Plantea la pregunta, la responde y se corrige su propio examen.</strong></p>
+  <p>Esto no es principalmente un problema de corrupción. La corrupción requiere un acto oculto. Aquí no hace falta ocultar nada, porque en una estructura donde el diseñador y el examinador son el mismo, el concepto de «error» no tiene definición operativa. Solo existe «coherente con el marco que construimos».</p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">5</div><div class="part-title">Dónde se sitúa en el Marco GL</div></div>
+  <p>La capa del libro no es una subpartida de Cf. Es la condición de contorno de Cf.</p>
+  <p>GL = (Fs × Vn) / (Pd × Cf). Cuando el libro es ilegible, el denominador no es un número. Es un intervalo, y la anchura de ese intervalo es a su vez desconocida. No se puede medir la anchura de una sombra con una regla que está dentro de la sombra.</p>
+  <p>Esto tiene una consecuencia inmediata para el método: <strong>la verificación debe preceder a la optimización.</strong></p>
+  <p>Un sistema que no puede verificarse no mejora cuando se le da más libertad. Se acumula. Cada «simplificación» aplicada a un sistema ilegible es una capa adicional de discrecionalidad, entregada a quien escribe las cifras. Los 95 centavos no los quema la estupidez. Los quema un proceso que nadie puede ver, y precisamente por eso sobrevive a todas las reformas.</p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">6</div><div class="part-title">La prueba: una pregunta</div></div>
+  <div class="test">
+    <div class="test-q">En el último ejercicio fiscal, ¿puede rastrearse cada dólar gastado hasta un receptor concreto y una cosa entregada concreta?</div>
+    <p class="test-p">No «si se ejecutó el presupuesto». No «si pasó la auditoría». Rastrearse: un dólar, un receptor, una cosa entregada, reconstruible sin preguntar al proveedor.</p>
+  </div>
+  <p>Si la respuesta es no, toda discusión posterior de política es especulación. Consolidación fiscal, programas de eficiencia, reforma del bienestar, campañas contra el desperdicio: todas operan sobre cifras cuya composición nadie puede reconstruir. No se están reasignando recursos. Se están reasignando descripciones de recursos.</p>
+  <p>Tres comprobaciones hacen verificable la respuesta, y ninguna exige un juicio de valor:</p>
+  <ul class="plain">
+    <li><strong>Acceso al detalle.</strong> ¿Puede el ministerio extraer registros a nivel de transacción sin solicitud al proveedor, sin ticket de desarrollo y sin pagar?</li>
+    <li><strong>Propiedad del plan de cuentas.</strong> ¿Quién tiene autoridad para definir, fusionar y retirar códigos contables: el gobierno o el proveedor del sistema?</li>
+    <li><strong>Separación.</strong> ¿La entidad que diseñó u opera el sistema es distinta de la que lo audita, sin propiedad compartida, sin personal compartido y sin ingresos compartidos?</li>
+  </ul>
+  <p>Las tres pueden responderse sí o no con documentos. Eso es lo que convierte esta pieza en la más dura del marco y la más fácil de probar.</p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">7</div><div class="part-title">Conclusión: reparar el libro primero</div></div>
+  <p>Cada argumento de este marco —peso del flujo, transferencia de costos, captura del valor del suelo, UBI— presupone una cosa: que alguien puede ver el dinero. Quítese ese presupuesto y el resto se vuelve retórica.</p>
+  <p>Por eso el primer acto de soberanía fiscal no es la reforma tributaria. Es recuperar el libro. Y eso no requiere consenso político, ni ingresos nuevos, ni reforma constitucional. Requiere una exigencia, repetida hasta que se conceda:</p>
+  <div class="pull"><div class="pull-q">Muestren el detalle. Un dólar, un receptor, una cosa entregada.</div><div class="pull-s">La única exigencia que va antes que todas las demás</div></div>
+  <p>Un gobierno que no puede responder a esto no hace política fiscal. Multiplica la cifra del año pasado por un coeficiente y llama al resultado un plan.</p>
+  <div class="pull"><div class="pull-q">«Un gobierno que no puede leer su propio libro ya ha externalizado el poder de gobernar.»</div><div class="pull-s">Primer principio · Marco GL</div></div>
+</section>
+
+</div>
+<footer>
+  <div class="foot-cta">
+    <a class="btn-p" href="gl-framework-origin.html?lang=es">Leer el Documento de Origen →</a>
+    <a class="btn-g" href="gl-demo.html?lang=es">Ejecutar el motor de diagnóstico</a>
+  </div>
+  <div class="foot-brand"><span>Ping Xu · Creadora del Marco de Legitimidad de la Gobernanza</span><span>GFI Flow Intelligence · gfiintel.com</span></div>
+</footer>
+</div>
+
+</div>
+
+<script>
+(function(){
+  var bar=document.getElementById('progress');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max*100):0)+'%';
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+
+  var NAV={
+    en:{origin:'Origin',ledger:'Ledger Layer',thinktank:'Think Tanks',demo:'Demo'},
+    tw:{origin:'起源',ledger:'帳本層',thinktank:'智庫麻醉',demo:'演示'},
+    cn:{origin:'起源',ledger:'账本层',thinktank:'智库麻醉',demo:'演示'},
+    es:{origin:'Origen',ledger:'Capa del Libro',thinktank:'Think Tanks',demo:'Demo'}
+  };
+  var HTML_LANG={en:'en',tw:'zh-Hant',cn:'zh-Hans',es:'es'};
+
+  function setLang(l){
+    if(!HTML_LANG[l]) l='en';
+    var blocks=document.querySelectorAll('.lang');
+    for(var i=0;i<blocks.length;i++){
+      blocks[i].classList.toggle('active', blocks[i].getAttribute('data-lang')===l);
+    }
+    var btns=document.querySelectorAll('[data-lang-btn]');
+    for(var j=0;j<btns.length;j++){
+      btns[j].classList.toggle('on', btns[j].getAttribute('data-lang-btn')===l);
+    }
+    var nav=NAV[l]||NAV.en;
+    var links=document.querySelectorAll('[data-nav]');
+    for(var k=0;k<links.length;k++){
+      var key=links[k].getAttribute('data-nav');
+      if(nav[key]) links[k].textContent=nav[key];
+    }
+    document.documentElement.lang=HTML_LANG[l];
+    try{ localStorage.setItem('gfi_lang',l); }catch(e){}
+    onScroll();
+  }
+
+  var btns=document.querySelectorAll('[data-lang-btn]');
+  for(var i=0;i<btns.length;i++){
+    btns[i].addEventListener('click',function(){
+      setLang(this.getAttribute('data-lang-btn'));
+    });
+  }
+
+  var init='en';
+  try{
+    var q=new URLSearchParams(location.search).get('lang');
+    var stored=localStorage.getItem('gfi_lang');
+    if(q&&HTML_LANG[q]) init=q;
+    else if(stored&&HTML_LANG[stored]) init=stored;
+  }catch(e){}
+  setLang(init);
+
+  document.addEventListener('click',function(ev){
+    var a=ev.target.closest&&ev.target.closest('a[href^="gl-"], a[href^="index.html"]');
+    if(!a) return;
+    var cur=document.documentElement.lang;
+    var code=cur==='zh-Hant'?'tw':cur==='zh-Hans'?'cn':cur;
+    var href=a.getAttribute('href');
+    if(href.indexOf('lang=')===-1 && href.indexOf('#')===-1){
+      a.setAttribute('href', href + (href.indexOf('?')>-1?'&':'?') + 'lang=' + code);
+    }
+  },false);
+})();
+</script>
+</body>
+</html>
