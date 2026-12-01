@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Anatomy of Institutional Anesthesia · GL Framework</title>
+<meta name="description" content="Why mainstream think tanks cannot produce real solutions: the problem parasitism, the betrayal of interests, and the deficit of arithmetic.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;600;700&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0a0c10;
+  --ink2: #111318;
+  --ink3: #1a1d23;
+  --paper: #f5f2ec;
+  --accent: #c84b2f;
+  --accent2: #2d6a9f;
+  --green: #2a7a4b;
+  --amber: #c47d15;
+  --muted: #6b6860;
+  --rule: #2a2d33;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background:var(--ink); color:var(--paper);
+  font-family:'Outfit',sans-serif; min-height:100vh; overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body::before {
+  content:''; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-image:
+    linear-gradient(rgba(245,242,236,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245,242,236,.025) 1px, transparent 1px);
+  background-size:48px 48px;
+}
+.wrapper { position:relative; z-index:1; }
+
+/* language switching */
+.lang { display:none; }
+.lang.active { display:block; }
+.lang[data-lang="tw"] p, .lang[data-lang="tw"] li, .lang[data-lang="tw"] .card-p,
+.lang[data-lang="cn"] p, .lang[data-lang="cn"] li, .lang[data-lang="cn"] .card-p,
+.lang[data-lang="tw"] .art-title, .lang[data-lang="cn"] .art-title,
+.lang[data-lang="tw"] .card-t, .lang[data-lang="cn"] .card-t {
+  font-family:'Noto Serif TC','Outfit',serif;
+  letter-spacing:.01em;
+}
+.lang[data-lang="tw"] p, .lang[data-lang="cn"] p,
+.lang[data-lang="tw"] li, .lang[data-lang="cn"] li { line-height:2.0; }
+
+#progress { position:fixed; top:0; left:0; height:2px; width:0; background:var(--accent); z-index:200; transition:width .1s linear; }
+
+nav {
+  display:flex; align-items:center; justify-content:space-between; gap:18px;
+  padding:18px clamp(20px,5vw,60px);
+  border-bottom:1px solid var(--rule);
+  position:sticky; top:0; z-index:100;
+  background:rgba(10,12,16,.95); backdrop-filter:blur(12px);
+}
+.nav-brand { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); text-decoration:none; transition:opacity .2s; white-space:nowrap; }
+.nav-brand:hover { opacity:.7; }
+.nav-right { display:flex; align-items:center; gap:26px; }
+.nav-links { display:flex; gap:20px; }
+.nav-links a { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); text-decoration:none; transition:color .2s; white-space:nowrap; }
+.nav-links a:hover, .nav-links a.on { color:var(--paper); }
+.lang-switch { display:flex; gap:3px; border:1px solid var(--rule); border-radius:3px; overflow:hidden; }
+.lang-switch button {
+  background:transparent; border:none; cursor:pointer;
+  font-family:'DM Mono',monospace; font-size:9.5px; letter-spacing:.06em;
+  color:var(--muted); padding:6px 9px; transition:all .18s;
+}
+.lang-switch button:hover { color:var(--paper); background:rgba(245,242,236,.05); }
+.lang-switch button.on { background:var(--accent); color:var(--paper); }
+
+/* hero */
+.hero { padding:clamp(56px,8vw,110px) clamp(20px,5vw,60px) clamp(36px,5vw,64px); max-width:840px; margin:0 auto; }
+.hero-eyebrow { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.26em; text-transform:uppercase; color:var(--accent); margin-bottom:24px; display:flex; align-items:center; gap:12px; }
+.hero-eyebrow::before { content:''; width:28px; height:1px; background:var(--accent); }
+h1 { font-family:'DM Serif Display',serif; font-size:clamp(28px,4.4vw,48px); line-height:1.12; letter-spacing:-.015em; font-weight:400; margin-bottom:18px; }
+.hero-sub { font-family:'DM Serif Display',serif; font-style:italic; font-size:clamp(16px,2.1vw,22px); color:var(--accent); margin-bottom:26px; }
+.hero-meta { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); padding-top:22px; border-top:1px solid var(--rule); display:flex; gap:16px; flex-wrap:wrap; }
+.hero-meta span { color:var(--paper); }
+
+/* layout */
+.page { max-width:840px; margin:0 auto; padding:0 clamp(20px,5vw,60px) 60px; }
+section { padding:clamp(34px,5vw,54px) 0; border-top:1px solid var(--rule); }
+section:first-of-type { border-top:none; }
+
+.part-head { margin-bottom:30px; }
+.part-label { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.26em; text-transform:uppercase; color:var(--accent); margin-bottom:10px; }
+.part-title { font-family:'DM Serif Display',serif; font-size:clamp(20px,2.8vw,29px); line-height:1.22; font-weight:400; }
+.lang[data-lang="tw"] .part-title, .lang[data-lang="cn"] .part-title { font-family:'Noto Serif TC',serif; letter-spacing:.02em; }
+
+.art { margin-bottom:42px; }
+.art:last-child { margin-bottom:0; }
+.art-h { display:flex; gap:14px; align-items:baseline; margin-bottom:16px; }
+.art-num { font-family:'DM Mono',monospace; font-size:11px; color:var(--accent); letter-spacing:.1em; flex-shrink:0; padding-top:3px; }
+.art-title { font-size:clamp(16px,1.9vw,18.5px); font-weight:600; line-height:1.4; letter-spacing:-.005em; }
+
+p { font-size:16px; line-height:1.85; color:#d8d4cc; margin-bottom:16px; }
+p:last-child { margin-bottom:0; }
+p strong { color:var(--paper); font-weight:600; }
+
+ul.plain { list-style:none; margin:18px 0; }
+ul.plain li { position:relative; padding-left:20px; font-size:15.5px; line-height:1.8; color:#d8d4cc; margin-bottom:10px; }
+ul.plain li::before { content:''; position:absolute; left:0; top:.75em; width:7px; height:1px; background:var(--accent); }
+ol.steps { list-style:none; counter-reset:s; margin:18px 0; }
+ol.steps li { counter-increment:s; position:relative; padding-left:34px; font-size:15.5px; line-height:1.8; color:#d8d4cc; margin-bottom:12px; }
+ol.steps li::before { content:counter(s); position:absolute; left:0; top:2px; font-family:'DM Mono',monospace; font-size:10px; color:var(--accent); border:1px solid rgba(200,75,47,.35); border-radius:50%; width:21px; height:21px; display:flex; align-items:center; justify-content:center; }
+
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:22px 0; }
+.grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:22px 0; }
+.card { padding:20px 18px; background:var(--ink2); border:1px solid var(--rule); border-radius:4px; }
+.card-h { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-bottom:10px; }
+.card-t { font-size:14.5px; font-weight:600; margin-bottom:8px; line-height:1.45; }
+.card-p { font-size:13.5px; line-height:1.7; color:var(--muted); margin:0; }
+
+.bigfact { margin:26px 0 22px; padding:28px 24px; background:rgba(200,75,47,.06); border:1px solid rgba(200,75,47,.22); border-left:3px solid var(--accent); border-radius:0 4px 4px 0; }
+.bigfact-num { font-family:'DM Serif Display',serif; font-size:clamp(24px,4vw,38px); color:var(--paper); line-height:1.15; margin-bottom:8px; }
+.bigfact-num .c { color:var(--accent); }
+.bigfact-label { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); }
+
+.formula { font-family:'DM Mono',monospace; font-size:clamp(15px,2.2vw,19px); padding:18px 22px; margin:22px 0; border-left:3px solid var(--accent); background:rgba(200,75,47,.06); border-radius:0 4px 4px 0; letter-spacing:.04em; }
+.formula .num { color:var(--green); }
+.formula .den { color:var(--accent); }
+
+.flow { display:flex; align-items:stretch; gap:8px; flex-wrap:wrap; margin:24px 0; }
+.flow-n { flex:1; min-width:104px; padding:14px 10px; background:var(--ink2); border:1px solid var(--rule); border-radius:4px; text-align:center; }
+.flow-n.miss { border:1px dashed var(--accent); background:rgba(200,75,47,.07); }
+.flow-t { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); line-height:1.5; }
+.flow-n.miss .flow-t { color:var(--accent); }
+.flow-a { display:flex; align-items:center; color:var(--rule); font-size:14px; }
+
+.pull { margin:28px 0; padding:24px 26px; background:var(--ink2); border:1px solid var(--rule); border-left:3px solid var(--accent); border-radius:0 4px 4px 0; }
+.pull-q { font-family:'DM Serif Display',serif; font-size:clamp(17px,2.4vw,23px); line-height:1.5; color:var(--paper); margin-bottom:12px; }
+.lang[data-lang="tw"] .pull-q, .lang[data-lang="cn"] .pull-q { font-family:'Noto Serif TC',serif; line-height:1.7; }
+.pull-s { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
+
+.stance { margin:26px 0; padding:26px 22px; background:linear-gradient(160deg,#12161d,#0b0e13); border:1px solid rgba(200,75,47,.28); border-radius:6px; }
+.stance-line { font-family:'DM Mono',monospace; font-size:clamp(12px,1.9vw,15px); letter-spacing:.14em; text-transform:uppercase; color:var(--paper); line-height:2.1; }
+.stance-line b { color:var(--accent); font-weight:500; }
+
+.tbl { width:100%; border-collapse:collapse; margin:22px 0; font-size:14px; }
+.tbl th { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); text-align:left; padding:9px 12px; border-bottom:1px solid var(--rule); background:rgba(245,242,236,.03); }
+.tbl td { padding:10px 12px; border-bottom:1px solid rgba(245,242,236,.06); color:#d8d4cc; line-height:1.65; vertical-align:top; }
+.tbl td:first-child { color:var(--paper); font-weight:600; white-space:nowrap; }
+.tbl tr:last-child td { border-bottom:none; }
+
+.toc-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:22px 0; }
+.toc-item { display:block; padding:16px 18px; background:var(--ink2); border:1px solid var(--rule); border-radius:4px; text-decoration:none; transition:all .2s; }
+.toc-item:hover { background:var(--ink3); border-color:rgba(200,75,47,.4); transform:translateX(3px); }
+.toc-p { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); margin-bottom:6px; }
+.toc-t { font-size:14px; font-weight:600; color:var(--paper); line-height:1.4; margin-bottom:4px; }
+.toc-r { font-family:'DM Mono',monospace; font-size:9px; color:var(--muted); }
+
+footer { padding:30px clamp(20px,5vw,60px) 50px; border-top:1px solid var(--rule); max-width:840px; margin:0 auto; }
+.foot-cta { display:flex; gap:12px; margin-bottom:26px; flex-wrap:wrap; }
+.btn-p { background:var(--accent); color:var(--paper); padding:11px 22px; border-radius:3px; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; font-family:'DM Mono',monospace; text-decoration:none; transition:all .2s; }
+.btn-p:hover { background:#a83a20; transform:translateY(-1px); }
+.btn-g { background:transparent; color:var(--paper); padding:11px 22px; border-radius:3px; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; font-family:'DM Mono',monospace; border:1px solid rgba(245,242,236,.2); text-decoration:none; transition:all .2s; }
+.btn-g:hover { border-color:var(--paper); }
+.foot-brand { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+
+@media(max-width:640px) {
+  .grid2, .grid3, .toc-grid { grid-template-columns:1fr; }
+  .nav-links { display:none; }
+  .nav-right { gap:0; }
+  .flow { flex-direction:column; }
+  .flow-a { justify-content:center; transform:rotate(90deg); }
+  .hero-meta { flex-direction:column; gap:6px; }
+  .lang-switch button { padding:6px 7px; font-size:9px; }
+}
+
+/* ledger-layer extras */
+.stat-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:24px 0; }
+.stat { padding:18px 16px; background:var(--ink2); border:1px solid var(--rule); border-radius:4px; }
+.stat-n { font-family:'DM Serif Display',serif; font-size:clamp(20px,3vw,27px); color:var(--accent); line-height:1.15; margin-bottom:6px; }
+.stat-l { font-family:'DM Mono',monospace; font-size:8.5px; letter-spacing:.13em; text-transform:uppercase; color:var(--muted); line-height:1.6; }
+.compare { display:grid; grid-template-columns:1fr 1fr; gap:0; margin:24px 0; border:1px solid var(--rule); border-radius:4px; overflow:hidden; }
+.compare-col { padding:22px 20px; }
+.compare-col:first-child { border-right:1px solid var(--rule); background:rgba(200,75,47,.05); }
+.compare-col:last-child { background:rgba(45,106,159,.06); }
+.compare-h { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.16em; text-transform:uppercase; margin-bottom:10px; }
+.compare-col:first-child .compare-h { color:var(--accent); }
+.compare-col:last-child .compare-h { color:var(--accent2); }
+.compare-t { font-size:15px; font-weight:600; color:var(--paper); margin-bottom:8px; line-height:1.45; }
+.compare-p { font-size:13.5px; color:var(--muted); line-height:1.7; margin:0; }
+.test { margin:26px 0; padding:24px 22px; border:1px solid rgba(200,75,47,.3); border-radius:4px; background:rgba(200,75,47,.04); }
+.test-q { font-family:'DM Serif Display',serif; font-size:clamp(16px,2.3vw,21px); line-height:1.55; color:var(--paper); margin-bottom:14px; }
+.lang[data-lang="tw"] .test-q, .lang[data-lang="cn"] .test-q { font-family:'Noto Serif TC',serif; line-height:1.75; }
+.lang[data-lang="tw"] .stat-l, .lang[data-lang="cn"] .stat-l { letter-spacing:.04em; }
+.lang[data-lang="tw"] .compare-h, .lang[data-lang="cn"] .compare-h { letter-spacing:.06em; }
+.test-p { font-size:14px; color:#c9c5bd; line-height:1.8; margin:0; }
+.chain { margin:22px 0; }
+.chain-row { display:flex; gap:14px; padding:14px 0; border-bottom:1px solid rgba(245,242,236,.07); }
+.chain-row:last-child { border-bottom:none; }
+.chain-i { font-family:'DM Mono',monospace; font-size:10px; color:var(--accent); padding-top:3px; flex-shrink:0; width:22px; }
+.chain-b { flex:1; }
+.chain-t { font-size:15px; font-weight:600; color:var(--paper); margin-bottom:5px; }
+.chain-d { font-size:14px; color:#b8b4ac; line-height:1.75; }
+@media(max-width:640px) { .stat-grid, .compare { grid-template-columns:1fr; } .compare-col:first-child { border-right:none; border-bottom:1px solid var(--rule); }
+  .hero-meta { flex-direction:row; flex-wrap:nowrap; gap:7px; letter-spacing:.05em; font-size:9px; }
+  .stat-l { letter-spacing:.09em; } }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div class="wrapper">
+
+<nav>
+  <a href="index.html" class="nav-brand">← GFI Flow Intelligence</a>
+  <div class="nav-right">
+    <div class="nav-links">
+      <a href="gl-framework-origin.html" data-nav="origin">Origin</a>
+      <a href="gl-ledger-layer.html" data-nav="ledger">Ledger Layer</a>
+      <a href="think-tank-anesthesia.html" class="on" data-nav="thinktank">Think Tanks</a>
+      <a href="gl-demo.html" data-nav="demo">Demo</a>
+    </div>
+    <div class="lang-switch">
+      <button data-lang-btn="en" class="on">EN</button>
+      <button data-lang-btn="tw">繁</button>
+      <button data-lang-btn="cn">簡</button>
+      <button data-lang-btn="es">ES</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════ ENGLISH ══════════ -->
+<div class="lang lang-en active" data-lang="en">
+<div class="hero">
+  <div class="hero-eyebrow">GL Framework · Structural Critique</div>
+  <h1>The Anatomy of Institutional Anesthesia</h1>
+  <div class="hero-sub">Why think tanks cannot produce real solutions</div>
+  <div class="hero-meta"><span>Ping Xu</span> · GFI Flow Intelligence · <span>2026</span></div>
+</div>
+<div class="page">
+
+<section>
+  <p>If you want to understand why the West is collapsing while its elites still claim moral and intellectual superiority, do not look at their speeches. Look at the reports from Brookings, RAND, and the World Economic Forum. You will find highly educated people producing extremely expensive, sophisticated nonsense.</p>
+  <p>The fundamental truth is simple: <strong>Mainstream think tanks are structurally incapable of proposing useful solutions.</strong> Their survival model depends on the existence of the problem, not its resolution.</p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">1</div><div class="part-title">The Structural Deadlock</div></div>
+  <p><strong>1. The Parasitism of the Problem:</strong> A truly useful solution eliminates the problem. But if a think tank actually solved the debt crisis or financial inequality, they would have no reason to ask their donors for funding next year. Their business model is: manufacture anxiety → provide painkillers → let the disease persist → ask for more money.</p>
+  <p><strong>2. The Betrayal of Interests:</strong> Real solutions require wealth redistribution (e.g., a 70% land value capture). But their funding comes from Wall Street and transnational capital. They are structurally forbidden from proposing anything that harms their donors.</p>
+  <p><strong>3. The Deficit of Arithmetic:</strong> Most think tank experts are lawyers or political scientists. They are excellent at describing phenomena using complex jargon ("inclusive growth"), but they do not understand accounting, code, or mathematical models. They cannot even diagnose the accounting black boxes of the Big Four, let alone cure them.</p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">2</div><div class="part-title">Deconstructing the Big Three</div></div>
+  <p><strong>Brookings Institution (The PR Firm):</strong> Their methodology uses "Cost Transfer Exemption." They treat existing property rights and rent distribution as fixed constants. Their models exclude offshore tax evasion and the privatization of public land rent. They provide intellectual cover for rent extraction.</p>
+  <p><strong>RAND Corporation (The War Fortune Tellers):</strong> Their methodology is trapped in "Zero-Sum Geopolitical Determinism." They calculate war with China down to the last missile, but they have no parameter for the collapsing social contract or decaying infrastructure of the US itself. They are blind to internal fiscal bankruptcy.</p>
+  <p><strong>World Economic Forum (The Davos Cult):</strong> Their methodology uses "Stochastic Optimization for Elite Asset Preservation." They dress up cost transfer as environmental salvation, telling the masses to "own nothing" while mathematically optimizing asset accumulation for the top 0.1%.</p>
+  <div class="pull"><div class="pull-q">These think tanks are not useless; they are highly efficient machines producing "compliant nonsense." They exist to protect the status quo, not to solve the mathematical crises destroying our world.</div></div>
+</section>
+
+<section>
+  <p>This is why the real solution must come from an outsider. The GL Framework and the open-sourced <strong>Open Audit Core</strong> do not rely on donor funding. They are built on pure arithmetic—the only force capable of penetrating the black boxes of the Big Four and the illusions of the old system. The era of elites selling empty rhetoric is over. The new paradigm requires mathematics, not anesthesia.</p>
+</section>
+
+</div>
+<footer>
+  <div class="foot-cta">
+    <a class="btn-p" href="gl-ledger-layer.html">Why the Ledger Comes First →</a>
+    <a class="btn-g" href="gl-framework-origin.html">Read the Origin Document</a>
+  </div>
+  <div class="foot-brand"><span>Ping Xu · Creator of the Governance Legitimacy Framework</span><span>GFI Flow Intelligence · gfiintel.com</span></div>
+</footer>
+</div>
+
+<!-- ══════════ 繁體中文 ══════════ -->
+<div class="lang lang-tw" data-lang="tw">
+<div class="hero">
+  <div class="hero-eyebrow">GL 框架 · 結構性批判</div>
+  <h1>機構麻醉劑的解剖學</h1>
+  <div class="hero-sub">為何智庫產不出真解方</div>
+  <div class="hero-meta"><span>徐萍</span> · GFI Flow Intelligence · <span>2026</span></div>
+</div>
+<div class="page">
+
+<section>
+  <p>如果你想明白，為什麼西方正在衰落，而它的精英們卻依然自詡道德與智力的優越，不要去聽他們的演講，去讀一讀布魯金斯學會、蘭德公司與世界經濟論壇的報告。你會看到一群受過高等教育的人，正在生產極度昂貴、極度精緻的廢話。</p>
+  <p>最根本的真相很簡單：<strong>主流智庫在結構上就不可能提出有用的方案。</strong> 他們的生存模式依賴於「問題的存在」，而不是「問題的解決」。</p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">1</div><div class="part-title">結構性死結</div></div>
+  <p><strong>1. 問題的寄生蟲：</strong>一個真正有用的方案，是能徹底解決問題的。但如果一個智庫真的把債務危機或金融不平等解決了，他們明年還怎麼向金主申請經費？他們的商業模式是：製造焦慮 ➡️ 提供止痛藥 ➡️ 讓問題繼續存在 ➡️ 繼續要錢。</p>
+  <p><strong>2. 利益的背叛：</strong>真正有用的方案，必然觸及財富重分配（比如 70% 的土地增值稅）。但智庫的錢是華爾街與跨國資本給的。他們在結構上被禁止提出任何損害金主利益的建議。</p>
+  <p><strong>3. 算術的殘缺：</strong>多數智庫專家是律師或政治學家。他們極度擅長用複雜的術語描述現象（如「包容性增長」），但他們不懂會計、代碼與數學模型。他們連四大的會計黑箱都診斷不出來，怎麼可能治得好病？</p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">2</div><div class="part-title">解構三大智庫</div></div>
+  <p><strong>布魯金斯學會（高級公關部）：</strong>他們的方法論是「成本轉移豁免」。他們把現有的產權與租值分配當成固定常數。他們的模型裡沒有離岸避稅，沒有公共地租被私有化。他們是在為租值掠奪提供學術背書。</p>
+  <p><strong>蘭德公司（戰爭算命先生）：</strong>他們的方法論困在「零和的地緣決定論」裡。他們可以把對華戰爭推演到最後一顆飛彈，卻沒有參數去計算美國自身崩潰的社會契約與基建。他們對內部的財政破產結構性失明。</p>
+  <p><strong>世界經濟論壇（達沃斯邪教）：</strong>他們的方法論是「為了保護精英資產的隨機優化」。他們把「成本轉移」包裝成「拯救環境」，叫底層老百姓「一無所有」，同時在數學上優化頂層 0.1% 對全球資產的囤積。</p>
+  <div class="pull"><div class="pull-q">這些智庫不是沒用，它們是生產「合規廢話」的高效機器。它們存在的目的，是為了保護舊現狀，而不是為了解決正在摧毀這個世界的數學危機。</div></div>
+</section>
+
+<section>
+  <p>這就是為什麼真正的解方必然來自「局外人」。GL 框架與開源的 <strong>Open Audit Core</strong>，不依賴任何金主的資助，它建立在純粹的算術之上——這是唯一能穿透四大黑箱與舊系統幻覺的力量。精英們販賣空話的時代結束了。新的範式需要的是數學，不是麻醉劑。</p>
+</section>
+
+</div>
+<footer>
+  <div class="foot-cta">
+    <a class="btn-p" href="gl-ledger-layer.html?lang=tw">為什麼帳本要排在最前面 →</a>
+    <a class="btn-g" href="gl-framework-origin.html?lang=tw">讀起源文件</a>
+  </div>
+  <div class="foot-brand"><span>徐萍 · 治理正當性框架創建者</span><span>GFI Flow Intelligence · gfiintel.com</span></div>
+</footer>
+</div>
+
+<!-- ══════════ 简体中文 ══════════ -->
+<div class="lang lang-cn" data-lang="cn">
+<div class="hero">
+  <div class="hero-eyebrow">GL 框架 · 结构性批判</div>
+  <h1>机构麻醉剂的解剖学</h1>
+  <div class="hero-sub">为何智库产不出真解方</div>
+  <div class="hero-meta"><span>徐萍</span> · GFI Flow Intelligence · <span>2026</span></div>
+</div>
+<div class="page">
+
+<section>
+  <p>如果你想明白，为什么西方正在衰落，而它的精英们却依然自诩道德与智力的优越，不要去听他们的演讲，去读一读布鲁金斯学会、兰德公司与世界经济论坛的报告。你会看到一群受过高等教育的人，正在生产极度昂贵、极度精致的废话。</p>
+  <p>最根本的真相很简单：<strong>主流智库在结构上就不可能提出有用的方案。</strong> 他们的生存模式依赖于“问题的存在”，而不是“问题的解决”。</p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">1</div><div class="part-title">结构性死结</div></div>
+  <p><strong>1. 问题的寄生虫：</strong>一个真正有用的方案，是能彻底解决问题的。但如果一个智库真的把债务危机或金融不平等解决了，他们明年还怎么向金主申请经费？他们的商业模式是：制造焦虑 ➡️ 提供止痛药 ➡️ 让问题继续存在 ➡️ 继续要钱。</p>
+  <p><strong>2. 利益的背叛：</strong>真正有用的方案，必然触及财富重分配（比如 70% 的土地增值税）。但智库的钱是华尔街与跨国资本给的。他们在结构上被禁止提出任何损害金主利益的建议。</p>
+  <p><strong>3. 算术的残缺：</strong>多数智库专家是律师或政治学家。他们极度擅长用复杂的术语描述现象（如“包容性增长”），但他们不懂会计、代码与数学模型。他们连四大的会计黑箱都诊断不出来，怎么可能治得好病？</p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">2</div><div class="part-title">解构三大智库</div></div>
+  <p><strong>布鲁金斯学会（高级公关部）：</strong>他们的方法论是“成本转移豁免”。他们把现有的产权与租值分配当成固定常数。他们的模型里没有离岸避税，没有公共地租被私有化。他们是在为租值掠夺提供学术背书。</p>
+  <p><strong>兰德公司（战争算命先生）：</strong>他们的方法论困在“零和的地缘决定论”里。他们可以把对华战争推演到最后一颗导弹，却没有参数去计算美国自身崩溃的社会契约与基建。他们对内部的财政破产结构性失明。</p>
+  <p><strong>世界经济论坛（达沃斯邪教）：</strong>他们的方法论是“为了保护精英资产的随机优化”。他们把“成本转移”包装成“拯救环境”，叫底层老百姓“一无所有”，同时在数学上优化顶层 0.1% 对全球资产的囤积。</p>
+  <div class="pull"><div class="pull-q">这些智库不是没用，它们是生产“合规废话”的高效机器。它们存在的目的，是为了保护旧现状，而不是为了解决正在摧毁这个世界的数学危机。</div></div>
+</section>
+
+<section>
+  <p>这就是为什么真正的解方必然来自“局外人”。GL 框架与开源的 <strong>Open Audit Core</strong>，不依赖任何金主的资助，它建立在纯粹的算术之上——这是唯一能穿透四大黑箱与旧系统幻觉的力量。精英们贩卖空话的时代结束了。新的范式需要的是数学，不是麻醉剂。</p>
+</section>
+
+</div>
+<footer>
+  <div class="foot-cta">
+    <a class="btn-p" href="gl-ledger-layer.html?lang=cn">为什么账本要排在最前面 →</a>
+    <a class="btn-g" href="gl-framework-origin.html?lang=cn">读起源文件</a>
+  </div>
+  <div class="foot-brand"><span>徐萍 · 治理正当性框架创建者</span><span>GFI Flow Intelligence · gfiintel.com</span></div>
+</footer>
+</div>
+
+<!-- ══════════ ESPAÑOL ══════════ -->
+<div class="lang lang-es" data-lang="es">
+<div class="hero">
+  <div class="hero-eyebrow">Marco GL · Crítica Estructural</div>
+  <h1>La anatomía de la anestesia institucional</h1>
+  <div class="hero-sub">Por qué los think tanks no pueden producir soluciones reales</div>
+  <div class="hero-meta"><span>Ping Xu</span> · GFI Flow Intelligence · <span>2026</span></div>
+</div>
+<div class="page">
+
+<section>
+  <p>Si quieres entender por qué Occidente se está derrumbando mientras sus élites siguen afirmando su superioridad moral e intelectual, no mires sus discursos. Mira los informes de Brookings, RAND y el Foro Económico Mundial. Encontrarás a personas altamente educadas produciendo tonterías extremadamente caras y sofisticadas.</p>
+  <p>La verdad fundamental es simple: <strong>Los think tanks dominantes son estructuralmente incapaces de proponer soluciones útiles.</strong> Su modelo de supervivencia depende de la existencia del problema, no de su resolución.</p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">1</div><div class="part-title">El bloqueo estructural</div></div>
+  <p><strong>1. El parasitismo del problema:</strong> Una solución verdaderamente útil elimina el problema. Pero si un think tank realmente resolviera la crisis de la deuda o la desigualdad financiera, no tendrían razón para pedir fondos a sus donantes el próximo año. Su modelo de negocio es: fabricar ansiedad → proporcionar analgésicos → dejar que la enfermedad persista → pedir más dinero.</p>
+  <p><strong>2. La traición de los intereses:</strong> Las soluciones reales requieren la redistribución de la riqueza (por ejemplo, una captura del 70% del valor del suelo). Pero su financiación proviene de Wall Street y el capital transnacional. Estructuralmente se les prohíbe proponer cualquier cosa que dañe a sus donantes.</p>
+  <p><strong>3. El déficit de aritmética:</strong> La mayoría de los expertos de los think tanks son abogados o politólogos. Son excelentes describiendo fenómenos usando jerga compleja ("crecimiento inclusivo"), pero no entienden de contabilidad, código o modelos matemáticos. Ni siquiera pueden diagnosticar las cajas negras contables de las Cuatro Grandes, y mucho menos curarlas.</p>
+</section>
+
+<section>
+  <div class="part-head"><div class="part-label">2</div><div class="part-title">Deconstruyendo a los Tres Grandes</div></div>
+  <p><strong>Brookings Institution (La agencia de relaciones públicas):</strong> Su metodología utiliza la "Exención de Transferencia de Costos". Tratan los derechos de propiedad existentes y la distribución de la renta como constantes fijas. Sus modelos excluyen la evasión fiscal extraterritorial y la privatización de la renta del suelo público. Proporcionan cobertura intelectual para la extracción de renta.</p>
+  <p><strong>RAND Corporation (Los adivinos de la guerra):</strong> Su metodología está atrapada en el "Determinismo Geopolítico de Suma Cero". Calculan la guerra con China hasta el último misil, pero no tienen parámetros para el colapso del contrato social o la infraestructura en decadencia de los propios EE. UU. Son ciegos a la bancarrota fiscal interna.</p>
+  <p><strong>Foro Económico Mundial (El culto de Davos):</strong> Su metodología utiliza la "Optimización Estocástica para la Preservación de Activos de las Élites". Disfrazan la transferencia de costos como salvación medioambiental, diciéndole a las masas que "no posean nada" mientras optimizan matemáticamente la acumulación de activos para el 0,1% superior.</p>
+  <div class="pull"><div class="pull-q">Estos think tanks no son inútiles; son máquinas altamente eficientes que producen "tonterías conformistas". Existen para proteger el statu quo, no para resolver las crisis matemáticas que destruyen nuestro mundo.</div></div>
+</section>
+
+<section>
+  <p>Es por esto que la verdadera solución debe venir de un outsider. El Marco GL y el <strong>Open Audit Core</strong> de código abierto no dependen de la financiación de donantes. Se basan en la aritmética pura, la única fuerza capaz de penetrar las cajas negras de las Cuatro Grandes y las ilusiones del viejo sistema. La era de las élites vendiendo retórica vacía ha terminado. El nuevo paradigma requiere matemáticas, no anestesia.</p>
+</section>
+
+</div>
+<footer>
+  <div class="foot-cta">
+    <a class="btn-p" href="gl-ledger-layer.html?lang=es">Por qué el libro va primero →</a>
+    <a class="btn-g" href="gl-framework-origin.html?lang=es">Leer el Documento de Origen</a>
+  </div>
+  <div class="foot-brand"><span>Ping Xu · Creadora del Marco de Legitimidad de la Gobernanza</span><span>GFI Flow Intelligence · gfiintel.com</span></div>
+</footer>
+</div>
+
+</div>
+
+<script>
+(function(){
+  var bar=document.getElementById('progress');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max*100):0)+'%';
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+
+  var NAV={
+    en:{origin:'Origin',ledger:'Ledger Layer',thinktank:'Think Tanks',demo:'Demo'},
+    tw:{origin:'起源',ledger:'帳本層',thinktank:'智庫麻醉',demo:'演示'},
+    cn:{origin:'起源',ledger:'账本层',thinktank:'智库麻醉',demo:'演示'},
+    es:{origin:'Origen',ledger:'Capa del Libro',thinktank:'Think Tanks',demo:'Demo'}
+  };
+  var HTML_LANG={en:'en',tw:'zh-Hant',cn:'zh-Hans',es:'es'};
+
+  function setLang(l){
+    if(!HTML_LANG[l]) l='en';
+    var blocks=document.querySelectorAll('.lang');
+    for(var i=0;i<blocks.length;i++){
+      blocks[i].classList.toggle('active', blocks[i].getAttribute('data-lang')===l);
+    }
+    var btns=document.querySelectorAll('[data-lang-btn]');
+    for(var j=0;j<btns.length;j++){
+      btns[j].classList.toggle('on', btns[j].getAttribute('data-lang-btn')===l);
+    }
+    var nav=NAV[l]||NAV.en;
+    var links=document.querySelectorAll('[data-nav]');
+    for(var k=0;k<links.length;k++){
+      var key=links[k].getAttribute('data-nav');
+      if(nav[key]) links[k].textContent=nav[key];
+    }
+    document.documentElement.lang=HTML_LANG[l];
+    try{ localStorage.setItem('gfi_lang',l); }catch(e){}
+    onScroll();
+  }
+
+  var btns=document.querySelectorAll('[data-lang-btn]');
+  for(var i=0;i<btns.length;i++){
+    btns[i].addEventListener('click',function(){
+      setLang(this.getAttribute('data-lang-btn'));
+    });
+  }
+
+  var init='en';
+  try{
+    var q=new URLSearchParams(location.search).get('lang');
+    var stored=localStorage.getItem('gfi_lang');
+    if(q&&HTML_LANG[q]) init=q;
+    else if(stored&&HTML_LANG[stored]) init=stored;
+  }catch(e){}
+  setLang(init);
+
+  document.addEventListener('click',function(ev){
+    var a=ev.target.closest&&ev.target.closest('a[href^="gl-"], a[href^="think-tank"], a[href^="index.html"]');
+    if(!a) return;
+    var cur=document.documentElement.lang;
+    var code=cur==='zh-Hant'?'tw':cur==='zh-Hans'?'cn':cur;
+    var href=a.getAttribute('href');
+    if(href.indexOf('lang=')===-1 && href.indexOf('#')===-1){
+      a.setAttribute('href', href + (href.indexOf('?')>-1?'&':'?') + 'lang=' + code);
+    }
+  },false);
+})();
+</script>
+</body>
+</html>
