@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G20 Miami 2026 · The Desk · GL Framework</title>
+<meta name="description" content="One table, four instruments for the G20 in Miami: the room's real agenda, fifteen questions about your own books, three objections rehearsed, and the ledger layer underneath.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;600;700&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0a0c10;
+  --ink2: #111318;
+  --ink3: #1a1d23;
+  --paper: #f5f2ec;
+  --accent: #c84b2f;
+  --accent2: #2d6a9f;
+  --green: #2a7a4b;
+  --amber: #c47d15;
+  --muted: #6b6860;
+  --rule: #2a2d33;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { background:var(--ink); color:var(--paper); font-family:'Outfit',sans-serif; min-height:100vh; overflow-x:hidden; -webkit-font-smoothing:antialiased; }
+body::before { content:''; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-image:linear-gradient(rgba(245,242,236,.025) 1px, transparent 1px),linear-gradient(90deg, rgba(245,242,236,.025) 1px, transparent 1px);
+  background-size:48px 48px; }
+.wrapper { position:relative; z-index:1; }
+
+.lang { display:none; }
+.lang.active { display:block; }
+.lang[data-lang="tw"] p, .lang[data-lang="cn"] p, .lang[data-lang="tw"] li, .lang[data-lang="cn"] li { font-family:'Noto Serif TC','Outfit',serif; letter-spacing:.01em; line-height:2.0; }
+.lang[data-lang="tw"] .mod-t, .lang[data-lang="cn"] .mod-t,
+.lang[data-lang="tw"] .mod-p, .lang[data-lang="cn"] .mod-p,
+.lang[data-lang="tw"] .part-title, .lang[data-lang="cn"] .part-title,
+.lang[data-lang="tw"] .carry-t, .lang[data-lang="cn"] .carry-t { font-family:'Noto Serif TC','Outfit',serif; }
+
+#progress { position:fixed; top:0; left:0; height:2px; width:0; background:var(--accent); z-index:200; transition:width .1s linear; }
+
+nav { display:flex; align-items:center; justify-content:space-between; gap:18px; padding:18px clamp(20px,5vw,60px); border-bottom:1px solid var(--rule); position:sticky; top:0; z-index:100; background:rgba(10,12,16,.95); backdrop-filter:blur(12px); }
+.nav-brand { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); text-decoration:none; transition:opacity .2s; white-space:nowrap; }
+.nav-brand:hover { opacity:.7; }
+.nav-right { display:flex; align-items:center; gap:26px; }
+.nav-links { display:flex; gap:20px; }
+.nav-links a { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); text-decoration:none; transition:color .2s; white-space:nowrap; }
+.nav-links a:hover, .nav-links a.on { color:var(--paper); }
+.lang-switch { display:flex; gap:3px; border:1px solid var(--rule); border-radius:3px; overflow:hidden; }
+.lang-switch button { background:transparent; border:none; cursor:pointer; font-family:'DM Mono',monospace; font-size:9.5px; letter-spacing:.06em; color:var(--muted); padding:6px 9px; transition:all .18s; }
+.lang-switch button:hover { color:var(--paper); background:rgba(245,242,236,.05); }
+.lang-switch button.on { background:var(--accent); color:var(--paper); }
+
+.hero { padding:clamp(48px,7vw,92px) clamp(20px,5vw,60px) clamp(30px,4vw,50px); max-width:880px; margin:0 auto; }
+.hero-eyebrow { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.26em; text-transform:uppercase; color:var(--accent); margin-bottom:22px; display:flex; align-items:center; gap:12px; }
+.hero-eyebrow::before { content:''; width:28px; height:1px; background:var(--accent); }
+h1 { font-family:'DM Serif Display',serif; font-size:clamp(30px,4.8vw,52px); line-height:1.1; letter-spacing:-.015em; font-weight:400; margin-bottom:16px; }
+.hero-sub { font-family:'DM Serif Display',serif; font-style:italic; font-size:clamp(16px,2.1vw,21px); color:var(--accent); margin-bottom:26px; line-height:1.5; }
+.lang[data-lang="tw"] h1, .lang[data-lang="cn"] h1 { font-family:'Noto Serif TC',serif; letter-spacing:.02em; }
+.lang[data-lang="tw"] .hero-sub, .lang[data-lang="cn"] .hero-sub { font-family:'Noto Serif TC',serif; font-style:normal; line-height:1.75; }
+.hero-meta { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); padding-top:20px; border-top:1px solid var(--rule); display:flex; gap:16px; flex-wrap:wrap; }
+.hero-meta span { color:var(--paper); }
+
+.page { max-width:880px; margin:0 auto; padding:0 clamp(20px,5vw,60px) 60px; }
+section { padding:clamp(30px,4.5vw,48px) 0; border-top:1px solid var(--rule); }
+section:first-of-type { border-top:none; }
+.part-head { margin-bottom:26px; }
+.part-label { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.26em; text-transform:uppercase; color:var(--accent); margin-bottom:10px; }
+.part-title { font-family:'DM Serif Display',serif; font-size:clamp(20px,2.8vw,28px); line-height:1.22; font-weight:400; }
+p { font-size:16px; line-height:1.85; color:#d8d4cc; margin-bottom:16px; }
+p:last-child { margin-bottom:0; }
+p strong { color:var(--paper); font-weight:600; }
+
+.mods { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:4px 0; }
+.mod { display:block; padding:20px 18px; background:var(--ink2); border:1px solid var(--rule); border-radius:5px; text-decoration:none; transition:all .2s; }
+.mod:hover { background:var(--ink3); border-color:rgba(200,75,47,.45); transform:translateY(-2px); }
+.mod-top { display:flex; justify-content:space-between; align-items:baseline; gap:10px; margin-bottom:10px; }
+.mod-n { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); white-space:nowrap; }
+.mod-time { font-family:'DM Mono',monospace; font-size:8.5px; letter-spacing:.1em; color:var(--muted); white-space:nowrap; }
+.mod-t { font-size:15px; font-weight:600; color:var(--paper); line-height:1.42; margin-bottom:8px; }
+.mod-p { font-size:13.5px; line-height:1.7; color:#9b978f; margin:0; }
+.mod-go { margin-top:12px; font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent2); }
+
+ol.steps { list-style:none; counter-reset:s; margin:8px 0; }
+ol.steps li { counter-increment:s; position:relative; padding-left:36px; font-size:15.5px; line-height:1.8; color:#d8d4cc; margin-bottom:14px; }
+ol.steps li:last-child { margin-bottom:0; }
+ol.steps li::before { content:counter(s); position:absolute; left:0; top:2px; font-family:'DM Mono',monospace; font-size:10px; color:var(--accent); border:1px solid rgba(200,75,47,.35); border-radius:50%; width:22px; height:22px; display:flex; align-items:center; justify-content:center; }
+ol.steps li b { color:var(--paper); font-weight:600; display:block; margin-bottom:2px; }
+ol.steps li span { display:block; font-size:14.5px; color:#b8b4ac; line-height:1.8; }
+
+.carry { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:6px 0; }
+.carry-item { padding:16px 18px; background:var(--ink2); border-left:2px solid rgba(200,75,47,.5); border-radius:0 4px 4px 0; }
+.carry-t { font-size:14.5px; font-weight:600; color:var(--paper); margin-bottom:5px; }
+.carry-p { font-size:13.5px; line-height:1.7; color:#9b978f; margin:0; }
+
+.warn { margin:6px 0; padding:22px; border:1px solid rgba(200,75,47,.3); border-radius:5px; background:rgba(200,75,47,.04); }
+.warn ol { list-style:none; counter-reset:w; }
+.warn li { counter-increment:w; position:relative; padding-left:26px; font-size:14.5px; line-height:1.8; color:#d8d4cc; margin-bottom:12px; }
+.warn li:last-child { margin-bottom:0; }
+.warn li::before { content:'×'; position:absolute; left:4px; top:0; font-family:'DM Mono',monospace; font-size:11px; color:var(--accent); }
+.warn li b { color:var(--paper); }
+
+footer { padding:30px clamp(20px,5vw,60px) 50px; border-top:1px solid var(--rule); max-width:880px; margin:0 auto; }
+.foot-cta { display:flex; gap:12px; margin-bottom:26px; flex-wrap:wrap; }
+.btn-p { background:var(--accent); color:var(--paper); padding:11px 22px; border-radius:3px; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; font-family:'DM Mono',monospace; text-decoration:none; transition:all .2s; }
+.btn-p:hover { background:#a83a20; transform:translateY(-1px); }
+.btn-g { background:transparent; color:var(--paper); padding:11px 22px; border-radius:3px; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; font-family:'DM Mono',monospace; border:1px solid rgba(245,242,236,.2); text-decoration:none; transition:all .2s; }
+.btn-g:hover { border-color:var(--paper); }
+.foot-brand { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+
+.mat-list { margin:6px 0; border:1px solid var(--rule); border-radius:5px; overflow:hidden; background:var(--ink2); }
+.mat { display:block; padding:18px 20px; text-decoration:none; border-bottom:1px solid rgba(245,242,236,.07); transition:background .2s; }
+.mat:last-child { border-bottom:none; }
+.mat:hover { background:var(--ink3); }
+.mat-t { font-size:15px; font-weight:600; color:var(--paper); line-height:1.42; margin-bottom:6px; }
+.mat-p { font-size:13.5px; line-height:1.7; color:#9b978f; margin:0; }
+.mat-go { margin-top:10px; font-family:'DM Mono',monospace; font-size:8.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent2); }
+.lang[data-lang="tw"] .mat-t, .lang[data-lang="cn"] .mat-t { font-family:'Noto Serif TC',serif; }
+@media(max-width:1100px) { .nav-links { gap:12px; } .nav-links a { font-size:8.4px; letter-spacing:.08em; } .nav-right { gap:16px; } .nav-brand { font-size:10.5px; } }
+@media(max-width:880px) { .nav-links { gap:9px; } .nav-links a { font-size:8px; letter-spacing:.04em; } .nav-brand { font-size:9.5px; letter-spacing:.06em; } }
+@media(max-width:640px) {
+  .mods, .carry { grid-template-columns:1fr; }
+  .nav-links { display:none; }
+  .nav-right { gap:0; }
+  .lang-switch button { padding:6px 7px; font-size:9px; }
+  .hero-meta { flex-direction:row; flex-wrap:nowrap; gap:7px; letter-spacing:.05em; font-size:9px; }
+}
+@media print { .mod, .warn, .carry-item { break-inside:avoid; } nav, .foot-cta { display:none; } }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div class="wrapper">
+
+<nav><a href="index.html" class="nav-brand">← GFI Flow Intelligence</a><div class="nav-right"><div class="nav-links"><a href="gl-framework-origin.html" data-nav="origin">Origin</a>
+      <a href="gl-ledger-layer.html" data-nav="ledger">Ledger Layer</a>
+      <a href="think-tank-anesthesia.html" data-nav="thinktank">Think Tanks</a>
+      <a href="g20.html" data-nav="g20" class="on">G20 Desk</a>
+      <a href="g20-self-audit.html" data-nav="audit">Self-Audit</a>
+      <a href="g20-rebuttals.html" data-nav="rebut">Rebuttals</a>
+      <a href="gl-demo.html" data-nav="demo">Demo</a>
+      </div><div class="lang-switch"><button data-lang-btn="en" class="on">EN</button><button data-lang-btn="tw">繁</button><button data-lang-btn="cn">簡</button><button data-lang-btn="es">ES</button></div></div></nav>
+
+<!-- ══════════ EN ══════════ -->
+<div class="lang lang-en active" data-lang="en">
+<div class="hero">
+<div class="hero-eyebrow">G20 Miami 2026 · The Desk</div>
+<h1>One Table, Four Instruments</h1>
+<div class="hero-sub">The communiqué will be drafted before you land. What is still open is what your delegation signs — and whether you can answer three questions about your own books.</div>
+<div class="hero-meta"><span>Ping Xu</span> · GFI Flow Intelligence · <span>December 2026</span></div>
+</div>
+<div class="page">
+<section>
+<div class="part-head"><div class="part-label">Before anything</div><div class="part-title">What this room is actually for</div></div>
+<p>A G20 session is not a debate about whether the system works. It is a room where twenty delegations settle wording that each one will interpret at home. The wording is drafted in advance. The interpretation is not.</p>
+<p>That is why a position paper is the least useful thing you can carry in. What survives the first hour is narrower and harder: a reading of what the room is doing, one number about your own accounts, and a spoken answer to the three sentences you will hear before coffee.</p>
+<p>Everything below is built for that hour. None of it asks you to accept a framework first — each instrument stands on its own, and each one ends with something you can hand to a colleague.</p>
+</section>
+<section>
+<div class="part-head"><div class="part-label">The instruments</div><div class="part-title">Four things on the table</div></div>
+<div class="mods">
+<a class="mod" href="g20-miami-2026.html?lang=en"><div class="mod-top"><div class="mod-n">01 · Diagnosis</div><div class="mod-time">18 min</div></div><div class="mod-t">The G20 in Miami — A Summit as the Control Room</div><p class="mod-p">The three things the December communiqué will not say, and the three questions you can put to any delegation in that room.</p><div class="mod-go">Read the diagnostic →</div></a>
+<a class="mod" href="g20-self-audit.html?lang=en"><div class="mod-top"><div class="mod-n">02 · Self-audit</div><div class="mod-time">12 min</div></div><div class="mod-t">Fifteen Questions Before You Sit Down</div><p class="mod-p">Traceability, chart-of-accounts authority, audit separation. Fifteen answers produce one grade — and the list of what you must not commit to in Miami.</p><div class="mod-go">Open the sheet →</div></a>
+<a class="mod" href="g20-rebuttals.html?lang=en"><div class="mod-top"><div class="mod-n">03 · Rehearsal</div><div class="mod-time">15 min</div></div><div class="mod-t">Three Objections, Rehearsed</div><p class="mod-p">Open audit is unreliable. Land rent taxes scare capital away. Barter is sanctions evasion. Each one broken into what it protects, how you answer, the one line, and your counter-question.</p><div class="mod-go">Run the rehearsal →</div></a>
+<a class="mod" href="gl-ledger-layer.html?lang=en"><div class="mod-top"><div class="mod-n">04 · Base layer</div><div class="mod-time">Reference</div></div><div class="mod-t">The Ledger Layer</div><p class="mod-p">Why "independently recalculable" is an operable property and not a slogan — the institutional ground the fifteen questions stand on.</p><div class="mod-go">Go one layer down →</div></a>
+</div>
+</section>
+<section>
+<div class="part-head"><div class="part-label">Sequence</div><div class="part-title">Forty-five minutes, in this order</div></div>
+<ol class="steps">
+<li><b>Fill the sheet first. Do not read anything yet.</b><span>Twelve minutes. The grade you land on decides which section of the diagnostic you actually need.</span></li>
+<li><b>Then read sections one and three of the diagnostic.</b><span>Eighteen minutes. What the room is doing, and the three questions. The middle sections can wait for the flight.</span></li>
+<li><b>Then say the three answers out loud.</b><span>Fifteen minutes. Reading them silently does not work. They have to come out while someone is interrupting you.</span></li>
+<li><b>Then print two sheets.</b><span>Five minutes. The self-audit on A4 (three pages) and the objection card. One copy for every person at the table with you.</span></li>
+</ol>
+</section>
+<section>
+<div class="part-head"><div class="part-label">What you carry in</div><div class="part-title">Four things, none of them a position paper</div></div>
+<div class="carry">
+<div class="carry-item"><div class="carry-t">One grade</div><p class="carry-p">A, B, C or D. It tells you how far you can commit today — before anyone asks you to.</p></div>
+<div class="carry-item"><div class="carry-t">Three questions</div><p class="carry-p">They work on any delegation, and none of them requires you to have researched that country first.</p></div>
+<div class="carry-item"><div class="carry-t">Three answers</div><p class="carry-p">Each short enough to finish before you are interrupted, and specific enough to be quoted afterwards.</p></div>
+<div class="carry-item"><div class="carry-t">One line you will not cross</div><p class="carry-p">The one your own answers produced — not the one handed to you in a briefing book.</p></div>
+</div>
+</section>
+<section>
+<div class="part-head"><div class="part-label">Material behind the instruments</div><div class="part-title">The rest of the room, collected here</div></div>
+<div class="mat-list">
+<a class="mat" href="g20_capital_containment.html"><div class="mat-t">G20 Transnational Capital Containment Strategy</div><p class="mat-p">Five modules — a minimum land value increment tax, a beneficial ownership registry, REIT limits, a capital-flow stabilization fund, and a Global South bargaining platform. This is what you put on the table when someone asks what replaces the current arrangement.</p><div class="mat-go">Read the architecture →</div></a>
+<a class="mat" href="dollar-hostage.html?lang=en"><div class="mat-t">The Dollar Hostage</div><p class="mat-p">How the settlement channel became a single point of refusal, and what a staged barter transition actually requires. The background the third objection is protecting.</p><div class="mat-go">Read →</div></a>
+<a class="mat" href="global-south-diagnosis.html"><div class="mat-t">Global South Diagnosis</div><p class="mat-p">Nineteen countries, twelve diagnoses, five models. The evidence base a bargaining platform would be arguing from — if it argued from documents.</p><div class="mat-go">Read →</div></a>
+</div></section>
+<section>
+<div class="part-head"><div class="part-label">Boundaries</div><div class="part-title">What this desk does not do</div></div>
+<div class="warn"><ol>
+<li><b>It does not grade countries.</b> The grade is filled in by you, about your own institutions. We do not issue scores about anyone else's state.</li>
+<li><b>It does not forecast.</b> Not the communiqué language, not exchange rates, not who concedes first.</li>
+<li><b>It does not replace your data.</b> Every box must be backed by a public document from your own institutions. A box you cannot document is a zero, not a judgement call.</li>
+<li><b>The member-state comparison table is still being built.</b> It will use only public documents from national audit institutions, and it will not contain speculative scoring.</li>
+</ol></div>
+</section>
+</div>
+<footer><div class="foot-cta"><a class="btn-p" href="g20-self-audit.html?lang=en">Start with the sheet · 12 min</a><a class="btn-g" href="g20-miami-2026.html?lang=en">Read the diagnostic</a><a class="btn-g" href="g20-rebuttals.html?lang=en">Read the rehearsal</a></div><div class="foot-brand"><span>Ping Xu · Creator of the Governance Legitimacy Framework</span><span>GFI Flow Intelligence · gfiintel.com</span></div></footer>
+</div>
+
+<!-- ══════════ TW ══════════ -->
+<div class="lang lang-tw" data-lang="tw">
+<div class="hero">
+<div class="hero-eyebrow">G20 邁阿密 2026 · 專區</div>
+<h1>一張桌子，四件工具</h1>
+<div class="hero-sub">公報在你落地之前就寫好了。還沒有定下來的，是你的代表團簽不簽——以及你能不能答出自己帳上的三個問題。</div>
+<div class="hero-meta"><span>徐萍</span> · GFI Flow Intelligence · <span>2026 年 12 月</span></div>
+</div>
+<div class="page">
+<section>
+<div class="part-head"><div class="part-label">開始之前</div><div class="part-title">這個房間到底在做什麼</div></div>
+<p>G20 的會議不是在辯論這套制度行不行。那是一間二十個代表團把同一段文字定下來、回國各自解釋的房間。文字是事先起草的，解釋不是。</p>
+<p>所以最有用的東西不是立場文件。能在第一個小時活下來的，是更窄也更難的三樣：對這個房間在做什麼的判讀、一個關於你自己帳本的數字、以及對你會在咖啡之前聽到的那三句話說得出口的回答。</p>
+<p>下面每一件都為那一小時而做。你不需要先接受任何框架——每一件都獨立成立，每一件最後都留下一個可以交給同事的東西。</p>
+</section>
+<section>
+<div class="part-head"><div class="part-label">工具</div><div class="part-title">桌上這四件</div></div>
+<div class="mods">
+<a class="mod" href="g20-miami-2026.html?lang=tw"><div class="mod-top"><div class="mod-n">01 · 診斷</div><div class="mod-time">18 分鐘</div></div><div class="mod-t">邁阿密的 G20：一場以峰會形式運作的控制室</div><p class="mod-p">十二月公報不會寫的三件事，以及你可以對那個房間裡任何一個代表團提出的三個問題。</p><div class="mod-go">讀這份診斷 →</div></a>
+<a class="mod" href="g20-self-audit.html?lang=tw"><div class="mod-top"><div class="mod-n">02 · 三問自查</div><div class="mod-time">12 分鐘</div></div><div class="mod-t">坐下來之前，先答十五題</div><p class="mod-p">明細可追溯、科目定義權、審計分離。十五個答案換來一個分級，以及一份「在邁阿密不能承諾什麼」的清單。</p><div class="mod-go">打開這張表 →</div></a>
+<a class="mod" href="g20-rebuttals.html?lang=tw"><div class="mod-top"><div class="mod-n">03 · 預演</div><div class="mod-time">15 分鐘</div></div><div class="mod-t">三種反駁，先演一遍</div><p class="mod-p">開源審計不可靠、土地租值稅會嚇跑投資、易貨是規避制裁。每一句拆成他在保什麼、你怎麼答、一句話、你的反問。</p><div class="mod-go">開始預演 →</div></a>
+<a class="mod" href="gl-ledger-layer.html?lang=tw"><div class="mod-top"><div class="mod-n">04 · 底層</div><div class="mod-time">依據</div></div><div class="mod-t">帳本層</div><p class="mod-p">為什麼「可獨立重算」是一個可操作的性質，而不是一句口號——那十五題站在什麼樣的地基上。</p><div class="mod-go">往下看一層 →</div></a>
+</div>
+</section>
+<section>
+<div class="part-head"><div class="part-label">順序</div><div class="part-title">四十五分鐘，照這個次序</div></div>
+<ol class="steps">
+<li><b>先填表，什麼都先別讀。</b><span>十二分鐘。你填出來的那個等級，決定你等一下真的需要讀哪一節。</span></li>
+<li><b>再讀診斷的第一節與第三節。</b><span>十八分鐘。房間在做什麼，以及那三個問題。中間兩節可以留到飛機上。</span></li>
+<li><b>然後把三個答案出聲唸一遍。</b><span>十五分鐘。默讀沒有用。它必須在有人打斷你的時候還說得出來。</span></li>
+<li><b>最後印兩張紙。</b><span>五分鐘。自查表 A4 三頁，加上反駁卡。同桌的人一人一份。</span></li>
+</ol>
+</section>
+<section>
+<div class="part-head"><div class="part-label">帶進場的東西</div><div class="part-title">四樣，都不是立場文件</div></div>
+<div class="carry">
+<div class="carry-item"><div class="carry-t">一個分級</div><p class="carry-p">A、B、C 或 D。它告訴你今天能承諾到哪裡——在別人開口要求之前。</p></div>
+<div class="carry-item"><div class="carry-t">三個問題</div><p class="carry-p">對任何代表團都成立，而且不需要你先查過那個國家。</p></div>
+<div class="carry-item"><div class="carry-t">三句回答</div><p class="carry-p">每一句都短到能在被打斷之前說完，也具體到事後可以被引用。</p></div>
+<div class="carry-item"><div class="carry-t">一條不能讓的線</div><p class="carry-p">你自己填出來的那一條，不是簡報本裡發給你的那一條。</p></div>
+</div>
+</section>
+<section>
+<div class="part-head"><div class="part-label">工具背後的東西</div><div class="part-title">同一個房間的其他材料，都收在這裡</div></div>
+<div class="mat-list">
+<a class="mat" href="g20_capital_containment.html"><div class="mat-t">G20 跨國資本遏制策略</div><p class="mat-p">五個模組：土地增值稅最低標準、受益所有權跨國登記、REIT 監管底線、資本流動穩定基金、全球南方議價平台。有人問你「那你要換成什麼」的時候，這就是你放上桌的東西。</p><div class="mat-go">讀這套架構 →</div></a>
+<a class="mat" href="dollar-hostage.html?lang=tw"><div class="mat-t">美元人質</div><p class="mat-p">結算通道怎麼變成一個單點否決，以及分階段易貨過渡實際上需要什麼。第三種反駁在保的，就是這個。</p><div class="mat-go">讀這篇 →</div></a>
+<a class="mat" href="global-south-diagnosis.html"><div class="mat-t">全球南方診斷</div><p class="mat-p">十九國、十二項診斷、五種模型。議價平台要拿什麼去談——如果它是拿文件去談。</p><div class="mat-go">讀這份診斷 →</div></a>
+</div></section>
+<section>
+<div class="part-head"><div class="part-label">邊界</div><div class="part-title">這個專區不做什麼</div></div>
+<div class="warn"><ol>
+<li><b>不做國別評分。</b>分級由你填，填的是你自己的機關。我們不對任何別國的政府發成績單。</li>
+<li><b>不做預測。</b>不預測公報文字、不預測匯率、不預測誰先讓步。</li>
+<li><b>不代替你的數據。</b>表上每一格都必須有你本國機關的公開文件支撐。拿不出文件的那一格是零分，不是判斷題。</li>
+<li><b>成員國態勢對照表還在建。</b>只採各國審計機關的公開文件，不做推測性評分。</li>
+</ol></div>
+</section>
+</div>
+<footer><div class="foot-cta"><a class="btn-p" href="g20-self-audit.html?lang=tw">從那張表開始 · 12 分鐘</a><a class="btn-g" href="g20-miami-2026.html?lang=tw">讀那份診斷</a><a class="btn-g" href="g20-rebuttals.html?lang=tw">讀反駁預演</a></div><div class="foot-brand"><span>徐萍 · 治理正當性框架創建者</span><span>GFI Flow Intelligence · gfiintel.com</span></div></footer>
+</div>
+
+<!-- ══════════ CN ══════════ -->
+<div class="lang lang-cn" data-lang="cn">
+<div class="hero">
+<div class="hero-eyebrow">G20 迈阿密 2026 · 专区</div>
+<h1>一张桌子，四件工具</h1>
+<div class="hero-sub">公报在你落地之前就写好了。还没有定下来的，是你的代表团签不签——以及你能不能答出自己账上的三个问题。</div>
+<div class="hero-meta"><span>徐萍</span> · GFI Flow Intelligence · <span>2026 年 12 月</span></div>
+</div>
+<div class="page">
+<section>
+<div class="part-head"><div class="part-label">开始之前</div><div class="part-title">这个房间到底在做什么</div></div>
+<p>G20 的会议不是在辩论这套制度行不行。那是一间二十个代表团把同一段文字定下来、回国各自解释的房间。文字是事先起草的，解释不是。</p>
+<p>所以最有用的东西不是立场文件。能在第一个小时活下来的，是更窄也更难的三样：对这个房间在做什么的判读、一个关于你自己账本的数字、以及对你会在咖啡之前听到的那三句话说得出囗的回答。</p>
+<p>下面每一件都为那一小时而做。你不需要先接受任何框架——每一件都独立成立，每一件最后都留下一个可以交给同事的东西。</p>
+</section>
+<section>
+<div class="part-head"><div class="part-label">工具</div><div class="part-title">桌上这四件</div></div>
+<div class="mods">
+<a class="mod" href="g20-miami-2026.html?lang=cn"><div class="mod-top"><div class="mod-n">01 · 诊断</div><div class="mod-time">18 分钟</div></div><div class="mod-t">迈阿密的 G20：一场以峰会形式运作的控制室</div><p class="mod-p">十二月公报不会写的三件事，以及你可以对那个房间里任何一个代表团提出的三个问题。</p><div class="mod-go">读这份诊断 →</div></a>
+<a class="mod" href="g20-self-audit.html?lang=cn"><div class="mod-top"><div class="mod-n">02 · 三问自查</div><div class="mod-time">12 分钟</div></div><div class="mod-t">坐下来之前，先答十五题</div><p class="mod-p">明细可追溯、科目定义权、审计分离。十五个答案换来一个分级，以及一份「在迈阿密不能承诺什么」的清单。</p><div class="mod-go">打开这张表 →</div></a>
+<a class="mod" href="g20-rebuttals.html?lang=cn"><div class="mod-top"><div class="mod-n">03 · 预演</div><div class="mod-time">15 分钟</div></div><div class="mod-t">三种反驳，先演一遍</div><p class="mod-p">开源审计不可靠、土地租值税会吓跑投资、易货是规避制裁。每一句拆成他在保什么、你怎么答、一句话、你的反问。</p><div class="mod-go">开始预演 →</div></a>
+<a class="mod" href="gl-ledger-layer.html?lang=cn"><div class="mod-top"><div class="mod-n">04 · 底层</div><div class="mod-time">依据</div></div><div class="mod-t">账本层</div><p class="mod-p">为什么「可独立重算」是一个可操作的性質，而不是一句口号——那十五题站在什么样的地基上。</p><div class="mod-go">往下看一层 →</div></a>
+</div>
+</section>
+<section>
+<div class="part-head"><div class="part-label">顺序</div><div class="part-title">四十五分钟，照这个次序</div></div>
+<ol class="steps">
+<li><b>先填表，什么都先别读。</b><span>十二分钟。你填出来的那个分级，决定你等一下真正需要读哪一节。</span></li>
+<li><b>再读诊断的第一节与第三节。</b><span>十八分钟。房间在做什么，以及那三个问题。中间两节可以留到飞机上。</span></li>
+<li><b>然后把三个答案出声念一遍。</b><span>十五分钟。默读没有用。它必须在有人打断你的时候还说得出来。</span></li>
+<li><b>最后印两张纸。</b><span>五分钟。自查表 A4 三页，加上反驳卡。同桌的人一人一份。</span></li>
+</ol>
+</section>
+<section>
+<div class="part-head"><div class="part-label">带进场的东西</div><div class="part-title">四样，都不是立场文件</div></div>
+<div class="carry">
+<div class="carry-item"><div class="carry-t">一个分级</div><p class="carry-p">A、B、C 或 D。它告诉你今天能承诺到哪里——在别人开口要求之前。</p></div>
+<div class="carry-item"><div class="carry-t">三个问题</div><p class="carry-p">对任何代表团都成立，而且不需要你先查过那个国家。</p></div>
+<div class="carry-item"><div class="carry-t">三句回答</div><p class="carry-p">每一句都短到能在被打断之前说完，也具体到事后可以被引用。</p></div>
+<div class="carry-item"><div class="carry-t">一条不能让的线</div><p class="carry-p">你自己填出来的那一条，不是简报本里发给你的那一条。</p></div>
+</div>
+</section>
+<section>
+<div class="part-head"><div class="part-label">工具背后的东西</div><div class="part-title">同一个房间的其他材料，都收在这里</div></div>
+<div class="mat-list">
+<a class="mat" href="g20_capital_containment.html"><div class="mat-t">G20 跨国资本遏制策略</div><p class="mat-p">五个模块：土地增值税最低标准、受益所有权跨国登记、REIT 监管底线、资本流动稳定基金、全球南方议价平台。有人问你「那你要换成什么」的时候，这就是你放上桌的东西。</p><div class="mat-go">读这套架构 →</div></a>
+<a class="mat" href="dollar-hostage.html?lang=cn"><div class="mat-t">美元人质</div><p class="mat-p">结算通道怎么变成一个单点否决，以及分阶段易货过渡实际上需要什么。第三种反驳在保的，就是这个。</p><div class="mat-go">读这篇 →</div></a>
+<a class="mat" href="global-south-diagnosis.html"><div class="mat-t">全球南方诊断</div><p class="mat-p">十九国、十二项诊断、五种模型。议价平台要拿什么去谈——如果它是拿文件去谈。</p><div class="mat-go">读这份诊断 →</div></a>
+</div></section>
+<section>
+<div class="part-head"><div class="part-label">边界</div><div class="part-title">这个专区不做什么</div></div>
+<div class="warn"><ol>
+<li><b>不做国别评分。</b>分级由你填，填的是你自己的机关。我们不对任何别国政府发成绩单。</li>
+<li><b>不做预测。</b>不预测公报文字、不预测汇率、不预测谁先让步。</li>
+<li><b>不代替你的数据。</b>表上每一格都必须有你本国机关的公开文件支撑。拿不出文件的那一格是零分，不是判断题。</li>
+<li><b>成员国态势对照表还在建。</b>只采各国审计机关的公开文件，不做推测性评分。</li>
+</ol></div>
+</section>
+</div>
+<footer><div class="foot-cta"><a class="btn-p" href="g20-self-audit.html?lang=cn">从那张表开始 · 12 分钟</a><a class="btn-g" href="g20-miami-2026.html?lang=cn">读那份诊断</a><a class="btn-g" href="g20-rebuttals.html?lang=cn">读反驳预演</a></div><div class="foot-brand"><span>徐萍 · 治理正当性框架创建者</span><span>GFI Flow Intelligence · gfiintel.com</span></div></footer>
+</div>
+
+<!-- ══════════ ES ══════════ -->
+<div class="lang lang-es" data-lang="es">
+<div class="hero">
+<div class="hero-eyebrow">G20 Miami 2026 · La mesa</div>
+<h1>Una mesa, cuatro instrumentos</h1>
+<div class="hero-sub">El comunicado estará redactado antes de que aterrices. Lo que sigue abierto es qué firma tu delegación — y si puedes responder tres preguntas sobre tus propias cuentas.</div>
+<div class="hero-meta"><span>Ping Xu</span> · GFI Flow Intelligence · <span>Diciembre 2026</span></div>
+</div>
+<div class="page">
+<section>
+<div class="part-head"><div class="part-label">Antes de nada</div><div class="part-title">Para qué sirve realmente esta sala</div></div>
+<p>Una sesión del G20 no debate si el sistema funciona. Es una sala donde veinte delegaciones fijan un texto que cada una interpretará en casa. El texto se redacta antes. La interpretación, no.</p>
+<p>Por eso un documento de posición es lo menos útil que puedes llevar. Lo que sobrevive a la primera hora es más estrecho y más difícil: una lectura de lo que hace la sala, un número sobre tus propias cuentas y una respuesta hablada a las tres frases que oirás antes del café.</p>
+<p>Todo lo que sigue está hecho para esa hora. Nada te pide aceptar un marco primero: cada instrumento se sostiene solo y cada uno termina en algo que puedes pasar a un colega.</p>
+</section>
+<section>
+<div class="part-head"><div class="part-label">Los instrumentos</div><div class="part-title">Cuatro cosas sobre la mesa</div></div>
+<div class="mods">
+<a class="mod" href="g20-miami-2026.html?lang=es"><div class="mod-top"><div class="mod-n">01 · Diagnóstico</div><div class="mod-time">18 min</div></div><div class="mod-t">El G20 en Miami — una cumbre como sala de control</div><p class="mod-p">Las tres cosas que el comunicado de diciembre no dirá y las tres preguntas que puedes plantear a cualquier delegación de esa sala.</p><div class="mod-go">Leer el diagnóstico →</div></a>
+<a class="mod" href="g20-self-audit.html?lang=es"><div class="mod-top"><div class="mod-n">02 · Autoauditoría</div><div class="mod-time">12 min</div></div><div class="mod-t">Quince preguntas antes de sentarte</div><p class="mod-p">Trazabilidad, autoridad sobre el plan de cuentas, separación de la auditoría. Quince respuestas dan una calificación y la lista de lo que no debes comprometer en Miami.</p><div class="mod-go">Abrir la hoja →</div></a>
+<a class="mod" href="g20-rebuttals.html?lang=es"><div class="mod-top"><div class="mod-n">03 · Ensayo</div><div class="mod-time">15 min</div></div><div class="mod-t">Tres objeciones, ensayadas</div><p class="mod-p">La auditoría abierta no es fiable. El impuesto al suelo ahuyenta el capital. El trueque es evasión. Cada frase dividida en qué protege, cómo respondes, la frase única y tu contrapregunta.</p><div class="mod-go">Ensayar →</div></a>
+<a class="mod" href="gl-ledger-layer.html?lang=es"><div class="mod-top"><div class="mod-n">04 · Capa base</div><div class="mod-time">Referencia</div></div><div class="mod-t">La capa del libro</div><p class="mod-p">Por qué «recalculable de forma independiente» es una propiedad operable y no un eslogan: el suelo institucional de las quince preguntas.</p><div class="mod-go">Bajar una capa →</div></a>
+</div>
+</section>
+<section>
+<div class="part-head"><div class="part-label">Secuencia</div><div class="part-title">Cuarenta y cinco minutos, en este orden</div></div>
+<ol class="steps">
+<li><b>Llena la hoja primero. No leas nada todavía.</b><span>Doce minutos. La calificación que obtengas decide qué sección del diagnóstico necesitas de verdad.</span></li>
+<li><b>Después lee las secciones uno y tres del diagnóstico.</b><span>Dieciocho minutos. Qué hace la sala y las tres preguntas. Las del medio pueden esperar al avión.</span></li>
+<li><b>Luego di las tres respuestas en voz alta.</b><span>Quince minutos. Leerlas en silencio no funciona. Tienen que salir mientras alguien te interrumpe.</span></li>
+<li><b>Por último imprime dos hojas.</b><span>Cinco minutos. La autoauditoría en A4 (tres páginas) y la tarjeta de objeciones. Una copia para cada persona en la mesa contigo.</span></li>
+</ol>
+</section>
+<section>
+<div class="part-head"><div class="part-label">Lo que llevas dentro</div><div class="part-title">Cuatro cosas, ninguna es un documento de posición</div></div>
+<div class="carry">
+<div class="carry-item"><div class="carry-t">Una calificación</div><p class="carry-p">A, B, C o D. Te dice hasta dónde puedes comprometerte hoy, antes de que alguien te lo pida.</p></div>
+<div class="carry-item"><div class="carry-t">Tres preguntas</div><p class="carry-p">Funcionan con cualquier delegación y ninguna exige que hayas investigado ese país antes.</p></div>
+<div class="carry-item"><div class="carry-t">Tres respuestas</div><p class="carry-p">Cada una lo bastante corta para terminarla antes de que te interrumpan, y lo bastante concreta para ser citada después.</p></div>
+<div class="carry-item"><div class="carry-t">Una línea que no cruzas</div><p class="carry-p">La que produjeron tus propias respuestas, no la que te entregaron en un cuaderno de instrucciones.</p></div>
+</div>
+</section>
+<section>
+<div class="part-head"><div class="part-label">El material detrás</div><div class="part-title">El resto de la sala, reunido aquí</div></div>
+<div class="mat-list">
+<a class="mat" href="g20_capital_containment.html"><div class="mat-t">Estrategia G20 de contención transnacional del capital</div><p class="mat-p">Cinco módulos: tipo mínimo al incremento del valor del suelo, registro de beneficiario final, límites a los REIT, fondo de estabilización de flujos y plataforma de negociación del Sur Global. Es lo que pones sobre la mesa cuando alguien pregunta qué sustituye al arreglo actual.</p><div class="mat-go">Leer la arquitectura →</div></a>
+<a class="mat" href="dollar-hostage.html?lang=es"><div class="mat-t">El rehén dólar</div><p class="mat-p">Cómo el canal de liquidación se convirtió en un punto único de negativa y qué exige realmente una transición gradual al trueque. El trasfondo que protege la tercera objeción.</p><div class="mat-go">Leer →</div></a>
+<a class="mat" href="global-south-diagnosis.html"><div class="mat-t">Diagnóstico del Sur Global</div><p class="mat-p">Diecinueve países, doce diagnósticos, cinco modelos. La base probatoria desde la que negociaría una plataforma, si negociara con documentos.</p><div class="mat-go">Leer →</div></a>
+</div></section>
+<section>
+<div class="part-head"><div class="part-label">Límites</div><div class="part-title">Lo que esta mesa no hace</div></div>
+<div class="warn"><ol>
+<li><b>No califica países.</b> La calificación la llenas tú, sobre tus propias instituciones. No emitimos notas sobre el Estado de nadie más.</li>
+<li><b>No hace pronósticos.</b> Ni del lenguaje del comunicado, ni del tipo de cambio, ni de quién cede primero.</li>
+<li><b>No sustituye tus datos.</b> Cada casilla debe apoyarse en un documento público de tus instituciones. Una casilla que no puedes documentar es un cero, no un juicio.</li>
+<li><b>La tabla comparativa de Estados miembros sigue en construcción.</b> Usará solo documentos públicos de las auditorías nacionales y no contendrá puntuaciones especulativas.</li>
+</ol></div>
+</section>
+</div>
+<footer><div class="foot-cta"><a class="btn-p" href="g20-self-audit.html?lang=es">Empezar por la hoja · 12 min</a><a class="btn-g" href="g20-miami-2026.html?lang=es">Leer el diagnóstico</a><a class="btn-g" href="g20-rebuttals.html?lang=es">Leer el ensayo</a></div><div class="foot-brand"><span>Ping Xu · Creador del Marco de Legitimidad de la Gobernanza</span><span>GFI Flow Intelligence · gfiintel.com</span></div></footer>
+</div>
+
+</div>
+<script>
+(function(){
+  var bar=document.getElementById('progress');
+  function onScroll(){var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max*100):0)+'%';}
+  window.addEventListener('scroll',onScroll,{passive:true});
+  var NAV={"en": {"origin": "Origin", "ledger": "Ledger Layer", "thinktank": "Think Tanks", "g20": "G20 Desk", "audit": "Self-Audit", "rebut": "Rebuttals", "demo": "Demo"}, "tw": {"origin": "起源", "ledger": "帳本層", "thinktank": "智庫麻醉", "g20": "G20 專區", "audit": "三問自查", "rebut": "反駁預演", "demo": "演示"}, "cn": {"origin": "起源", "ledger": "账本层", "thinktank": "智库麻醉", "g20": "G20 专区", "audit": "三问自查", "rebut": "反驳预演", "demo": "演示"}, "es": {"origin": "Origen", "ledger": "Capa del Libro", "thinktank": "Think Tanks", "g20": "Mesa G20", "audit": "Autoauditoría", "rebut": "Refutaciones", "demo": "Demo"}};
+  var HTML_LANG={en:'en',tw:'zh-Hant',cn:'zh-Hans',es:'es'};
+  function setLang(l){
+    if(!HTML_LANG[l]) l='en';
+    var blocks=document.querySelectorAll('.lang');
+    for(var i=0;i<blocks.length;i++) blocks[i].classList.toggle('active', blocks[i].getAttribute('data-lang')===l);
+    var btns=document.querySelectorAll('[data-lang-btn]');
+    for(var j=0;j<btns.length;j++) btns[j].classList.toggle('on', btns[j].getAttribute('data-lang-btn')===l);
+    var nav=NAV[l]||NAV.en, links=document.querySelectorAll('[data-nav]');
+    for(var k=0;k<links.length;k++){var key=links[k].getAttribute('data-nav'); if(nav[key]) links[k].textContent=nav[key];}
+    document.documentElement.lang=HTML_LANG[l];
+    try{localStorage.setItem('gfi_lang',l);}catch(e){}
+    onScroll();
+  }
+  var btns=document.querySelectorAll('[data-lang-btn]');
+  for(var i=0;i<btns.length;i++) btns[i].addEventListener('click',function(){setLang(this.getAttribute('data-lang-btn'));});
+  var init='en';
+  try{var q=new URLSearchParams(location.search).get('lang'), st=localStorage.getItem('gfi_lang');
+    if(q&&HTML_LANG[q]) init=q; else if(st&&HTML_LANG[st]) init=st;}catch(e){}
+  setLang(init);
+  document.addEventListener('click',function(ev){
+    var a=ev.target.closest&&ev.target.closest('a[href$=".html"], a[href*=".html?"]');
+    if(!a) return;
+    var cur=document.documentElement.lang;
+    var code=cur==='zh-Hant'?'tw':cur==='zh-Hans'?'cn':cur;
+    var href=a.getAttribute('href');
+    if(href.indexOf('lang=')===-1 && href.indexOf('#')===-1 && href.indexOf('http')===-1){
+      a.setAttribute('href', href + (href.indexOf('?')>-1?'&':'?') + 'lang=' + code);
+    }
+  },false);
+})();
+</script>
+</body>
+</html>
