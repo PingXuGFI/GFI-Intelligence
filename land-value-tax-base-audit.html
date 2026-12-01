@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Land Value Tax Base Audit | 土地增值稅基審計 | Auditoría de la Base Imponible del Suelo</title>
+    <style>
+        :root {
+            --bg-color: #0b1220;
+            --text-color: #f8fbff;
+            --muted: #c7d2e3;
+            --sub: #9fb0c8;
+            --accent-color: #fbbf24;
+            --border-color: rgba(255,255,255,.08);
+            --light-gray: rgba(255,255,255,.02);
+            --green: #9FE870;
+            --gold: #fbbf24;
+            --red: #f87171;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.8;
+            margin: 0;
+            padding: 0;
+        }
+        .topnav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            height: 56px;
+            padding: 0 clamp(16px, 4vw, 40px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(11,18,32,0.92);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .topnav a {
+            font-family: 'SF Mono', 'DM Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.08em;
+            text-decoration: none;
+            color: var(--green);
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid rgba(159,232,112,0.3);
+            transition: all 0.2s;
+        }
+        .topnav a:hover { background: rgba(159,232,112,0.1); border-color: var(--green); }
+        .topnav-title {
+            font-family: 'SF Mono', 'DM Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.1em;
+            color: var(--sub);
+            opacity: 0.6;
+        }
+        @media (max-width: 600px) { .topnav-title { display: none; } }
+        .container {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 90px 20px 40px;
+        }
+        .tbl-wrap { width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+        .tbl-wrap table { min-width:520px; }
+        @media(max-width:640px){ .tbl-wrap table { min-width:460px; } }
+        .lang-switch {
+            position: fixed;
+            top: 70px;
+            right: 20px;
+            background: rgba(11,18,32,0.95);
+            backdrop-filter: blur(10px);
+            padding: 5px 6px;
+            display: flex;
+            gap: 3px;
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-color);
+            z-index: 1000;
+            user-select: none;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        .lang-switch button {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: .04em;
+            color: var(--sub);
+            padding: 4px 10px;
+            border-radius: 14px;
+            transition: all .18s ease;
+        }
+        .lang-switch button:hover { color: var(--accent-color); }
+        .lang-switch button.on { background: var(--accent-color); color: #0b1220; }
+        @media (max-width: 600px) {
+            .lang-switch { top: 12px; right: 10px; padding: 4px 5px; }
+            .lang-switch button { font-size: 11px; padding: 3px 8px; }
+        }
+        h1 {
+            font-size: 2em;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 5px;
+            border-bottom: 3px solid var(--accent-color);
+            padding-bottom: 15px;
+            word-break: break-word;
+        }
+        .subtitle {
+            font-size: 0.9em;
+            color: var(--sub);
+            margin-bottom: 30px;
+            margin-top: 5px;
+            font-family: 'SF Mono', 'DM Mono', monospace;
+            letter-spacing: .06em;
+        }
+        h2 {
+            font-size: 1.28em;
+            font-weight: 600;
+            margin-top: 46px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--accent-color);
+            padding-left: 15px;
+            line-height: 1.5;
+        }
+        h3 {
+            font-size: 1.02em;
+            font-weight: 600;
+            margin-top: 26px;
+            margin-bottom: 8px;
+            color: var(--green);
+        }
+        p { margin-bottom: 15px; font-size: 1em; color: var(--muted); }
+        ul { padding-left: 20px; margin-bottom: 20px; }
+        li { margin-bottom: 10px; color: var(--muted); }
+        li strong { color: var(--accent-color); }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 18px 0;
+            font-size: 0.9em;
+        }
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 10px 14px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background-color: rgba(251,191,36,.1);
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+        td { color: var(--muted); }
+        td.num {
+            font-family: 'SF Mono', 'DM Mono', monospace;
+            color: var(--green);
+            white-space: nowrap;
+        }
+        .src {
+            font-size: .74em;
+            color: var(--sub);
+            margin: -8px 0 26px;
+            font-family: 'SF Mono', 'DM Mono', monospace;
+            letter-spacing: .03em;
+        }
+        .intro {
+            font-size: 1.04em;
+            color: var(--muted);
+            border-left: 2px solid var(--border-color);
+            padding-left: 20px;
+            margin-bottom: 32px;
+        }
+        .claim {
+            margin: 26px 0 34px;
+            padding: 22px 26px;
+            border-left: 3px solid var(--green);
+            background: rgba(159,232,112,.05);
+            border-radius: 0 8px 8px 0;
+        }
+        .claim-label {
+            font-family: 'SF Mono', 'DM Mono', monospace;
+            font-size: .68rem;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--green);
+            margin: 0 0 12px;
+        }
+        .claim-main {
+            font-size: 1.12em;
+            font-weight: 600;
+            line-height: 1.7;
+            margin: 0 0 10px;
+            color: var(--text-color);
+        }
+        .claim-gap { font-size: 1.01em; color: var(--muted); margin: 0; }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 24px 0 12px;
+        }
+        .stat {
+            background: rgba(255,255,255,.02);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 16px 14px;
+        }
+        .stat-num {
+            display: block;
+            font-family: 'SF Mono', 'DM Mono', monospace;
+            font-size: 1.42em;
+            font-weight: 600;
+            color: var(--green);
+            line-height: 1.25;
+            margin-bottom: 8px;
+            word-break: break-word;
+        }
+        .stat-lbl {
+            display: block;
+            font-size: .78em;
+            color: var(--sub);
+            line-height: 1.55;
+        }
+        @media (max-width: 640px) {
+            .stats { grid-template-columns: 1fr; gap: 8px; }
+            .stat { padding: 13px 14px; display: flex; align-items: baseline; gap: 12px; }
+            .stat-num { font-size: 1.2em; margin: 0; flex: 0 0 auto; }
+            .stat-lbl { font-size: .76em; }
+        }
+        .note {
+            margin-top: 40px;
+            padding-top: 22px;
+            border-top: 1px solid var(--border-color);
+            font-size: .8em;
+            color: var(--sub);
+            line-height: 1.9;
+        }
+        .note strong {
+            font-family: 'SF Mono', 'DM Mono', monospace;
+            letter-spacing: .1em;
+            font-size: .9em;
+            color: var(--accent-color);
+            display: block;
+            margin-bottom: 8px;
+        }
+        .footer {
+            margin-top: 55px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.85em;
+            color: var(--sub);
+            text-align: center;
+        }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 14px;
+            flex-wrap: wrap;
+        }
+        .footer-links a {
+            font-family: 'SF Mono', 'DM Mono', monospace;
+            font-size: 0.68rem;
+            letter-spacing: 0.06em;
+            text-decoration: none;
+            color: var(--green);
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid rgba(159,232,112,0.3);
+            transition: all 0.2s;
+        }
+        .footer-links a:hover { background: rgba(159,232,112,0.1); }
+        .lang-en, .lang-zh-hant, .lang-zh-hans, .lang-es { display: none; }
+        .lang-en.active, .lang-zh-hant.active, .lang-zh-hans.active, .lang-es.active { display: block; }
+    </style>
+</head>
+<body>
+
+    <div class="topnav">
+        <a href="/index.html">← Home</a>
+        <div class="topnav-title">GFI · LAND TAX BASE AUDIT</div>
+    </div>
+
+    <div class="lang-switch" id="langSwitch"><button data-lang-btn="en" class="on">EN</button><button data-lang-btn="tw">繁</button><button data-lang-btn="cn">簡</button><button data-lang-btn="es">ES</button></div>
+
+    <div class="container">
+
+        <!-- ======================== English ======================== -->
+        <div class="lang-en active" id="content-en">
+            <h1>Land Value Tax Base Audit</h1>
+            <p class="subtitle">1–4× GDP in stock · 0.4% collected a year · GFI Flow Intelligence</p>
+            <p class="intro">The chain from diploma to employment to income to tax base is breaking. AI accelerates the break. For a state that still intends to govern, only one tax base remains unused, and it can now be measured. This page sets out its size, the share actually collected today, and who creates the value.</p>
+
+            <div class="claim">
+                <p class="claim-label">What is actually being contained</p>
+                <p class="claim-main">The increment cannot move. What moves is the place of booking and the owner of record.</p>
+                <p class="claim-gap">So the target of containment is not capital — it is the right to choose <em>where</em> the increment gets booked.</p>
+            </div>
+
+            <h2>I. Why the Old Tax Base Cannot Hold</h2>
+            <p>The whole fiscal architecture of the postwar West rests on one assumption: a trained person is scarce, and that scarcity can be certified, hired, and taxed.</p>
+            <ul>
+                <li><strong>Credential inflation</strong> eroded the scarcity premium long before AI arrived. More graduates, fewer positions that require what they learned.</li>
+                <li><strong>Employment fractured</strong> into contracts, outsourcing and platform work, none of which carry the same payroll base as a permanent position.</li>
+                <li><strong>Income stalled</strong> while returns shifted to assets — which are taxed far more lightly than wages.</li>
+                <li><strong>AI removes the assumption itself.</strong> Reading, synthesis, drafting and baseline professional judgement were precisely the things a diploma certified. Once those are producible at near-zero marginal process cost, the diploma stops pricing anything.</li>
+            </ul>
+            <p>The point is not that AI destroys all work. New roles appear, as in every previous wave. The difference is that previous waves created roles requiring trained human intermediaries — taxable payroll. This wave produces output without requiring a large trained cohort behind it. The new positions are few and highly specialised. They cannot refill the base.</p>
+            <p>No numbers are needed to see the mechanism, which is why the numbers below are used for a different purpose: not decoration, but proof of scale.</p>
+
+            <h2>II. How Large the Base Is</h2>
+            <div class="tbl-wrap">
+            <table>
+                <thead><tr><th>Measure</th><th>Value</th></tr></thead>
+                <tbody>
+                    <tr><td>Land value relative to GDP, ten-country sample</td><td class="num">below 1× to nearly 4× GDP</td></tr>
+                    <tr><td>— lowest: Finland, Mexico</td><td class="num">&lt; 1×</td></tr>
+                    <tr><td>— highest: Australia, Spain, New Zealand</td><td class="num">≈ 4×</td></tr>
+                    <tr><td>Global net worth, 2020</td><td class="num">$510tn = 6.1× global GDP</td></tr>
+                    <tr><td>Real estate as share of real assets</td><td class="num">68%</td></tr>
+                    <tr><td>UK land value, 2020</td><td class="num">£6.3tn ≈ 60% of net worth</td></tr>
+                    <tr><td>UK land value, 2024 / 2025</td><td class="num">£7.1tn / £6.9tn</td></tr>
+                    <tr><td>UK land value against GDP (≈£2.9tn)</td><td class="num">≈ 2.3×</td></tr>
+                </tbody>
+            </table>
+            </div>
+            <p class="src">Sources: McKinsey Global Institute, The rise and rise of the global balance sheet (2021, 2022); ONS National Balance Sheet (2025) and land estimation articles (2022).</p>
+
+            <p>Land is not a marginal item. In several advanced economies it is the largest single asset in the national balance sheet, larger than all produced capital combined. That is the base in question.</p>
+
+            <h2>III. How Little Is Actually Collected</h2>
+            <div class="stats">
+                <div class="stat"><span class="stat-num">≈1%</span><span class="stat-lbl">of GDP — OECD average recurrent tax on immovable property, 2023</span></div>
+                <div class="stat"><span class="stat-num">0.6%</span><span class="stat-lbl">of GDP — developing-economy property tax yield</span></div>
+                <div class="stat"><span class="stat-num">0.4%</span><span class="stat-lbl">of land value — the effective annual rate implied by the two figures above</span></div>
+            </div>
+            <p>Nominal rates across most jurisdictions sit between 0.5% and 1.0%, applied to assessments that lag market value, on a base that usually includes buildings as well as land, and frequently exempts the largest holders.</p>
+            <div class="tbl-wrap">
+            <table>
+                <thead><tr><th>Measure</th><th>Value</th></tr></thead>
+                <tbody>
+                    <tr><td>Property taxes as share of total tax revenue, OECD, 1965</td><td class="num">7.9%</td></tr>
+                    <tr><td>Same, 2023</td><td class="num">5.1%</td></tr>
+                    <tr><td>Typical nominal rate on assessed value</td><td class="num">0.5% – 1.0%</td></tr>
+                </tbody>
+            </table>
+            </div>
+            <p class="src">Sources: OECD Revenue Statistics 2025; OECD Economic Surveys (Czechia 2025) for the 1% average; IMF, Property Tax Reform in Developing Countries.</p>
+
+            <p>The arithmetic is simple and it is the whole argument: land worth roughly 2.5 times GDP, taxed at roughly 1% of GDP, means approximately <strong>0.4% of land value is collected each year</strong>. The tax exists. The base has been excluded from the ledger.</p>
+
+            <h2>IV. Who Creates the Increment</h2>
+            <p>Between 2000 and 2020, the decomposition of global real-estate wealth gains is unambiguous:</p>
+            <ul>
+                <li><strong>55%</strong> from rising land prices.</li>
+                <li><strong>24%</strong> from higher construction costs.</li>
+                <li><strong>21%</strong> from net new investment — actual building and improvement.</li>
+            </ul>
+            <p>More than half of the gain is locational. It was not produced by the owner's labour or capital; it was produced by roads, schools, transit, security, agglomeration and the simple fact that other people arrived. The owner held the title while society did the work.</p>
+
+            <h2>V. The Evidence of Failed Capture</h2>
+            <p>England provides the cleanest test case, because it built a dedicated instrument and can be audited.</p>
+            <div class="tbl-wrap">
+            <table>
+                <thead><tr><th>Measure</th><th>Value</th></tr></thead>
+                <tbody>
+                    <tr><td>Community Infrastructure Levy collected, 2010–2025</td><td class="num">£6.6bn total</td></tr>
+                    <tr><td>Average annual collection since 2019–20</td><td class="num">£765m</td></tr>
+                    <tr><td>Collection as share of UK land value (£6.3tn)</td><td class="num">0.012% per year</td></tr>
+                    <tr><td>Development value generated in England, 2016–17</td><td class="num">£18.4bn per year</td></tr>
+                    <tr><td>Share of that value the planning system captures</td><td class="num">at most 27%</td></tr>
+                    <tr><td>Agricultural land, per hectare</td><td class="num">£25,000</td></tr>
+                    <tr><td>Same land with residential permission</td><td class="num">£1.95m — 78×</td></tr>
+                    <tr><td>All land value capture mechanisms, as share of public revenue</td><td class="num">under 1%</td></tr>
+                </tbody>
+            </table>
+            </div>
+            <p class="src">Sources: University of Cambridge, Department of Land Economy, CIL revenue study (2026) and development taxes policy paper (2025); written evidence to the UK Parliament on land value capture.</p>
+
+            <p>A 78-fold uplift created by a public act of permission, of which the public recovers almost nothing, is not a design flaw. It is a decision about whose ledger the increment belongs in.</p>
+
+            <h2>VI. Four Safeguards in the GLVCS Design</h2>
+            <p>Land value capture fails when it is implemented as a blunt property tax. The Global Land Value Capture Standard specifies four conditions, and each one answers a specific objection.</p>
+            <h3>1. The base is defined as locational increment only</h3>
+            <p>Only the passive rise caused by public investment, agglomeration and permission is taxable. Value created by the owner's own construction and improvement is excluded. This is what separates capture from a tax on building.</p>
+            <h3>2. Structures are exempt</h3>
+            <p>Buildings depreciate; land does not. Taxing the structure punishes maintenance and rewards dereliction. Exempting it reverses the incentive: holding land idle becomes the costly choice, and building becomes the cheap one.</p>
+            <h3>3. Revenue neutrality at introduction</h3>
+            <p>Capture is introduced while abolishing transaction taxes, stamp duties and other levies that punish mobility and suppress the market. The taxpayer's total burden need not rise; only its composition changes, from taxes on work and exchange to a charge on location.</p>
+            <h3>4. A ten-year transition on valuation</h3>
+            <p>Assessed values are phased toward market value over a decade, with announced schedules, so that no holder faces a sudden cash-flow shock and no government is tempted to under-assess for political reasons.</p>
+
+            <h2>VII. What Full Capture Would Yield</h2>
+            <p>Take conservative assumptions: land at 2.5× GDP, real annual appreciation of 2%. That produces an annual increment of roughly 5% of GDP. Capturing half of it — the lower bound of the 50%–80% range — yields about <strong>2.5% of GDP</strong>, which is two and a half times what the OECD collects today from all recurrent property taxation.</p>
+            <p>In absolute terms for the UK: 1% of £6.3tn is <strong>£63bn a year</strong>, more than the entire defence budget.</p>
+            <p>Two honest limits. First, this is the size of the base, not the net yield: valuation costs, exemptions, transition relief and political discount all reduce it. A realistic planning range is <strong>1.5%–3% of GDP</strong>, which still equals most advanced economies' entire corporate income tax, or their entire defence spending. Second, capture is not a machine for funding everything. It replaces a base that is disappearing; it does not create unlimited capacity.</p>
+
+            <h2>VIII. Why This Is the Last Viable Path</h2>
+            <ul>
+                <li><strong>Raise labour taxes:</strong> the base is contracting, and the contraction is the problem being solved.</li>
+                <li><strong>Borrow more:</strong> interest consumes the fiscal space that reform requires, and the space closes fastest in exactly the decade when it is needed.</li>
+                <li><strong>Print:</strong> inflation is a tax on everyone who does not own land, which is the majority, and it is the least legitimate tax available.</li>
+                <li><strong>Restrict AI:</strong> sacrifices productivity, cannot be enforced against other jurisdictions, and does not restore the credential premium anyway.</li>
+                <li><strong>Capture land value:</strong> the only base that does not migrate, cannot be booked offshore, and grows with public investment rather than shrinking with employment.</li>
+            </ul>
+            <p>The increment stays where the land is. Everything else — the owner, the holding company, the booking jurisdiction — can leave within forty-eight hours. That asymmetry is the entire case.</p>
+
+            <div class="note">
+                <strong>SOURCES</strong>
+                McKinsey Global Institute, <em>The rise and rise of the global balance sheet</em> (2021) and <em>Global balance sheet 2022</em> — land value relative to GDP across ten economies, net worth composition, decomposition of real-estate gains.<br>
+                UK Office for National Statistics, <em>National balance sheet estimates</em> (2025) and <em>Improving estimates of land underlying dwellings</em> (2022) — UK land value series.<br>
+                OECD, <em>Revenue Statistics 2025</em>; OECD Economic Surveys — property tax shares and the ~1% of GDP average.<br>
+                IMF, <em>Property Tax Reform in Developing Countries</em> — developing-economy yield and nominal rate range.<br>
+                University of Cambridge, Department of Land Economy — CIL revenue study (2026), development taxes policy paper (2025).<br>
+                Written evidence to the UK Parliament, land value capture inquiry — uplift multiples and capture share of public revenue.
+            </div>
+
+            <div class="footer">
+                GFI Flow Intelligence · Governance Flow Intelligence
+                <div class="footer-links">
+                    <a href="/index.html">HOME</a>
+                    <a href="/g20_capital_containment.html">G20 CONTAINMENT</a>
+                    <a href="/gl-framework-origin.html">GL FRAMEWORK</a>
+                    <a href="/gl-ledger-layer.html">LEDGER LAYER</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ======================== 繁體中文 ======================== -->
+        <div class="lang-zh-hant" id="content-zh-hant">
+            <h1>土地增值稅基審計</h1>
+            <p class="subtitle">1–4 倍 GDP 的存量 · 每年只徵走 0.4% · GFI Flow Intelligence</p>
+            <p class="intro">文憑到就業、就業到收入、收入到稅基，這條鏈正在斷裂；AI 讓斷裂加速。對於仍然打算治理的國家，只剩一組稅基還沒有被動用，而它現在可以被測量。這一頁寫出它有多大、今天實際徵走多少、以及這筆增值是誰創造的。</p>
+
+            <div class="claim">
+                <p class="claim-label">真正的圍堵對象</p>
+                <p class="claim-main">增值搬不走，能搬走的是記帳地點和所有權人。</p>
+                <p class="claim-gap">所以要圍堵的不是資本，是「增值可以在哪裡被記帳」的選擇權。</p>
+            </div>
+
+            <h2>一、舊稅基為什麼撐不住</h2>
+            <p>戰後西方的整套財政架構，建立在一個假設上：受過訓練的人是稀缺的，而這份稀缺可以被認證、被僱用、被課稅。</p>
+            <ul>
+                <li><strong>學歷膨脹</strong>早在 AI 出現之前就吃掉了稀缺溢價。畢業的人變多，需要他們所學的職位變少。</li>
+                <li><strong>僱傭關係碎裂</strong>成合約、外包、平台工作，三者都不再承載與正式職位同等的薪資稅基。</li>
+                <li><strong>收入停滯</strong>，報酬向資產端移動——而資產的實質稅負遠低於薪資。</li>
+                <li><strong>AI 拿走的是假設本身。</strong>閱讀、整合、起草、基礎專業判斷，正是文憑過去所認證的東西。當這些產出的邊際流程成本趨近於零，文憑就不再為任何東西定價。</li>
+            </ul>
+            <p>這不是說 AI 消滅所有工作。歷次技術革命都創造新崗位。差別在於：過去的新崗位需要大量受訓人力作為中間載體，那就是應稅薪資；本輪的產出不再需要一個龐大的受訓群體在背後支撐，新增職位既少且高度專門，填不回那個基數。</p>
+            <p>光是機制本身，不需要數字就能看懂。所以下面的數字不是裝飾，是規模的證明。</p>
+
+            <h2>二、稅基有多大</h2>
+            <div class="tbl-wrap">
+            <table>
+                <thead><tr><th>指標</th><th>數值</th></tr></thead>
+                <tbody>
+                    <tr><td>土地價值相對 GDP（十國樣本）</td><td class="num">低於 1 倍 至 近 4 倍</td></tr>
+                    <tr><td>— 最低：芬蘭、墨西哥</td><td class="num">低於 1 倍</td></tr>
+                    <tr><td>— 最高：澳洲、西班牙、紐西蘭</td><td class="num">約 4 倍</td></tr>
+                    <tr><td>全球淨財富（2020）</td><td class="num">510 兆美元＝6.1 倍全球 GDP</td></tr>
+                    <tr><td>房地產佔實體資產比重</td><td class="num">68%</td></tr>
+                    <tr><td>英國土地價值（2020）</td><td class="num">6.3 兆英鎊，約佔淨財富六成</td></tr>
+                    <tr><td>英國土地價值（2024／2025）</td><td class="num">7.1 兆／6.9 兆英鎊</td></tr>
+                    <tr><td>英國土地價值對 GDP（約 2.9 兆）</td><td class="num">約 2.3 倍</td></tr>
+                </tbody>
+            </table>
+            </div>
+            <p class="src">資料來源：麥肯錫全球研究院《全球資產負債表的興起》（2021、2022）；英國國家統計局全國資產負債表（2025）與土地估值研究（2022）。</p>
+
+            <p>土地不是邊角項目。在若干發達經濟體，它是全國資產負債表上最大的單一資產，比全部生產性資本加起來還大。這就是那個稅基。</p>
+
+            <h2>三、現在實際徵走多少</h2>
+            <div class="stats">
+                <div class="stat"><span class="stat-num">約 1%</span><span class="stat-lbl">GDP — OECD 國家不動產經常稅平均（2023）</span></div>
+                <div class="stat"><span class="stat-num">0.6%</span><span class="stat-lbl">GDP — 開發中國家財產稅收水準</span></div>
+                <div class="stat"><span class="stat-num">0.4%</span><span class="stat-lbl">土地價值 — 由前兩項推得的有效年稅率</span></div>
+            </div>
+            <p>多數國家的名目稅率落在 0.5% 至 1.0% 之間，課在落後於市價的評定值上，稅基通常還把建築物一併算進去，而最大的持有者往往在豁免名單裡。</p>
+            <div class="tbl-wrap">
+            <table>
+                <thead><tr><th>指標</th><th>數值</th></tr></thead>
+                <tbody>
+                    <tr><td>財產稅佔稅收總額比重（OECD，1965）</td><td class="num">7.9%</td></tr>
+                    <tr><td>同上（2023）</td><td class="num">5.1%</td></tr>
+                    <tr><td>評定值上的典型名目稅率</td><td class="num">0.5% – 1.0%</td></tr>
+                </tbody>
+            </table>
+            </div>
+            <p class="src">資料來源：OECD《稅收統計 2025》；OECD 經濟調查（捷克 2025）之 1% 平均值；IMF《開發中國家的財產稅改革》。</p>
+
+            <p>算術很簡單，而且它就是整個論證：土地約值 2.5 倍 GDP，稅收約 1% GDP，等於<strong>每年只徵走土地價值的 0.4%</strong>。稅是存在的；被排除在帳本之外的，是那個稅基。</p>
+
+            <h2>四、增值是誰創造的</h2>
+            <p>2000 到 2020 年，全球房地產財富增長的拆解沒有模糊空間：</p>
+            <ul>
+                <li><strong>55%</strong> 來自地價上漲。</li>
+                <li><strong>24%</strong> 來自建築成本上升。</li>
+                <li><strong>21%</strong> 來自真正的淨新增投資，也就是實際的興建與改良。</li>
+            </ul>
+            <p>超過一半的增益是位置性的。它不是所有權人的勞動或資本生產出來的，而是道路、學校、軌道、治安、集聚，以及「別人也搬來了」這件事生產出來的。所有權人在那段時間做的唯一一件事，是持有權狀；做實事的是社會。</p>
+
+            <h2>五、捕捉失敗的實證</h2>
+            <p>英格蘭是最乾淨的測試案例，因為它專門造了一個工具，而且可以被稽核。</p>
+            <div class="tbl-wrap">
+            <table>
+                <thead><tr><th>指標</th><th>數值</th></tr></thead>
+                <tbody>
+                    <tr><td>社區基礎設施稅（CIL）累計徵收（2010–2025）</td><td class="num">66 億英鎊</td></tr>
+                    <tr><td>2019–20 以來年均徵收</td><td class="num">7.65 億英鎊</td></tr>
+                    <tr><td>佔英國土地價值（6.3 兆）比重</td><td class="num">每年 0.012%</td></tr>
+                    <tr><td>英格蘭每年產生的開發增值（2016–17）</td><td class="num">184 億英鎊</td></tr>
+                    <tr><td>規劃機制實際捕捉到的比例</td><td class="num">最多 27%</td></tr>
+                    <tr><td>農地每公頃</td><td class="num">2.5 萬英鎊</td></tr>
+                    <tr><td>同一塊地取得住宅許可後</td><td class="num">195 萬英鎊 — 78 倍</td></tr>
+                    <tr><td>所有土地增值捕捉機制合計，佔公共收入比重</td><td class="num">不到 1%</td></tr>
+                </tbody>
+            </table>
+            </div>
+            <p class="src">資料來源：劍橋大學土地經濟系 CIL 收入研究（2026）、開發稅政策報告（2025）；英國議會土地增值捕捉調查書面證詞。</p>
+
+            <p>一個由公共許可行為創造的 78 倍增值，公眾幾乎全部拿不回來——這不是設計失誤，而是關於「這筆增益該記在誰的帳上」的決定。</p>
+
+            <h2>六、GLVCS 的四道防護</h2>
+            <p>土地增值捕捉一旦被做成粗糙的財產稅，就會失敗。全球土地增值捕捉標準（GLVCS）定了四個條件，每一個條件對應一個具體的反對意見。</p>
+            <h3>1. 稅基定義為「位置增值」</h3>
+            <p>只有公共投資、集聚與許可帶來的被動上漲可課；所有權人自行興建與改良所創造的價值，不列入。這是「捕捉」與「課建築」的分界線。</p>
+            <h3>2. 建築物免徵</h3>
+            <p>建築會折舊，土地不會。課建築等於懲罰維護、獎勵荒廢；免徵之後誘因反轉：閒置土地變成有成本的選擇，興建成為便宜的選擇。</p>
+            <h3>3. 開徵時收入中性</h3>
+            <p>徵收土地增值的同時，廢除交易稅、印花稅這類懲罰流動、壓抑市場的稅目。納稅人的總負擔不必上升，改變的只是結構：從對勞動與交易課稅，轉為對位置課稅。</p>
+            <h3>4. 十年估值過渡</h3>
+            <p>評定值以公開時程，在十年內逐步貼近市價。沒有一個持有人會在一年內遭遇現金流斷裂，也沒有一個政府有機會因為政治理由而長期低估。</p>
+
+            <h2>七、真的徵起來是多少</h2>
+            <p>用保守假設：土地 2.5 倍 GDP，實質年增值 2%，年增值約為 GDP 的 5%。捕捉一半，也就是 50%–80% 區間的下限，約為 <strong>GDP 的 2.5%</strong>——是 OECD 今天全部不動產經常稅收的兩倍半。</p>
+            <p>換成英國的絕對數字：6.3 兆的 1%，是<strong>每年 630 億英鎊</strong>，超過英國全年國防預算。</p>
+            <p>兩個必須說明的界線。第一，這是稅基的規模，不是淨入庫：估值成本、豁免、過渡期減免、政治折價都會削減它，合理的規劃區間是 <strong>GDP 的 1.5%–3%</strong>，那仍然等於多數發達國家全部的企業所得稅，或全部的國防支出。第二，它不是萬能機器：它替代一個正在消失的稅基，不會創造無限的能力。</p>
+
+            <h2>八、為什麼這是最後一條路</h2>
+            <ul>
+                <li><strong>提高勞動稅：</strong>稅基正在萎縮，而萎縮本身就是待解的問題。</li>
+                <li><strong>繼續舉債：</strong>利息吃掉改革所需的財政空間，而那個空間關閉得最快的，正是最需要它的那十年。</li>
+                <li><strong>印鈔：</strong>通膨是對所有不持有土地的人課稅，那是多數人，也是正當性最低的一種稅。</li>
+                <li><strong>限制 AI：</strong>犧牲生產力、管不住其他司法管轄區，而且無論如何都修復不了文憑溢價。</li>
+                <li><strong>捕捉土地增值：</strong>唯一不會遷徙、不能記到境外、並且隨公共投資增長而不是隨就業萎縮的稅基。</li>
+            </ul>
+            <p>增值留在土地所在的地方。其餘的一切——所有權人、控股公司、記帳管轄區——都可以在四十八小時內離開。整個論證就在這個不對稱上。</p>
+
+            <div class="note">
+                <strong>資料備註</strong>
+                麥肯錫全球研究院《全球資產負債表的興起》（2021）、《全球資產負債表 2022》——十國土地價值對 GDP 倍數、淨財富結構、房地產增益拆解。<br>
+                英國國家統計局《全國資產負債表》（2025）、《住宅底下土地估值研究》（2022）——英國土地價值序列。<br>
+                OECD《稅收統計 2025》、OECD 經濟調查——財產稅比重與約 1% GDP 平均值。<br>
+                IMF《開發中國家的財產稅改革》——開發中國家收益水準與名目稅率區間。<br>
+                劍橋大學土地經濟系——CIL 收入研究（2026）、開發稅政策報告（2025）。<br>
+                英國議會土地增值捕捉調查書面證詞——增值倍數與佔公共收入比重。
+            </div>
+
+            <div class="footer">
+                GFI Flow Intelligence · 治理流程情報
+                <div class="footer-links">
+                    <a href="/index.html">首頁</a>
+                    <a href="/g20_capital_containment.html">G20 圍堵</a>
+                    <a href="/gl-framework-origin.html">GL 框架</a>
+                    <a href="/gl-ledger-layer.html">帳本層</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ======================== 简体中文 ======================== -->
+        <div class="lang-zh-hans" id="content-zh-hans">
+            <h1>土地增值税基审计</h1>
+            <p class="subtitle">1–4 倍 GDP 的存量 · 每年只征走 0.4% · GFI Flow Intelligence</p>
+            <p class="intro">文凭到就业、就业到收入、收入到税基，这条链正在断裂；AI 让断裂加速。对于仍然打算治理的国家，只剩一组税基还没有被动用，而它现在可以被测量。这一页写出它有多大、今天实际征走多少、以及这笔增值是谁创造的。</p>
+
+            <div class="claim">
+                <p class="claim-label">真正的围堵对象</p>
+                <p class="claim-main">增值搬不走，能搬走的是记账地点和所有权人。</p>
+                <p class="claim-gap">所以要围堵的不是资本，是「增值可以在哪里被记账」的选择权。</p>
+            </div>
+
+            <h2>一、旧税基为什么撑不住</h2>
+            <p>战后西方的整套财政架构，建立在一个假设上：受过训练的人是稀缺的，而这份稀缺可以被认证、被雇用、被课税。</p>
+            <ul>
+                <li><strong>学历膨胀</strong>早在 AI 出现之前就吃掉了稀缺溢价。毕业的人变多，需要他们所学的职位变少。</li>
+                <li><strong>雇佣关系碎裂</strong>成合同、外包、平台工作，三者都不再承载与正式职位同等的薪资税基。</li>
+                <li><strong>收入停滞</strong>，报酬向资产端移动——而资产的实质税负远低于薪资。</li>
+                <li><strong>AI 拿走的是假设本身。</strong>阅读、整合、起草、基础专业判断，正是文凭过去所认证的东西。当这些产出的边际流程成本趋近于零，文凭就不再为任何东西定价。</li>
+            </ul>
+            <p>这不是说 AI 消灭所有工作。历次技术革命都创造新岗位。差别在于：过去的新岗位需要大量受训人力作为中间载体，那就是应税薪资；本轮的产出不再需要一个庞大的受训群体在背后支撑，新增职位既少且高度专门，填不回那个基数。</p>
+            <p>光是机制本身，不需要数字就能看懂。所以下面的数字不是装饰，是规模的证明。</p>
+
+            <h2>二、税基有多大</h2>
+            <div class="tbl-wrap">
+            <table>
+                <thead><tr><th>指标</th><th>数值</th></tr></thead>
+                <tbody>
+                    <tr><td>土地价值相对 GDP（十国样本）</td><td class="num">低于 1 倍 至 近 4 倍</td></tr>
+                    <tr><td>— 最低：芬兰、墨西哥</td><td class="num">低于 1 倍</td></tr>
+                    <tr><td>— 最高：澳大利亚、西班牙、新西兰</td><td class="num">约 4 倍</td></tr>
+                    <tr><td>全球净财富（2020）</td><td class="num">510 万亿美元＝6.1 倍全球 GDP</td></tr>
+                    <tr><td>房地产占实体资产比重</td><td class="num">68%</td></tr>
+                    <tr><td>英国土地价值（2020）</td><td class="num">6.3 万亿英镑，约占净财富六成</td></tr>
+                    <tr><td>英国土地价值（2024／2025）</td><td class="num">7.1 万亿／6.9 万亿英镑</td></tr>
+                    <tr><td>英国土地价值对 GDP（约 2.9 万亿）</td><td class="num">约 2.3 倍</td></tr>
+                </tbody>
+            </table>
+            </div>
+            <p class="src">资料来源：麦肯锡全球研究院《全球资产负债表的兴起》（2021、2022）；英国国家统计局全国资产负债表（2025）与土地估值研究（2022）。</p>
+
+            <p>土地不是边角项目。在若干发达经济体，它是全国资产负债表上最大的单一资产，比全部生产性资本加起来还大。这就是那个税基。</p>
+
+            <h2>三、现在实际征走多少</h2>
+            <div class="stats">
+                <div class="stat"><span class="stat-num">约 1%</span><span class="stat-lbl">GDP — OECD 国家不动产经常税平均（2023）</span></div>
+                <div class="stat"><span class="stat-num">0.6%</span><span class="stat-lbl">GDP — 发展中国家财产税收入水平</span></div>
+                <div class="stat"><span class="stat-num">0.4%</span><span class="stat-lbl">土地价值 — 由前两项推出的有效年税率</span></div>
+            </div>
+            <p>多数国家的名义税率落在 0.5% 至 1.0% 之间，课在落后于市价的评定值上，税基通常还把建筑物一并算进去，而最大的持有者往往在豁免名单里。</p>
+            <div class="tbl-wrap">
+            <table>
+                <thead><tr><th>指标</th><th>数值</th></tr></thead>
+                <tbody>
+                    <tr><td>财产税占税收总额比重（OECD，1965）</td><td class="num">7.9%</td></tr>
+                    <tr><td>同上（2023）</td><td class="num">5.1%</td></tr>
+                    <tr><td>评定值上的典型名义税率</td><td class="num">0.5% – 1.0%</td></tr>
+                </tbody>
+            </table>
+            </div>
+            <p class="src">资料来源：OECD《税收统计 2025》；OECD 经济调查（捷克 2025）之 1% 平均值；IMF《发展中国家的财产税改革》。</p>
+
+            <p>算术很简单，而且它就是整个论证：土地约值 2.5 倍 GDP，税收约 1% GDP，等于<strong>每年只征走土地价值的 0.4%</strong>。税是存在的；被排除在账本之外的，是那个税基。</p>
+
+            <h2>四、增值是谁创造的</h2>
+            <p>2000 到 2020 年，全球房地产财富增长的拆解没有模糊空间：</p>
+            <ul>
+                <li><strong>55%</strong> 来自地价上涨。</li>
+                <li><strong>24%</strong> 来自建筑成本上升。</li>
+                <li><strong>21%</strong> 来自真正的净新增投资，也就是实际的兴建与改良。</li>
+            </ul>
+            <p>超过一半的增益是位置性的。它不是所有权人的劳动或资本生产出来的，而是道路、学校、轨道、治安、集聚，以及「别人也搬来了」这件事生产出来的。所有权人在那段时间做的唯一一件事，是持有权状；做实事的是社会。</p>
+
+            <h2>五、捕捉失败的实证</h2>
+            <p>英格兰是最干净的测试案例，因为它专门造了一个工具，而且可以被稽核。</p>
+            <div class="tbl-wrap">
+            <table>
+                <thead><tr><th>指标</th><th>数值</th></tr></thead>
+                <tbody>
+                    <tr><td>社区基础设施税（CIL）累计征收（2010–2025）</td><td class="num">66 亿英镑</td></tr>
+                    <tr><td>2019–20 以来年均征收</td><td class="num">7.65 亿英镑</td></tr>
+                    <tr><td>占英国土地价值（6.3 万亿）比重</td><td class="num">每年 0.012%</td></tr>
+                    <tr><td>英格兰每年产生的开发增值（2016–17）</td><td class="num">184 亿英镑</td></tr>
+                    <tr><td>规划机制实际捕捉到的比例</td><td class="num">最多 27%</td></tr>
+                    <tr><td>农地每公顷</td><td class="num">2.5 万英镑</td></tr>
+                    <tr><td>同一块地取得住宅许可后</td><td class="num">195 万英镑 — 78 倍</td></tr>
+                    <tr><td>所有土地增值捕捉机制合计，占公共收入比重</td><td class="num">不到 1%</td></tr>
+                </tbody>
+            </table>
+            </div>
+            <p class="src">资料来源：剑桥大学土地经济系 CIL 收入研究（2026）、开发税政策报告（2025）；英国议会土地增值捕捉调查书面证词。</p>
+
+            <p>一个由公共许可行为创造的 78 倍增值，公众几乎全部拿不回来——这不是设计失误，而是关于「这笔增益该记在谁的账上」的决定。</p>
+
+            <h2>六、GLVCS 的四道防护</h2>
+            <p>土地增值捕捉一旦被做成粗糙的财产税，就会失败。全球土地增值捕捉标准（GLVCS）定了四个条件，每一个条件对应一个具体的反对意见。</p>
+            <h3>1. 税基定义为「位置增值」</h3>
+            <p>只有公共投资、集聚与许可带来的被动上涨可课；所有权人自行兴建与改良所创造的价值，不列入。这是「捕捉」与「课建筑」的分界线。</p>
+            <h3>2. 建筑物免征</h3>
+            <p>建筑会折旧，土地不会。课建筑等于惩罚维护、奖励荒废；免征之后诱因反转：闲置土地变成有成本的选择，兴建成为便宜的选择。</p>
+            <h3>3. 开征时收入中性</h3>
+            <p>征收土地增值的同时，废除交易税、印花税这类惩罚流动、压抑市场的税目。纳税人的总负担不必上升，改变的只是结构：从对劳动与交易课税，转为对位置课税。</p>
+            <h3>4. 十年估值过渡</h3>
+            <p>评定值以公开时程，在十年内逐步贴近市价。没有一个持有人会在一年内遭遇现金流断裂，也没有一个政府有机会因为政治理由而长期低估。</p>
+
+            <h2>七、真的征起来是多少</h2>
+            <p>用保守假设：土地 2.5 倍 GDP，实质年增值 2%，年增值约为 GDP 的 5%。捕捉一半，也就是 50%–80% 区间的下限，约为 <strong>GDP 的 2.5%</strong>——是 OECD 今天全部不动产经常税收的两倍半。</p>
+            <p>换成英国的绝对数字：6.3 万亿的 1%，是<strong>每年 630 亿英镑</strong>，超过英国全年国防预算。</p>
+            <p>两个必须说明的界线。第一，这是税基的规模，不是净入库：估值成本、豁免、过渡期减免、政治折价都会削减它，合理的规划区间是 <strong>GDP 的 1.5%–3%</strong>，那仍然等于多数发达国家全部的企业所得税，或全部的国防支出。第二，它不是万能机器：它替代一个正在消失的税基，不会创造无限的能力。</p>
+
+            <h2>八、为什么这是最后一条路</h2>
+            <ul>
+                <li><strong>提高劳动税：</strong>税基正在萎缩，而萎缩本身就是待解的问题。</li>
+                <li><strong>继续举债：</strong>利息吃掉改革所需的财政空间，而那个空间关闭得最快的，正是最需要它的那十年。</li>
+                <li><strong>印钞：</strong>通胀是对所有不持有土地的人课税，那是多数人，也是正当性最低的一种税。</li>
+                <li><strong>限制 AI：</strong>牺牲生产力、管不住其他司法管辖区，而且无论如何都修复不了文凭溢价。</li>
+                <li><strong>捕捉土地增值：</strong>唯一不会迁徙、不能记到境外、并且随公共投资增长而不是随就业萎缩的税基。</li>
+            </ul>
+            <p>增值留在土地所在的地方。其余的一切——所有权人、控股公司、记账管辖区——都可以在四十八小时内离开。整个论证就在这个不对称上。</p>
+
+            <div class="note">
+                <strong>资料来源</strong>
+                麦肯锡全球研究院《全球资产负债表的兴起》（2021）、《全球资产负债表 2022》——十国土地价值对 GDP 倍数、净财富结构、房地产增益拆解。<br>
+                英国国家统计局《全国资产负债表》（2025）、《住宅底下土地估值研究》（2022）——英国土地价值序列。<br>
+                OECD《税收统计 2025》、OECD 经济调查——财产税比重与约 1% GDP 平均值。<br>
+                IMF《发展中国家的财产税改革》——发展中国家收益水平与名义税率区间。<br>
+                剑桥大学土地经济系——CIL 收入研究（2026）、开发税政策报告（2025）。<br>
+                英国议会土地增值捕捉调查书面证词——增值倍数与占公共收入比重。
+            </div>
+
+            <div class="footer">
+                GFI Flow Intelligence · 治理流程情报
+                <div class="footer-links">
+                    <a href="/index.html">首页</a>
+                    <a href="/g20_capital_containment.html">G20 围堵</a>
+                    <a href="/gl-framework-origin.html">GL 框架</a>
+                    <a href="/gl-ledger-layer.html">账本层</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ======================== Español ======================== -->
+        <div class="lang-es" id="content-es">
+            <h1>Auditoría de la Base Imponible del Suelo</h1>
+            <p class="subtitle">1–4× PIB de stock · 0,4% recaudado al año · GFI Flow Intelligence</p>
+            <p class="intro">La cadena del diploma al empleo, del empleo al ingreso y del ingreso a la base imponible se está rompiendo, y la IA acelera la ruptura. Para un Estado que aún pretende gobernar, queda una sola base sin utilizar, y ahora puede medirse. Esta página expone su tamaño, cuánto se recauda realmente hoy y quién crea ese valor.</p>
+
+            <div class="claim">
+                <p class="claim-label">Qué se cerca en realidad</p>
+                <p class="claim-main">El incremento no se mueve. Lo que se mueve es el lugar de contabilización y el titular registral.</p>
+                <p class="claim-gap">Por eso lo que se cerca no es el capital, sino el derecho a elegir <em>dónde</em> se contabiliza el incremento.</p>
+            </div>
+
+            <h2>I. Por qué la base antigua no se sostiene</h2>
+            <p>Toda la arquitectura fiscal de Occidente desde la posguerra descansa en un supuesto: la persona formada es escasa, y esa escasez puede certificarse, contratarse y gravarse.</p>
+            <ul>
+                <li><strong>La inflación de credenciales</strong> ya había erosionado la prima de escasez mucho antes de la IA. Más titulados, menos puestos que exijan lo que estudiaron.</li>
+                <li><strong>El empleo se fragmentó</strong> en contratos, externalización y plataformas, ninguno con la misma base salarial que un puesto permanente.</li>
+                <li><strong>El ingreso se estancó</strong> mientras los rendimientos migraban a los activos, gravados mucho más levemente que el salario.</li>
+                <li><strong>La IA se lleva el supuesto mismo.</strong> Leer, sintetizar, redactar y emitir juicio profesional básico eran precisamente las cosas que un diploma certificaba. Cuando eso se produce con un coste de proceso marginal cercano a cero, el diploma deja de fijar precio a nada.</li>
+            </ul>
+            <p>No se sostiene que la IA elimine todo el trabajo. Cada ola anterior creó puestos nuevos. La diferencia es que antes esos puestos requerían una masa de intermediarios humanos formados, es decir, nómina gravable. Esta ola produce resultados sin necesitar una cohorte formada detrás. Los puestos nuevos son pocos y muy especializados; no rellenan la base.</p>
+            <p>El mecanismo se entiende sin cifras. Por eso las cifras siguientes no son ornamento: son prueba de escala.</p>
+
+            <h2>II. Cuánto vale la base</h2>
+            <div class="tbl-wrap">
+            <table>
+                <thead><tr><th>Indicador</th><th>Valor</th></tr></thead>
+                <tbody>
+                    <tr><td>Valor del suelo respecto al PIB (muestra de diez economías)</td><td class="num">de menos de 1× a casi 4×</td></tr>
+                    <tr><td>— mínimo: Finlandia, México</td><td class="num">&lt; 1×</td></tr>
+                    <tr><td>— máximo: Australia, España, Nueva Zelanda</td><td class="num">≈ 4×</td></tr>
+                    <tr><td>Patrimonio neto global, 2020</td><td class="num">510 billones USD = 6,1× PIB mundial</td></tr>
+                    <tr><td>Inmobiliario sobre activos reales</td><td class="num">68%</td></tr>
+                    <tr><td>Valor del suelo en el Reino Unido, 2020</td><td class="num">6,3 billones £ ≈ 60% del patrimonio neto</td></tr>
+                    <tr><td>Reino Unido, 2024 / 2025</td><td class="num">7,1 / 6,9 billones £</td></tr>
+                    <tr><td>Suelo frente al PIB británico (≈2,9 billones £)</td><td class="num">≈ 2,3×</td></tr>
+                </tbody>
+            </table>
+            </div>
+            <p class="src">Fuentes: McKinsey Global Institute, <em>The rise and rise of the global balance sheet</em> (2021, 2022); ONS, National Balance Sheet (2025) y estudios de estimación del suelo (2022).</p>
+
+            <p>El suelo no es un rubro marginal. En varias economías avanzadas es el mayor activo individual del balance nacional, más que todo el capital producido junto. Esa es la base.</p>
+
+            <h2>III. Cuánto se recauda en realidad</h2>
+            <div class="stats">
+                <div class="stat"><span class="stat-num">≈1%</span><span class="stat-lbl">del PIB — media OCDE del impuesto recurrente sobre inmuebles, 2023</span></div>
+                <div class="stat"><span class="stat-num">0,6%</span><span class="stat-lbl">del PIB — recaudación inmobiliaria en economías en desarrollo</span></div>
+                <div class="stat"><span class="stat-num">0,4%</span><span class="stat-lbl">del valor del suelo — tasa anual efectiva implícita</span></div>
+            </div>
+            <p>Los tipos nominales se sitúan entre el 0,5% y el 1,0%, aplicados a valoraciones que van por detrás del mercado, sobre una base que suele incluir también la construcción y que a menudo exime a los mayores tenedores.</p>
+            <div class="tbl-wrap">
+            <table>
+                <thead><tr><th>Indicador</th><th>Valor</th></tr></thead>
+                <tbody>
+                    <tr><td>Impuestos sobre la propiedad en el total tributario, OCDE, 1965</td><td class="num">7,9%</td></tr>
+                    <tr><td>Ídem, 2023</td><td class="num">5,1%</td></tr>
+                    <tr><td>Tipo nominal típico sobre valor catastral</td><td class="num">0,5% – 1,0%</td></tr>
+                </tbody>
+            </table>
+            </div>
+            <p class="src">Fuentes: OECD Revenue Statistics 2025; OECD Economic Surveys (Chequia 2025) para la media del 1%; IMF, <em>Property Tax Reform in Developing Countries</em>.</p>
+
+            <p>La aritmética es simple y constituye todo el argumento: suelo por valor de unas 2,5 veces el PIB, gravado en torno al 1% del PIB, significa que se recauda <strong>alrededor del 0,4% del valor del suelo cada año</strong>. El impuesto existe; lo que se ha excluido del libro es la base.</p>
+
+            <h2>IV. Quién crea el incremento</h2>
+            <p>Entre 2000 y 2020, la descomposición de las ganancias inmobiliarias globales no admite ambigüedad:</p>
+            <ul>
+                <li><strong>55%</strong> por subida de los precios del suelo.</li>
+                <li><strong>24%</strong> por mayores costes de construcción.</li>
+                <li><strong>21%</strong> por inversión neta nueva: construcción y mejora efectivas.</li>
+            </ul>
+            <p>Más de la mitad de la ganancia es locacional. No la produjo el trabajo ni el capital del propietario, sino las carreteras, las escuelas, el transporte, la seguridad, la aglomeración y el simple hecho de que otros llegaron. El propietario sostuvo el título mientras la sociedad hacía el trabajo.</p>
+
+            <h2>V. La evidencia del fracaso de captura</h2>
+            <p>Inglaterra es el caso de prueba más limpio, porque construyó un instrumento específico y puede auditarse.</p>
+            <div class="tbl-wrap">
+            <table>
+                <thead><tr><th>Indicador</th><th>Valor</th></tr></thead>
+                <tbody>
+                    <tr><td>Community Infrastructure Levy recaudado, 2010–2025</td><td class="num">6,6 mil millones £</td></tr>
+                    <tr><td>Media anual desde 2019–20</td><td class="num">765 millones £</td></tr>
+                    <tr><td>Sobre el valor del suelo británico (6,3 billones £)</td><td class="num">0,012% anual</td></tr>
+                    <tr><td>Valor de desarrollo generado en Inglaterra, 2016–17</td><td class="num">18,4 mil millones £/año</td></tr>
+                    <tr><td>Parte que captura el sistema de planificación</td><td class="num">como máximo 27%</td></tr>
+                    <tr><td>Suelo agrícola por hectárea</td><td class="num">25.000 £</td></tr>
+                    <tr><td>Ese mismo suelo con permiso residencial</td><td class="num">1,95 millones £ — 78×</td></tr>
+                    <tr><td>Todos los mecanismos de captura, sobre ingresos públicos</td><td class="num">menos del 1%</td></tr>
+                </tbody>
+            </table>
+            </div>
+            <p class="src">Fuentes: Universidad de Cambridge, Department of Land Economy, estudio de ingresos CIL (2026) y documento de política sobre impuestos al desarrollo (2025); comparecencia escrita ante el Parlamento británico.</p>
+
+            <p>Una revalorización de 78 veces creada por un acto público de autorización, de la que el público no recupera casi nada, no es un fallo de diseño. Es una decisión sobre en qué libro debe contabilizarse el incremento.</p>
+
+            <h2>VI. Cuatro salvaguardas del diseño GLVCS</h2>
+            <p>La captura del valor del suelo fracasa cuando se implementa como un impuesto inmobiliario tosco. El Estándar Global de Captura del Valor del Suelo fija cuatro condiciones, y cada una responde a una objeción concreta.</p>
+            <h3>1. La base se define solo como incremento locacional</h3>
+            <p>Solo es gravable la subida pasiva causada por inversión pública, aglomeración y autorización. El valor creado por la construcción y mejora del propio titular queda excluido. Esa es la línea entre capturar y gravar el edificio.</p>
+            <h3>2. Exención de la construcción</h3>
+            <p>Los edificios se deprecian; el suelo no. Gravar la estructura castiga el mantenimiento y premia el abandono. Eximirla invierte el incentivo: retener suelo ocioso se vuelve costoso y construir, barato.</p>
+            <h3>3. Neutralidad recaudatoria en la introducción</h3>
+            <p>La captura se introduce suprimiendo impuestos sobre transmisiones, timbres y figuras que penalizan la movilidad y reprimen el mercado. La carga total del contribuyente no tiene por qué subir; cambia su composición: del trabajo y el intercambio a la localización.</p>
+            <h3>4. Transición decenal de valoración</h3>
+            <p>Los valores catastrales convergen al mercado a lo largo de una década, con calendarios publicados, de modo que ningún titular sufra un shock de liquidez y ningún gobierno tenga incentivo a infravalorar por razones políticas.</p>
+
+            <h2>VII. Cuánto rendiría la captura plena</h2>
+            <p>Con supuestos conservadores —suelo a 2,5 veces el PIB y apreciación real anual del 2%— el incremento anual ronda el 5% del PIB. Capturar la mitad, el límite inferior del rango 50%–80%, rinde cerca del <strong>2,5% del PIB</strong>: dos veces y media lo que la OCDE recauda hoy por todo concepto inmobiliario recurrente.</p>
+            <p>En términos absolutos para el Reino Unido: el 1% de 6,3 billones son <strong>63.000 millones de libras al año</strong>, más que todo el presupuesto de defensa.</p>
+            <p>Dos límites honestos. Primero, este es el tamaño de la base, no el rendimiento neto: costes de valoración, exenciones, alivios transitorios y descuento político lo reducen; un rango realista de planificación es <strong>1,5%–3% del PIB</strong>, que aun así equivale a todo el impuesto de sociedades o a todo el gasto de defensa de la mayoría de economías avanzadas. Segundo, no es una máquina de financiarlo todo: sustituye una base que desaparece, no crea capacidad ilimitada.</p>
+
+            <h2>VIII. Por qué es la última vía viable</h2>
+            <ul>
+                <li><strong>Subir impuestos al trabajo:</strong> la base se contrae, y esa contracción es el problema que se pretende resolver.</li>
+                <li><strong>Endeudarse más:</strong> los intereses consumen el espacio fiscal que la reforma necesita, y ese espacio se cierra más rápido justo en la década en que hace falta.</li>
+                <li><strong>Emitir:</strong> la inflación es un impuesto sobre todos los que no poseen suelo, que son la mayoría, y es el menos legítimo disponible.</li>
+                <li><strong>Restringir la IA:</strong> sacrifica productividad, no se puede imponer a otras jurisdicciones y no restaura la prima del diploma.</li>
+                <li><strong>Capturar el valor del suelo:</strong> la única base que no migra, no puede contabilizarse offshore y crece con la inversión pública en lugar de encogerse con el empleo.</li>
+            </ul>
+            <p>El incremento se queda donde está el suelo. Todo lo demás —el propietario, la sociedad holding, la jurisdicción de contabilización— puede irse en cuarenta y ocho horas. Toda la tesis está en esa asimetría.</p>
+
+            <div class="note">
+                <strong>FUENTES</strong>
+                McKinsey Global Institute, <em>The rise and rise of the global balance sheet</em> (2021) y <em>Global balance sheet 2022</em>: valor del suelo respecto al PIB en diez economías, composición del patrimonio y descomposición de las ganancias inmobiliarias.<br>
+                Office for National Statistics (Reino Unido), <em>National balance sheet estimates</em> (2025) e <em>Improving estimates of land underlying dwellings</em> (2022): series del valor del suelo británico.<br>
+                OECD, <em>Revenue Statistics 2025</em> y OECD Economic Surveys: peso de los impuestos inmobiliarios y media del 1% del PIB.<br>
+                IMF, <em>Property Tax Reform in Developing Countries</em>: recaudación en economías en desarrollo y rango de tipos nominales.<br>
+                University of Cambridge, Department of Land Economy: estudio de ingresos CIL (2026) y documento de política sobre impuestos al desarrollo (2025).<br>
+                Comparecencia escrita ante el Parlamento británico, investigación sobre captura del valor del suelo: múltiplos de revalorización y peso en los ingresos públicos.
+            </div>
+
+            <div class="footer">
+                GFI Flow Intelligence · Governance Flow Intelligence
+                <div class="footer-links">
+                    <a href="/index.html">INICIO</a>
+                    <a href="/g20_capital_containment.html">CONTENCIÓN G20</a>
+                    <a href="/gl-framework-origin.html">MARCO GL</a>
+                    <a href="/gl-ledger-layer.html">CAPA DE REGISTRO</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        (function () {
+            var MAP = { 'en': 'content-en', 'tw': 'content-zh-hant', 'cn': 'content-zh-hans', 'es': 'content-es' };
+            var LANGS = { 'en': 'en', 'tw': 'zh-Hant', 'cn': 'zh-Hans', 'es': 'es' };
+            var ALL = ['content-en', 'content-zh-hant', 'content-zh-hans', 'content-es'];
+            var btns = document.querySelectorAll('[data-lang-btn]');
+
+            function setLang(code) {
+                if (!MAP[code]) { code = 'en'; }
+                ALL.forEach(function (id) {
+                    var el = document.getElementById(id);
+                    if (el) { el.classList.toggle('active', id === MAP[code]); }
+                });
+                for (var i = 0; i < btns.length; i++) {
+                    btns[i].classList.toggle('on', btns[i].getAttribute('data-lang-btn') === code);
+                }
+                document.documentElement.setAttribute('lang', LANGS[code]);
+                try { localStorage.setItem('gfi_lang', code); } catch (e) {}
+                var url = new URL(window.location.href);
+                if (url.searchParams.get('lang') !== code) {
+                    url.searchParams.set('lang', code);
+                    try { history.replaceState(null, '', url.toString()); } catch (e) {}
+                }
+            }
+
+            var params = new URLSearchParams(window.location.search);
+            var initial = params.get('lang');
+            if (!MAP[initial]) {
+                try { initial = localStorage.getItem('gfi_lang'); } catch (e) { initial = null; }
+            }
+            if (!MAP[initial]) { initial = 'en'; }
+            setLang(initial);
+
+            for (var i = 0; i < btns.length; i++) {
+                btns[i].addEventListener('click', function () {
+                    setLang(this.getAttribute('data-lang-btn'));
+                    window.scrollTo(0, 0);
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
