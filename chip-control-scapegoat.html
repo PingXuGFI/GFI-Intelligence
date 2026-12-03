@@ -13,26 +13,10 @@
   body{
     background:var(--bg); color:var(--ink);
     font-family:"Noto Serif TC","Songti TC","Georgia",serif;
-    line-height:1.9; padding:0 0 80px;
-  }
-  .langbar{
-    position:sticky; top:0; z-index:10;
-    display:flex; gap:8px; justify-content:center; flex-wrap:wrap;
-    padding:14px 16px; background:rgba(247,246,243,.95);
-    border-bottom:1px solid var(--line); backdrop-filter:blur(6px);
-  }
-  .langbar button{
-    font-family:inherit; font-size:14px; cursor:pointer;
-    padding:6px 16px; border-radius:20px;
-    border:1px solid var(--line); background:var(--card); color:var(--muted);
-    transition:.2s;
-  }
-  .langbar button:hover{border-color:var(--accent);color:var(--accent);}
-  .langbar button.active{
-    background:var(--accent); color:#fff; border-color:var(--accent);
+    line-height:1.9; padding:56px 0 80px;
   }
   article{
-    max-width:720px; margin:48px auto 0; padding:0 24px;
+    max-width:720px; margin:72px auto 0; padding:0 24px;
   }
   h1{
     font-size:clamp(26px,4vw,38px); line-height:1.35;
@@ -49,15 +33,37 @@
   [data-lang]{display:none;}
   [data-lang].show{display:block; animation:fade .35s ease;}
   @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
-  .topbar{
-    display:flex; align-items:center; justify-content:space-between;
-    padding:10px clamp(16px,4vw,40px);
-    border-bottom:1px solid var(--line); background:var(--card);
-    font-family:"SF Mono","DM Mono",ui-monospace,monospace;
-    font-size:11px; letter-spacing:.08em; color:var(--muted);
+  .topnav{
+    position:fixed; top:0; left:0; right:0; z-index:1000; height:56px;
+    padding:0 clamp(16px,4vw,40px); display:flex; align-items:center; justify-content:space-between;
+    background:rgba(11,18,32,.94); backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(255,255,255,.08);
   }
-  .topbar a{color:var(--accent); text-decoration:none; border:1px solid var(--line); padding:5px 12px; border-radius:16px;}
-  .topbar a:hover{border-color:var(--accent);}
+  .topnav a{
+    font-family:"SF Mono","DM Mono",ui-monospace,monospace; font-size:11px; letter-spacing:.08em;
+    text-decoration:none; color:#9FE870; padding:6px 14px; border-radius:20px;
+    border:1px solid rgba(159,232,112,.3);
+  }
+  .topnav a:hover{background:rgba(159,232,112,.1); border-color:#9FE870;}
+  .topnav-title{font-family:"SF Mono","DM Mono",ui-monospace,monospace; font-size:11px; letter-spacing:.1em; color:#9fb0c8; opacity:.65;}
+  .lang-switch{
+    position:fixed; top:68px; right:20px; z-index:1000; display:flex; gap:3px; padding:5px 6px;
+    background:rgba(11,18,32,.95); backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.1); border-radius:20px;
+    box-shadow:0 2px 10px rgba(0,0,0,.28); user-select:none;
+  }
+  .lang-switch button{
+    background:transparent; border:none; cursor:pointer; font-family:inherit;
+    font-size:13px; font-weight:600; letter-spacing:.04em; color:#9fb0c8;
+    padding:4px 10px; border-radius:14px; transition:all .18s ease;
+  }
+  .lang-switch button:hover{color:var(--accent);}
+  .lang-switch button.on{background:var(--accent); color:#fff;}
+  @media (max-width:600px){
+    .topnav-title{display:none;}
+    .lang-switch{top:12px; right:10px; padding:4px 5px;}
+    .lang-switch button{font-size:11px; padding:3px 8px;}
+  }
   .footlinks{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;}
   .footlinks a{color:var(--accent); text-decoration:none; font-size:12px; border:1px solid var(--line); padding:5px 11px; border-radius:14px;}
   .footlinks a:hover{border-color:var(--accent);}
@@ -70,17 +76,12 @@
 </head>
 <body>
 
-<div class="topbar">
+<div class="topnav">
   <a href="/index.html">← Home</a>
-  <span>GFI · CHIP CONTROL SCAPEGOAT</span>
+  <div class="topnav-title">GFI · CHIP CONTROL SCAPEGOAT</div>
 </div>
 
-<nav class="langbar">
-  <button data-target="zh-Hant" class="active">繁體中文</button>
-  <button data-target="zh-Hans">简体中文</button>
-  <button data-target="en">English</button>
-  <button data-target="es">Español</button>
-</nav>
+<div class="lang-switch" id="langSwitch"><button data-lang-btn="en">EN</button><button data-lang-btn="tw" class="on">繁</button><button data-lang-btn="cn">簡</button><button data-lang-btn="es">ES</button></div>
 
 <!-- ========== 繁體中文 ========== -->
 <article data-lang="zh-Hant" class="show">
@@ -229,8 +230,9 @@
 
   function setLang(code, remember) {
     var target = ALIAS[code] || 'en';
-    document.querySelectorAll('.langbar button').forEach(function(b) {
-      b.classList.toggle('active', b.dataset.target === target);
+    var key = STORE[target];
+    document.querySelectorAll('[data-lang-btn]').forEach(function(b) {
+      b.classList.toggle('on', b.getAttribute('data-lang-btn') === key);
     });
     document.querySelectorAll('article[data-lang]').forEach(function(a) {
       a.classList.toggle('show', a.dataset.lang === target);
@@ -242,9 +244,9 @@
     }
   }
 
-  document.querySelectorAll('.langbar button').forEach(function(btn) {
+  document.querySelectorAll('[data-lang-btn]').forEach(function(btn) {
     btn.addEventListener('click', function() {
-      var target = this.dataset.target;
+      var target = ALIAS[this.getAttribute('data-lang-btn')] || 'en';
       setLang(target);
       var url = new URL(window.location.href);
       url.searchParams.set('lang', STORE[target]);
