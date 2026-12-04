@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>泡沫的骨架：AI 敘事、場面話，與中美的兩本帳 | GFI</title>
+<meta name="description" content="AI 泡沫的爭論一直在問誰的模型更強。真正的分歧在兩本帳：金融帳記折舊與估值，實體帳記電與工期。">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;700&display=swap">
+<style>
+  :root{
+    --bg:#0b1220; --card:#111a2b; --ink:#f8fbff; --muted:#c7d2e3; --soft:#9fb0c8;
+    --accent:#eab308; --link:#7DD3FC; --line:rgba(255,255,255,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans TC","Noto Sans SC",sans-serif;
+    line-height:1.9; padding:56px 0 80px;
+  }
+  article{max-width:720px; margin:72px auto 0; padding:0 24px;}
+  .kicker{
+    font-family:ui-monospace,"SF Mono",monospace; font-size:10px; letter-spacing:.14em;
+    color:var(--accent); text-transform:uppercase; margin-bottom:14px;
+  }
+  h1{font-size:clamp(26px,4vw,38px); line-height:1.35; margin-bottom:10px; letter-spacing:.5px;}
+  .subtitle{color:var(--soft); font-size:14px; margin-bottom:34px; line-height:1.7; font-family:ui-monospace,"SF Mono",monospace;}
+  h2{font-size:clamp(19px,2.6vw,24px); margin:42px 0 14px; padding-left:12px; border-left:4px solid var(--accent);}
+  p{margin-bottom:18px; text-align:justify;}
+  strong{color:var(--link);}
+
+  .figrow{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line); margin:28px 0 26px;
+  }
+  .figrow>div{background:var(--card); padding:16px 14px;}
+  .figrow .v{
+    display:block; font-family:ui-monospace,"SF Mono",monospace; font-size:16px; line-height:1.2;
+    color:var(--accent); letter-spacing:-.01em; margin-bottom:8px;
+  }
+  .figrow .k{display:block; font-size:11.5px; line-height:1.65; color:var(--soft);}
+  @media (max-width:640px){ .figrow{grid-template-columns:repeat(2,1fr);} }
+
+  .stake{background:var(--card); border-left:3px solid var(--accent); padding:18px 20px; margin:26px 0;}
+  .stake .lbl{
+    font-family:ui-monospace,"SF Mono",monospace; font-size:9.5px; letter-spacing:.14em;
+    color:var(--soft); text-transform:uppercase; margin-bottom:10px; display:block;
+  }
+  .stake p{font-size:14.5px; line-height:1.8; color:#dbe6f6; margin-bottom:10px;}
+  .stake p:last-child{margin-bottom:0;}
+
+  blockquote.pull{
+    border-left:4px solid var(--link); background:rgba(125,211,252,.07); font-style:italic;
+    padding:16px 20px; margin:26px 0; border-radius:0 6px 6px 0; font-size:16px; color:var(--ink);}
+  blockquote.pull .who{
+    display:block; margin-top:10px; font-style:normal; font-size:11.5px;
+    color:var(--soft); font-family:ui-monospace,"SF Mono",monospace;
+  }
+
+  .table-wrap{overflow-x:auto; margin:26px 0; border:1px solid var(--line);}
+  table{width:100%; border-collapse:collapse; min-width:680px; font-size:12.5px;}
+  thead th{
+    background:rgba(255,255,255,.055); color:#dfe9fb; text-align:left; font-weight:600;
+    padding:10px 12px; border-bottom:1px solid var(--line); font-size:12px; letter-spacing:.02em;
+  }
+  tbody td{padding:11px 12px; border-bottom:1px solid rgba(255,255,255,.06); color:var(--muted); line-height:1.65; vertical-align:top;}
+  tbody tr:last-child td{border-bottom:none;}
+  .swipe{display:none;}
+  @media (max-width:759px){
+    .swipe{display:block; font-size:11px; color:var(--soft); margin:-8px 0 20px;}
+  }
+
+  .tri{background:var(--card); border:1px solid var(--line); padding:18px 20px 20px; margin:26px 0;}
+  .tri .lbl{
+    display:block; font-family:ui-monospace,"SF Mono",monospace; font-size:9.5px;
+    letter-spacing:.14em; color:var(--soft); text-transform:uppercase; margin-bottom:14px;
+  }
+  .tri ol{list-style:none;}
+  .tri li{position:relative; padding-left:22px; margin-bottom:12px; font-size:14.5px; line-height:1.75;}
+  .tri li::before{content:"○"; position:absolute; left:0; color:var(--accent); font-size:13px;}
+  .tri .res{
+    display:block; margin-top:10px; padding-top:12px; border-top:1px solid var(--line);
+    font-size:14px; line-height:1.75; color:#dbe6f6;
+  }
+
+  .watch{margin:24px 0; border-top:1px solid var(--line);}
+  .watch>div{display:flex; gap:14px; padding:14px 0; border-bottom:1px solid rgba(255,255,255,.06); align-items:flex-start;}
+  .watch .n{
+    font-family:ui-monospace,"SF Mono",monospace; font-size:10px; color:var(--accent);
+    min-width:20px; padding-top:5px; letter-spacing:.06em;
+  }
+  .watch .t{font-size:14px; line-height:1.75; color:var(--muted);}
+
+  .oneline{margin:34px 0; padding:22px 24px; background:rgba(255,255,255,.045); border:1px solid var(--line); border-left:3px solid var(--accent);}
+  .oneline .lbl{
+    display:block; font-family:ui-monospace,"SF Mono",monospace; font-size:9.5px;
+    letter-spacing:.14em; color:var(--accent); text-transform:uppercase; margin-bottom:12px;
+  }
+  .oneline p{font-size:17px; line-height:1.72; color:var(--ink); margin:0;}
+
+  .citebox{margin:34px 0 0; padding:16px 18px; border:1px solid var(--line); background:var(--card);}
+  .citebox .lbl{
+    display:block; font-family:ui-monospace,"SF Mono",monospace; font-size:9.5px;
+    letter-spacing:.14em; color:var(--soft); text-transform:uppercase; margin-bottom:10px;
+  }
+  .citebox p{font-family:ui-monospace,"SF Mono",monospace; font-size:11.5px; line-height:1.9; color:var(--soft); margin:0;}
+
+  .sources{margin:48px 0 0; padding-top:22px; border-top:1px solid var(--line);}
+  .sources h3{
+    font-family:ui-monospace,"SF Mono",monospace; font-size:10px; letter-spacing:.14em;
+    color:var(--soft); text-transform:uppercase; font-weight:500; margin:0 0 14px;
+  }
+  .sources ol{padding-left:20px;}
+  .sources li{font-size:12px; line-height:1.7; color:var(--soft); margin-bottom:8px;}
+  .sources a{color:var(--link); text-decoration:none; border-bottom:1px solid rgba(125,211,252,.28); word-break:break-all;}
+  .sources a:hover{background:rgba(125,211,252,.08);}
+  a.inline{color:var(--link); text-decoration:none; border-bottom:1px solid rgba(125,211,252,.28);}
+
+  [data-lang]{display:none;}
+  [data-lang].show{display:block; animation:fade .35s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+
+  .topnav{
+    position:fixed; top:0; left:0; right:0; z-index:1000; height:56px;
+    padding:0 clamp(16px,4vw,40px); display:flex; align-items:center; justify-content:space-between;
+    background:rgba(11,18,32,.94); backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .topnav a{
+    color:var(--soft); text-decoration:none; font-size:12px; padding:6px 12px;
+    border-radius:16px; border:1px solid transparent; transition:all .18s ease;
+    font-family:ui-monospace,"SF Mono",monospace; letter-spacing:.04em;
+  }
+  .topnav a:hover{color:#fff; border-color:rgba(255,255,255,.22);}
+  .series-nav{display:flex; align-items:center; gap:3px;}
+  .series-nav a{
+    font-family:"SF Mono","DM Mono",ui-monospace,monospace; font-size:10px; letter-spacing:.08em;
+    text-decoration:none; color:#9fb0c8; padding:5px 10px; border-radius:14px;
+    border:1px solid transparent; opacity:.82; transition:all .18s ease;
+  }
+  .series-nav a:hover{color:#fff; opacity:1; border-color:rgba(255,255,255,.18);}
+  .series-nav a.cur{background:var(--accent); color:#fff; border-color:var(--accent); opacity:1;}
+  .series-strip{display:none;}
+  @media (max-width:699px){
+    .series-nav{display:none;}
+    .series-strip{display:flex; gap:6px; flex-wrap:wrap; max-width:720px; margin:66px auto 0; padding:0 24px;}
+    .series-strip a{
+      font-family:"SF Mono","DM Mono",ui-monospace,monospace; font-size:11px; letter-spacing:.06em;
+      text-decoration:none; color:var(--soft); padding:6px 11px; border-radius:14px;
+      border:1px solid var(--line);
+    }
+    .series-strip a.cur{background:var(--accent); border-color:var(--accent); color:#fff;}
+  }
+  @media (min-width:700px) and (max-width:1099px){ .topnav-title{display:none;} }
+  .lang-switch{
+    position:fixed; top:68px; right:20px; z-index:1000; display:flex; gap:3px; padding:5px 6px;
+    background:rgba(11,18,32,.95); backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.1); border-radius:20px;
+    box-shadow:0 2px 10px rgba(0,0,0,.28); user-select:none;
+  }
+  .lang-switch button{
+    background:transparent; border:none; cursor:pointer; font-family:inherit;
+    font-size:13px; font-weight:600; letter-spacing:.04em; color:#9fb0c8;
+    padding:4px 10px; border-radius:14px; transition:all .18s ease;
+  }
+  .lang-switch button:hover{color:#fff;}
+  .lang-switch button.on{background:var(--accent); color:#fff;}
+  .topnav-title{
+    color:var(--soft); font-size:10px; letter-spacing:.12em; font-family:ui-monospace,"SF Mono",monospace;
+  }
+  @media (max-width:699px){ .topnav-title{display:none;} }
+
+  footer{
+    max-width:720px; margin:56px auto 0; padding:26px 24px 0;
+    border-top:1px solid var(--line); color:var(--soft);
+    font-size:11px; font-family:ui-monospace,"SF Mono",monospace; line-height:1.9;
+  }
+  .footlinks{display:flex; flex-wrap:wrap; gap:6px 16px; margin-top:14px;}
+  .footlinks a{color:var(--link); text-decoration:none; font-size:11px;}
+  .footlinks a:hover{text-decoration:underline;}
+@media (min-width:760px){
+    .table-wrap table{min-width:0; table-layout:fixed;}
+    thead th:nth-child(1){width:15%}
+    thead th:nth-child(2){width:27%}
+    thead th:nth-child(3){width:31%}
+    thead th:nth-child(4){width:27%}
+  }
+</style>
+</head>
+<body>
+
+<div class="topnav">
+  <a href="https://gfiintel.com/index.html">← Home</a>
+  <div class="series-nav">
+    <a href="https://gfiintel.com/chip-control-scapegoat.html" class="s-link">01 CHIP</a>
+    <a href="https://gfiintel.com/huang-senate-hearing-2026.html" class="s-link">02 HEARING</a>
+    <a href="https://gfiintel.com/the-lawyers-trap.html" class="s-link">03 LAWYER</a>
+    <a href="https://gfiintel.com/ritual-of-procedural-justice.html" class="s-link">04 RITUAL</a>
+    <a href="https://gfiintel.com/hearing-anachronism.html" class="s-link">05 ANACHRON</a>
+    <a href="https://gfiintel.com/institutional-checks-on-procedural-bias.html" class="s-link">06 CHECKS</a>
+    <a href="https://gfiintel.com/it-cannot-be-sealed.html" class="s-link">07 DEFINITION</a>
+    <a href="https://gfiintel.com/ai-bubble-physical-ledger.html" class="s-link cur">08 TWO LEDGERS</a>
+  </div>
+  <div class="topnav-title">GFI · 08 TWO LEDGERS</div>
+</div>
+
+<div class="lang-switch" id="langSwitch"><button data-lang-btn="en">EN</button><button data-lang-btn="tw" class="on">繁</button><button data-lang-btn="cn">簡</button><button data-lang-btn="es">ES</button></div>
+
+<div class="series-strip">
+  <a href="https://gfiintel.com/chip-control-scapegoat.html" class="s-link">01 CHIP</a>
+  <a href="https://gfiintel.com/huang-senate-hearing-2026.html" class="s-link">02 HEARING</a>
+  <a href="https://gfiintel.com/the-lawyers-trap.html" class="s-link">03 LAWYER</a>
+  <a href="https://gfiintel.com/ritual-of-procedural-justice.html" class="s-link">04 RITUAL</a>
+  <a href="https://gfiintel.com/hearing-anachronism.html" class="s-link">05 ANACHRON</a>
+  <a href="https://gfiintel.com/institutional-checks-on-procedural-bias.html" class="s-link">06 CHECKS</a>
+  <a href="https://gfiintel.com/it-cannot-be-sealed.html" class="s-link">07 DEFINITION</a>
+  <a href="https://gfiintel.com/ai-bubble-physical-ledger.html" class="s-link cur">08 TWO LEDGERS</a>
+</div>
+
+<article data-lang="zh-Hant" class="show">
+
+  <div class="kicker">2026-12-04 · AI 泡沫與兩本帳</div>
+  <h1>泡沫的骨架</h1>
+  <p class="subtitle">關於 AI 泡沫的爭論，一直在問誰的模型更強。真正的分歧在兩本帳：金融帳記折舊與估值，實體帳記電與工期。把兩本帳讀成一本的，兩邊都有。</p>
+
+  <div class="figrow">
+    <div><span class="v">$730B</span><span class="k">四大雲廠 2026 資本支出指引合計（Amazon 2,200 億、Microsoft 1,700 億、Alphabet 1,950–2,050 億、Meta 1,350–1,450 億）</span></div>
+    <div><span class="v">$30B</span><span class="k">一座 1 GW AI 資料中心的造價</span></div>
+    <div><span class="v">5–6 年</span><span class="k">GPU 帳上折舊年限；前沿推理的經濟壽命約 2–3 年</span></div>
+    <div><span class="v">$500B</span><span class="k">Nvidia 公布的 CY2025–26 Blackwell＋Rubin 訂單能見度，非已實現收入</span></div>
+  </div>
+
+  <div class="stake">
+    <div class="lbl">這件事與你有什麼關係</div>
+    <p>資料中心的電由電網攤、估值由退休金承接。折舊年限改一年，這兩者同時被重估——你付的電費與你帳上的退休金，其實掛在同一個假設上。</p>
+    <p>判斷泡沫不需要內線，只要三個外部指標：AI 圈外的真實付單佔比、每一美元 capex 換回多少可持續收入、算力租金的現貨成交價。</p>
+  </div>
+
+  <h2>一、泡沫的位置在會計，不在技術</h2>
+  <p>2026 年，四大雲廠的資本支出指引合計約 <strong>7,200–7,400 億美元</strong>，絕大部分落在 AI 基礎設施。這是第一次，四家公司同一年把這個量級的資金，押在同一條技術路徑上。</p>
+  <p>問題不在花得多，在怎麼記。<strong>GPU 在帳上攤五到六年，前沿推理的經濟壽命可能只有兩到三年</strong>；折舊拉長，前期利潤就虛胖，等重估時一次吐出。第二個問題是需求迴路：廠商投資客戶、客戶回購晶片、收入記成成長。Nvidia 自己公布的是 5,000 億美元的訂單能見度，並明確標為需求訊號，不是已實現收入——這個區分是它自己劃的。</p>
+  <p>所以泡沫的三個引爆點全在帳上：折舊重估、租金下滑、循環交易被審計追問。技術再好，都擋不住這三件事。</p>
+
+  <h2>二、美國鋪陳的敘事：三層，彼此支撐</h2>
+  <p>第一層是技術敘事：AI 是通用目的技術，等於新電力，所以短期虧損合理。第二層是安全敘事：算力即國力，所以必須管制、必須保持代差。第三層是資本敘事：市值支撐退休金、稅收與消費，所以不能讓它跌。</p>
+  <p>三層的功能只有一個：<strong>把無法計價的收益，記在一個沒有帳戶的地方</strong>。收益寫在敘事裡，成本寫在預算裡，於是永遠算不清，也永遠檢討不了。這是 GL 一直在講的同一件事。</p>
+  <p>敘事最脆弱的地方也在這裡。一旦「算力＝國力」被接受，對手的電力裝機與建設速度就自動成為同一命題下的反證——命題是自己立的，證據也是自己招來的。</p>
+
+  <h2>三、黃仁勳的場面話：兩句話，兩個聽眾</h2>
+  <p>他在參議院說的是：「國家安全優先、遵守法律、配合管制。」這些話必須說，因為那是進場的門票，也是他作為一家美國上市公司執行長的法定義務。</p>
+  <p>他在財報會議上說的是另一句：「<strong>每一個資料中心都受電力限制。</strong>」</p>
+  <p>兩句都真，功能不同。場面話的用途，是替一副舊骨架提供新的成長故事——海外基地與同盟體系已經從資產變成固定開銷，需要一條能繼續講下去的收益曲線。他的工作是讓訂單能見度繼續延伸，不是去解決結構。要求他講結構，等於要求他拆自己的客戶。</p>
+
+  <h2>四、真正的比較：分軸，不談總分</h2>
+  <p>「中美 AI 實力」這個問法本身有問題，因為它假設存在一個總分。拆成七個軸，答案立刻分裂。</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>軸</th><th>美國</th><th>中國</th><th>這一軸的真相</th></tr></thead>
+      <tbody>
+        <tr><td><strong>前沿算力</strong></td><td>先進製程、封裝、HBM、CUDA 生態，領先一個世代</td><td>被卡在設備與記憶體；自製 HBM、成熟製程堆疊、超節點補單卡差距</td><td>美國領先；這是延遲，不是歸零</td></tr>
+        <tr><td><strong>電力與工期</strong></td><td>不缺錢，缺併網排隊與許可；案場以年計</td><td>裝機 41.6 億瓩、年增 10.9%；2026 年計畫新增約 4 億瓩</td><td>中國；這是勝負手</td></tr>
+        <tr><td><strong>模型</strong></td><td>閉源前沿領先，差距以月計</td><td>開源權重的衍生與下載主導生態</td><td>美國在前沿，中國在擴散</td></tr>
+        <tr><td><strong>單位成本</strong></td><td>推理單價高，受電價與人力成本約束</td><td>低一到兩個數量級，來源是電價、工期與工程人力</td><td>中國；決定誰先把 AI 變公共設施</td></tr>
+        <tr><td><strong>應用與變現</strong></td><td>企業級付費、軟體訂閱成熟</td><td>製造、政務、電商、物流滲透深，變現弱</td><td>各有一半</td></tr>
+        <tr><td><strong>資本</strong></td><td>私部門資本深度與估值形成能力，短期無人能敵</td><td>國家信用與低資本成本，能承受長期不獲利</td><td>美國短期，中國長期</td></tr>
+        <tr><td><strong>人才</strong></td><td>吸引全球頂端研究者</td><td>每年約十萬名智能科學與技術碩博畢業（口徑見系列前篇）</td><td>雙向流動，最難量化</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="swipe">← 左右滑動檢視完整比較 →</p>
+
+  <blockquote class="pull">七個軸裡，美國贏三個、中國贏兩個、兩個各半、一個無法量化。任何一句「領先」或「落後」，在這張表上都會立刻失真。</blockquote>
+
+  <h2>五、勝負手是電，不是晶片</h2>
+  <p>中國裝機到 2026 年 10 月底是 <strong>41.6 億瓩</strong>，同比增 10.9%；其中太陽能 13.3 億瓩、風電 7.1 億瓩。2026 年計畫新增約 4 億瓩，峰值負荷在 7 月 14 日達到 15.51 億瓩。</p>
+  <p>更關鍵的是一個很少被引用的數字：1–10 月發電設備平均利用小時 <strong>2,406 小時</strong>，比去年同期少 <strong>214 小時</strong>。裝機長得比用電快——這叫餘裕。AI 要的就是餘裕：它要的不是便宜電價，是隨時可以插上去的容量。</p>
+  <p>美國這一邊，1 GW 的案場不缺錢，缺的是變壓器、變電站、併網排隊與地方許可；排隊以年計，而模型迭代以月計。300 億美元買得到廠房，買不到電。</p>
+  <p>這就是為什麼黃仁勳那句「每一個資料中心都受電力限制」，比他在聽證會上說的全部加起來更接近真相：一句是給制度聽的，一句是給工程師聽的。</p>
+
+  <h2>六、兩種誤讀</h2>
+  <p>泡沫會破在<strong>金融帳</strong>，不會破在<strong>能力帳</strong>：廠房、電網、模型、工程經驗都留得下來。這是兩本帳最容易被混為一談的地方。</p>
+  <p>於是兩種誤讀同時存在。美國用金融帳的脆弱，推論自己能力也會崩，於是加碼管制、加碼敘事，把資源鎖在舊骨架裡。中國用實體帳的厚度，推論技術已經領先，於是低估前沿算力與生態鎖定的差距，也低估自己變現能力的不足。</p>
+
+  <h2>七、真正該問的一題</h2>
+  <p>不是誰贏，而是：<strong>誰能先把算力變成不需要補貼就能運轉的公共設施。</strong></p>
+  <p>這一題的答案目前是分裂的——美國有定價能力，沒有電；中國有電，沒有定價能力。誰先把缺口補上，誰的 AI 才不是泡沫。</p>
+
+  <div class="oneline">
+    <div class="lbl">一句話版本</div>
+    <p>泡沫破在資產負債表，能力留在電網與廠房；把兩本帳讀成一本的，兩邊都有。</p>
+  </div>
+
+  <div class="sources">
+    <h3>資料來源</h3>
+    <ol>
+      <li>四大雲廠 2026 資本支出指引：<a href="https://valueaddvc.com/ai-spending">Value Add VC</a>、<a href="https://www.yieldtheory.app/research/hyperscaler-ai-capex-tracker-2026">Yield Theory</a></li>
+      <li>1 GW 資料中心造價約 300 億美元：<a href="https://fourweekmba.com/ai-meta-google-amazon-microsoft-near-750b-of-2026-capex/">FourWeekMBA（引 Bloomberg）</a></li>
+      <li>Nvidia FY2026 收入、5,000 億美元訂單能見度（非已實現收入）：<a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Fourth-Quarter-and-Fiscal-2026/">Nvidia IR</a>、<a href="https://www.inferencechips.com/companies/nvidia/">InferenceChips</a></li>
+      <li>「每一個資料中心都受電力限制」：<a href="https://www.fortune.com/company/nvidia/earnings/q4-2026/">Nvidia Q4 FY2026 財報會議逐字稿</a></li>
+      <li>中國裝機 41.6 億瓩、利用小時 2,406：<a href="https://arabic.peopledaily.com.cn/n3/2026/1126/c31659-20523515.html">新華社／人民日報（NEA 數據）</a>；2026 年計畫新增 4 億瓩：<a href="http://www.nea.gov.cn/20260731/4e73cddec49c40138e7cdef459535738/c.html">國家能源局</a></li>
+      <li>Nvidia 中國份額 95%→34%、中國智能算力 2,592 EFLOPS＋146%：見系列前篇〈不是封不住，是不肯認〉所引數據。</li>
+    </ol>
+  </div>
+
+  <div class="foot"><span>GFI · GL FRAMEWORK</span><a href="https://gfiintel.com/index.html">← INDEX</a></div>
+
+</article>
+
+<article data-lang="zh-Hans">
+
+  <div class="kicker">2026-12-04 · AI 泡沫与两本账</div>
+  <h1>泡沫的骨架</h1>
+  <p class="subtitle">关于 AI 泡沫的争论，一直在问谁的模型更强。真正的分歧在两本账：金融账记折旧与估值，实体账记电与工期。把两本账读成一本的，两边都有。</p>
+
+  <div class="figrow">
+    <div><span class="v">$730B</span><span class="k">四大云厂 2026 资本支出指引合计（Amazon 2,200 亿、Microsoft 1,700 亿、Alphabet 1,950–2,050 亿、Meta 1,350–1,450 亿）</span></div>
+    <div><span class="v">$30B</span><span class="k">一座 1 GW AI 数据中心的造价</span></div>
+    <div><span class="v">5–6 年</span><span class="k">GPU 账上折旧年限；前沿推理的经济寿命约 2–3 年</span></div>
+    <div><span class="v">$500B</span><span class="k">Nvidia 公布的 CY2025–26 Blackwell＋Rubin 订单能见度，非已实现收入</span></div>
+  </div>
+
+  <div class="stake">
+    <div class="lbl">这件事与你有什么关系</div>
+    <p>数据中心的电由电网摊、估值由退休金承接。折旧年限改一年，这两者同时被重估——你付的电费与你账上的退休金，其实挂在同一个假设上。</p>
+    <p>判断泡沫不需要内线，只要三个外部指标：AI 圈外的真实付单占比、每一美元 capex 换回多少可持续收入、算力租金的现货成交价。</p>
+  </div>
+
+  <h2>一、泡沫的位置在会计，不在技术</h2>
+  <p>2026 年，四大云厂的资本支出指引合计约 <strong>7,200–7,400 亿美元</strong>，绝大部分落在 AI 基础设施。这是第一次，四家公司同一年把这个量级的资金，押在同一条技术路径上。</p>
+  <p>问题不在花得多，在怎么记。<strong>GPU 在账上摊五到六年，前沿推理的经济寿命可能只有两到三年</strong>；折旧拉长，前期利润就虚胖，等重估时一次吐出。第二个问题是需求回路：厂商投资客户、客户回购芯片、收入记成增长。Nvidia 自己公布的是 5,000 亿美元的订单能见度，并明确标为需求信号，不是已实现收入——这个区分是它自己划的。</p>
+  <p>所以泡沫的三个引爆点全在账上：折旧重估、租金下滑、循环交易被审计追问。技术再好，都挡不住这三件事。</p>
+
+  <h2>二、美国铺陈的叙事：三层，彼此支撑</h2>
+  <p>第一层是技术叙事：AI 是通用目的技术，等于新电力，所以短期亏损合理。第二层是安全叙事：算力即国力，所以必须管制、必须保持代差。第三层是资本叙事：市值支撑退休金、税收与消费，所以不能让它们跌。</p>
+  <p>三层的功能只有一个：<strong>把无法计价的收益，记在一个没有账户的地方</strong>。收益写在叙事里，成本写在预算里，于是永远算不清，也永远检讨不了。这是 GL 一直在讲的同一件事。</p>
+  <p>叙事最脆弱的地方也在这里。一旦“算力＝国力”被接受，对手的电力装机与建设速度就自动成为同一命题下的反证——命题是自己立的，证据也是自己招来的。</p>
+
+  <h2>三、黄仁勋的场面话：两句话，两个听众</h2>
+  <p>他在参议院说的是：“国家安全优先、遵守法律、配合管制。”这些话必须说，因为那是进场的门票，也是他作为一家美国上市公司执行长的法定义务。</p>
+  <p>他在财报会议上说的是另一句：“<strong>每一个数据中心都受电力限制。</strong>”</p>
+  <p>两句都真，功能不同。场面话的用途，是替一副旧骨架提供新的成长故事——海外基地与同盟体系已经从资产变成固定开销，需要一条能继续讲下去的收益曲线。他的工作是让订单能见度继续延伸，不是去解决结构。要求他讲结构，等于要求他拆自己的客户。</p>
+
+  <h2>四、真正的比较：分轴，不谈总分</h2>
+  <p>“中美 AI 实力”这个问法本身有问题，因为它假设存在一个总分。拆成七个轴，答案立刻分裂。</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>轴</th><th>美国</th><th>中国</th><th>这一轴的真相</th></tr></thead>
+      <tbody>
+        <tr><td><strong>前沿算力</strong></td><td>先进制程、封装、HBM、CUDA 生态，领先一个世代</td><td>被卡在设备与内存；自制 HBM、成熟制程堆叠、超节点补单卡差距</td><td>美国领先；这是延迟，不是归零</td></tr>
+        <tr><td><strong>电力与工期</strong></td><td>不缺钱，缺并网排队与许可；案场以年计</td><td>装机 41.6 亿瓩、年增 10.9%；2026 年计划新增约 4 亿瓩</td><td>中国；这是胜负手</td></tr>
+        <tr><td><strong>模型</strong></td><td>闭源前沿领先，差距以月计</td><td>开源权重的衍生与下载主导生态</td><td>美国在前沿，中国在扩散</td></tr>
+        <tr><td><strong>单位成本</strong></td><td>推理单价高，受电价与人力成本约束</td><td>低一到两个数量级，来源是电价、工期与工程人力</td><td>中国；决定谁先把 AI 变公共设施</td></tr>
+        <tr><td><strong>应用与变现</strong></td><td>企业级付费、软件订阅成熟</td><td>制造、政务、电商、物流渗透深，变现弱</td><td>各有一半</td></tr>
+        <tr><td><strong>资本</strong></td><td>私部门资本深度与估值形成能力，短期无人能敌</td><td>国家信用与低资本成本，能承受长期不获利</td><td>美国短期，中国长期</td></tr>
+        <tr><td><strong>人才</strong></td><td>吸引全球顶端研究者</td><td>每年约十万名智能科学与技术硕博毕业（口径见系列前篇）</td><td>双向流动，最难量化</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="swipe">← 左右滑动查看完整比较 →</p>
+
+  <blockquote class="pull">七个轴里，美国赢三个、中国赢两个、两个各半、一个无法量化。任何一句“领先”或“落后”，在这张表上都会立刻失真。</blockquote>
+
+  <h2>五、胜负手是电，不是芯片</h2>
+  <p>中国装机到 2026 年 10 月底是 <strong>41.6 亿瓩</strong>，同比增 10.9%；其中太阳能 13.3 亿瓩、风电 7.1 亿瓩。2026 年计划新增约 4 亿瓩，峰值负荷在 7 月 14 日达到 15.51 亿瓩。</p>
+  <p>更关键的是一个很少被引用的数字：1–10 月发电设备平均利用小时 <strong>2,406 小时</strong>，比去年同期少 <strong>214 小时</strong>。装机长得比用电快——这叫余裕。AI 要的就是余裕：它要的不是便宜电价，是随时可以插上去的容量。</p>
+  <p>美国这一边，1 GW 的案场不缺钱，缺的是变压器、变电站、并网排队与地方许可；排队以年计，而模型迭代以月计。300 亿美元买得到厂房，买不到电。</p>
+  <p>这就是为什么黄仁勋那句“每一个数据中心都受电力限制”，比他在听证会上说的全部加起来更接近真相：一句是给制度听的，一句是给工程师听的。</p>
+
+  <h2>六、两种误读</h2>
+  <p>泡沫会破在<strong>金融账</strong>，不会破在<strong>能力账</strong>：厂房、电网、模型、工程经验都留得下来。这是两本账最容易被混为一谈的地方。</p>
+  <p>于是两种误读同时存在。美国用金融账的脆弱，推论自己能力也会崩，于是加码管制、加码叙事，把资源锁在旧骨架里。中国用实体账的厚度，推论技术已经领先，于是低估前沿算力与生态锁定的差距，也低估自己变现能力的不足。</p>
+
+  <h2>七、真正该问的一题</h2>
+  <p>不是谁赢，而是：<strong>谁能先把算力变成不需要补贴就能运转的公共设施。</strong></p>
+  <p>这一题的答案目前是分裂的——美国有定价能力，没有电；中国有电，没有定价能力。谁先把缺口补上，谁的 AI 才不是泡沫。</p>
+
+  <div class="oneline">
+    <div class="lbl">一句话版本</div>
+    <p>泡沫破在资产负债表，能力留在电网与厂房；把两本账读成一本的，两边都有。</p>
+  </div>
+
+  <div class="sources">
+    <h3>资料来源</h3>
+    <ol>
+      <li>四大云厂 2026 资本支出指引：<a href="https://valueaddvc.com/ai-spending">Value Add VC</a>、<a href="https://www.yieldtheory.app/research/hyperscaler-ai-capex-tracker-2026">Yield Theory</a></li>
+      <li>1 GW 数据中心造价约 300 亿美元：<a href="https://fourweekmba.com/ai-meta-google-amazon-microsoft-near-750b-of-2026-capex/">FourWeekMBA（引 Bloomberg）</a></li>
+      <li>Nvidia FY2026 收入、5,000 亿美元订单能见度（非已实现收入）：<a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Fourth-Quarter-and-Fiscal-2026/">Nvidia IR</a>、<a href="https://www.inferencechips.com/companies/nvidia/">InferenceChips</a></li>
+      <li>“每一个数据中心都受电力限制”：<a href="https://www.fortune.com/company/nvidia/earnings/q4-2026/">Nvidia Q4 FY2026 财报会议逐字稿</a></li>
+      <li>中国装机 41.6 亿瓩、利用小时 2,406：<a href="https://arabic.peopledaily.com.cn/n3/2026/1126/c31659-20523515.html">新华社／人民日报（NEA 数据）</a>；2026 年计划新增 4 亿瓩：<a href="http://www.nea.gov.cn/20260731/4e73cddec49c40138e7cdef459535738/c.html">国家能源局</a></li>
+      <li>Nvidia 中国份额 95%→34%、中国智能算力 2,592 EFLOPS＋146%：见系列前篇〈不是封不住，是不肯认〉所引数据。</li>
+    </ol>
+  </div>
+
+  <div class="foot"><span>GFI · GL FRAMEWORK</span><a href="https://gfiintel.com/index.html">← INDEX</a></div>
+
+</article>
+
+<article data-lang="en">
+
+  <div class="kicker">2026-12-04 · The AI Bubble and Two Ledgers</div>
+  <h1>The Backbone of the Bubble</h1>
+  <p class="subtitle">The argument about an AI bubble keeps asking whose model is stronger. The real split runs along two ledgers: the financial one books depreciation and valuation; the physical one books power and construction time. Both sides read the two as one.</p>
+
+  <div class="figrow">
+    <div><span class="v">$730B</span><span class="k">Combined 2026 capex guidance of the four hyperscalers (Amazon $220B, Microsoft $170B, Alphabet $195–205B, Meta $135–145B)</span></div>
+    <div><span class="v">$30B</span><span class="k">Cost of a single 1 GW AI data centre</span></div>
+    <div><span class="v">5–6 yrs</span><span class="k">Book depreciation life for GPUs; economic life of frontier inference is roughly 2–3 years</span></div>
+    <div><span class="v">$500B</span><span class="k">Nvidia's disclosed CY2025–26 Blackwell + Rubin bookings visibility — not realised revenue</span></div>
+  </div>
+
+  <div class="stake">
+    <div class="lbl">Why this concerns you</div>
+    <p>The electricity is spread across the grid and the valuation is carried by pensions. Change the depreciation life by a year and both get repriced — the bill you pay and the pension on your statement hang on the same assumption.</p>
+    <p>Judging a bubble needs no insider access, only three external indicators: the share of genuine orders from outside the AI circle, sustainable revenue per dollar of capex, and the spot price of compute rental.</p>
+  </div>
+
+  <h2>1. The bubble sits in the accounting, not the technology</h2>
+  <p>For 2026 the four hyperscalers guide to roughly <strong>$720–740 billion</strong> of capex, overwhelmingly AI infrastructure. It is the first time four firms have committed capital of that order to a single technology path in a single year.</p>
+  <p>The problem is not the spending but the booking. <strong>GPUs are depreciated over five to six years while frontier inference may have an economic life of two to three</strong>; stretch the schedule and early profits inflate, then get surrendered at once on revaluation. The second problem is the demand loop: a vendor invests in customers, customers buy its chips, and the proceeds are booked as growth. Nvidia itself discloses $500 billion of bookings visibility and explicitly labels it a demand signal, not realised revenue — the distinction is theirs, not a critic's.</p>
+  <p>So all three detonators sit on the ledger: depreciation revaluation, rental prices falling, and circular transactions meeting an auditor. No amount of technical excellence stops any of them.</p>
+
+  <h2>2. The American narrative: three layers holding each other up</h2>
+  <p>The first is technological: AI is a general-purpose technology, the new electricity, so short-term losses are justified. The second is security: compute is national power, so export controls and a generational lead are mandatory. The third is capital: market value underpins pensions, tax receipts and consumption, so it cannot be allowed to fall.</p>
+  <p>All three perform one function: <strong>book an unpriceable return in an account that does not exist.</strong> The return goes into the narrative, the cost goes into the budget, so it can never be added up and never be audited. This is the same structure the GL Framework keeps pointing at.</p>
+  <p>And here the narrative is most fragile. Once "compute equals national power" is accepted, the other side's installed capacity and construction speed automatically become counter-evidence to the same proposition — the thesis was self-authored, and so was the evidence.</p>
+
+  <h2>3. Jensen Huang's stage lines: two sentences, two audiences</h2>
+  <p>To the Senate he said: national security first, comply with the law, cooperate with controls. He has to say it; it is the price of admission and the statutory duty of a US-listed chief executive.</p>
+  <p>On the earnings call he said something else: "<strong>Every data centre is power-constrained.</strong>"</p>
+  <p>Both are true and they do different work. The stage line exists to attach a new growth story to an old backbone — overseas bases and alliance structures have turned from assets into fixed overhead, and they need a revenue curve that can keep being told. His job is to extend bookings visibility, not to resolve structure. Asking him for structure is asking him to dismantle his own customers.</p>
+
+  <h2>4. The real comparison: by axis, not by total score</h2>
+  <p>"US vs China AI strength" is a badly formed question because it assumes a single score. Split it into seven axes and the answer fragments immediately.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Axis</th><th>United States</th><th>China</th><th>What this axis actually shows</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Frontier compute</strong></td><td>Advanced process, packaging, HBM, CUDA ecosystem — a generation ahead</td><td>Blocked at equipment and memory; in-house HBM, mature-node stacking, supernodes offset the per-card gap</td><td>US leads; this is delay, not zeroing out</td></tr>
+        <tr><td><strong>Power and build time</strong></td><td>Money is not the constraint; interconnection queues and permits are, measured in years</td><td>4.16 TW installed, +10.9% YoY; about 400 GW planned additions in 2026</td><td>China; this is the decisive axis</td></tr>
+        <tr><td><strong>Models</strong></td><td>Closed frontier leads, gap measured in months</td><td>Open-weight derivatives and downloads dominate the ecosystem</td><td>US at the frontier, China in diffusion</td></tr>
+        <tr><td><strong>Unit cost</strong></td><td>High inference price, bound by electricity and labour costs</td><td>One to two orders of magnitude lower — power price, build time, engineering labour</td><td>China; decides who turns AI into public infrastructure first</td></tr>
+        <tr><td><strong>Deployment and monetisation</strong></td><td>Enterprise subscriptions and software pricing mature</td><td>Deep penetration in manufacturing, government, e-commerce, logistics; weak monetisation</td><td>Half each</td></tr>
+        <tr><td><strong>Capital</strong></td><td>Private capital depth and valuation formation, unmatched near term</td><td>State credit and low cost of capital; can absorb prolonged non-profitability</td><td>US short term, China long term</td></tr>
+        <tr><td><strong>Talent</td><td>Attracts the global top tier</td><td>Roughly 100,000 intelligent-science and technology postgraduates a year (basis as cited in the earlier piece)</td><td>Two-way flow, hardest to quantify</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="swipe">← Swipe sideways for the full comparison →</p>
+
+  <blockquote class="pull">Of seven axes, the US wins three, China wins two, two are split, and one cannot be quantified. Any single word — "ahead" or "behind" — collapses on this table.</blockquote>
+
+  <h2>5. The decisive axis is power, not chips</h2>
+  <p>China's installed capacity reached <strong>4.16 billion kilowatts</strong> by end-October 2026, up 10.9% year on year, including 1.33 TW of solar and 710 GW of wind. About 400 GW of additions are planned for 2026; peak load hit 1.551 billion kilowatts on 14 July.</p>
+  <p>The more telling number is rarely quoted: average utilisation of generating equipment for January–October was <strong>2,406 hours</strong>, <strong>214 hours less</strong> than a year earlier. Capacity is growing faster than demand. That is slack — and slack is exactly what AI needs: not cheap electricity, but capacity that can be plugged in now.</p>
+  <p>On the US side a 1 GW campus does not lack money; it lacks transformers, substations, interconnection queue positions and local permits. The queue runs in years while models iterate in months. Thirty billion dollars buys the building, not the power.</p>
+  <p>Which is why "every data centre is power-constrained" is closer to the truth than everything said at the hearing combined: one sentence for the institution, one for the engineers.</p>
+
+  <h2>6. Two misreadings</h2>
+  <p>The bubble will break on the <strong>financial ledger</strong>, not on the <strong>capability ledger</strong>: the buildings, the grid, the models and the engineering experience all survive. This is precisely where the two ledgers get conflated.</p>
+  <p>So two misreadings coexist. The US reads the fragility of the financial ledger as proof that its capability will collapse too, and responds with more controls and more narrative, locking resources into the old backbone. China reads the thickness of the physical ledger as proof that it now leads technically, and so underestimates the frontier-compute gap, the ecosystem lock-in, and its own weak monetisation.</p>
+
+  <h2>7. The one question worth asking</h2>
+  <p>Not who wins, but: <strong>who can turn compute into public infrastructure that runs without subsidy.</strong></p>
+  <p>The answer is currently split — the US has pricing power without power; China has power without pricing power. Whoever closes their gap first is the one whose AI is not a bubble.</p>
+
+  <div class="oneline">
+    <div class="lbl">In one line</div>
+    <p>The bubble breaks on the balance sheet; capability stays in the grid and the buildings. Both sides read the two ledgers as one.</p>
+  </div>
+
+  <div class="sources">
+    <h3>Sources</h3>
+    <ol>
+      <li>2026 hyperscaler capex guidance: <a href="https://valueaddvc.com/ai-spending">Value Add VC</a>, <a href="https://www.yieldtheory.app/research/hyperscaler-ai-capex-tracker-2026">Yield Theory</a></li>
+      <li>~$30bn per 1 GW AI data centre: <a href="https://fourweekmba.com/ai-meta-google-amazon-microsoft-near-750b-of-2026-capex/">FourWeekMBA (citing Bloomberg)</a></li>
+      <li>Nvidia FY2026 revenue and $500bn bookings visibility (not realised revenue): <a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Fourth-Quarter-and-Fiscal-2026/">Nvidia IR</a>, <a href="https://www.inferencechips.com/companies/nvidia/">InferenceChips</a></li>
+      <li>"Every data centre is power-constrained": <a href="https://www.fortune.com/company/nvidia/earnings/q4-2026/">Nvidia Q4 FY2026 earnings call transcript</a></li>
+      <li>China 4.16 TW installed and 2,406 utilisation hours: <a href="https://arabic.peopledaily.com.cn/n3/2026/1126/c31659-20523515.html">Xinhua / People's Daily (NEA data)</a>; ~400 GW 2026 additions: <a href="http://www.nea.gov.cn/20260731/4e73cddec49c40138e7cdef459535738/c.html">National Energy Administration</a></li>
+      <li>Nvidia China share 95%→34%, China intelligent compute 2,592 EFLOPS, +146%: data as cited in the earlier piece of this series.</li>
+    </ol>
+  </div>
+
+  <div class="foot"><span>GFI · GL FRAMEWORK</span><a href="https://gfiintel.com/index.html">← INDEX</a></div>
+
+</article>
+
+<article data-lang="es">
+
+  <div class="kicker">2026-12-04 · La burbuja de la IA y dos libros</div>
+  <h1>El esqueleto de la burbuja</h1>
+  <p class="subtitle">El debate sobre la burbuja de la IA sigue preguntando qué modelo es más fuerte. La división real corre por dos libros: el financiero registra depreciación y valoración; el físico registra energía y plazos de obra. Ambos lados leen los dos como uno.</p>
+
+  <div class="figrow">
+    <div><span class="v">$730B</span><span class="k">Capex combinado guiado para 2026 por los cuatro hiperescaladores (Amazon 220.000 M, Microsoft 170.000 M, Alphabet 195.000–205.000 M, Meta 135.000–145.000 M)</span></div>
+    <div><span class="v">$30B</span><span class="k">Coste de un único centro de datos de IA de 1 GW</span></div>
+    <div><span class="v">5–6 años</span><span class="k">Vida de depreciación contable de las GPU; la vida económica de la inferencia de frontera es de unos 2–3 años</span></div>
+    <div><span class="v">$500B</span><span class="k">Visibilidad de pedidos Blackwell + Rubin CY2025–26 divulgada por Nvidia — no es ingreso realizado</span></div>
+  </div>
+
+  <div class="stake">
+    <div class="lbl">Por qué te concierne</div>
+    <p>La electricidad se reparte por la red y la valoración la sostienen las pensiones. Cambiar un año la vida de depreciación revalúa ambas cosas: la factura que pagas y la pensión de tu estado de cuenta dependen del mismo supuesto.</p>
+    <p>Juzgar una burbuja no requiere información privilegiada, solo tres indicadores externos: la proporción de pedidos reales desde fuera del círculo de la IA, el ingreso sostenible por dólar de capex y el precio spot del alquiler de cómputo.</p>
+  </div>
+
+  <h2>1. La burbuja está en la contabilidad, no en la tecnología</h2>
+  <p>Para 2026 los cuatro hiperescaladores guían un capex de unos <strong>720.000–740.000 millones de dólares</strong>, abrumadoramente en infraestructura de IA. Es la primera vez que cuatro empresas comprometen capital de ese orden a una sola ruta tecnológica en un mismo año.</p>
+  <p>El problema no es el gasto, sino cómo se registra. <strong>Las GPU se deprecian en cinco o seis años mientras la inferencia de frontera puede tener dos o tres de vida económica</strong>: estirar el calendario infla el beneficio temprano y lo entrega de golpe en la revaluación. El segundo problema es el bucle de demanda: un proveedor invierte en sus clientes, los clientes compran sus chips y el ingreso se registra como crecimiento. Nvidia divulga 500.000 millones de visibilidad de pedidos y lo etiqueta explícitamente como señal de demanda, no ingreso realizado: la distinción es suya, no de un crítico.</p>
+  <p>Los tres detonantes están, por tanto, en el libro: revaluación de la depreciación, caída de los precios de alquiler y transacciones circulares ante un auditor. Ninguna excelencia técnica detiene a ninguno.</p>
+
+  <h2>2. La narrativa estadounidense: tres capas que se sostienen entre sí</h2>
+  <p>La primera es tecnológica: la IA es una tecnología de propósito general, la nueva electricidad, así que las pérdidas a corto plazo se justifican. La segunda es de seguridad: el cómputo es poder nacional, por tanto los controles de exportación y una ventaja generacional son obligatorios. La tercera es de capital: la capitalización sostiene pensiones, recaudación y consumo, así que no puede caer.</p>
+  <p>Las tres cumplen una función: <strong>registrar un retorno que no se puede poner precio en una cuenta que no existe.</strong> El retorno va a la narrativa y el coste al presupuesto, de modo que nunca se suma y nunca se audita. Es la misma estructura que señala el Marco GL.</p>
+  <p>Y aquí la narrativa es más frágil. Una vez aceptado que «cómputo equivale a poder nacional», la capacidad instalada y la velocidad de obra del otro lado se convierten automáticamente en contraevidencia de la misma proposición: la tesis la escribió uno mismo, y la evidencia también.</p>
+
+  <h2>3. Las frases de escenario de Jensen Huang: dos oraciones, dos públicos</h2>
+  <p>Al Senado le dijo: seguridad nacional primero, cumplir la ley, cooperar con los controles. Tiene que decirlo: es el precio de entrada y el deber legal de un consejero delegado cotizado en Estados Unidos.</p>
+  <p>En la llamada de resultados dijo otra cosa: «<strong>Todo centro de datos está limitado por la energía.</strong>»</p>
+  <p>Ambas son ciertas y hacen trabajos distintos. La frase de escenario existe para colgar una nueva historia de crecimiento en un esqueleto viejo: las bases en el exterior y las estructuras de alianza pasaron de activos a gasto fijo y necesitan una curva de ingresos que se pueda seguir contando. Su trabajo es extender la visibilidad de pedidos, no resolver la estructura. Pedirle estructura es pedirle que desmonte a sus propios clientes.</p>
+
+  <h2>4. La comparación real: por ejes, no por puntuación total</h2>
+  <p>«Fuerza de la IA de EE. UU. frente a China» está mal planteada porque supone una puntuación única. Divídela en siete ejes y la respuesta se fragmenta de inmediato.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Eje</th><th>Estados Unidos</th><th>China</th><th>Lo que muestra este eje</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Cómputo de frontera</strong></td><td>Proceso avanzado, encapsulado, HBM, ecosistema CUDA: una generación por delante</td><td>Bloqueada en equipos y memoria; HBM propia, apilado en nodo maduro y supernodos compensan la brecha por tarjeta</td><td>EE. UU. lidera; es retraso, no anulación</td></tr>
+        <tr><td><strong>Energía y plazos</td><td>El dinero no es la restricción; lo son las colas de conexión y los permisos, medidas en años</td><td>4,16 TW instalados, +10,9% interanual; unos 400 GW de adiciones previstas en 2026</td><td>China; este es el eje decisivo</td></tr>
+        <tr><td><strong>Modelos</strong></td><td>La frontera cerrada lidera, brecha medida en meses</td><td>Derivados de pesos abiertos y descargas dominan el ecosistema</td><td>EE. UU. en la frontera, China en la difusión</td></tr>
+        <tr><td><strong>Coste unitario</strong></td><td>Precio de inferencia alto, limitado por electricidad y mano de obra</td><td>Uno a dos órdenes de magnitud menor: precio de la energía, plazos de obra, ingeniería</td><td>China; decide quién convierte la IA en infraestructura pública primero</td></tr>
+        <tr><td><strong>Despliegue y monetización</strong></td><td>Suscripciones empresariales y precios de software maduros</td><td>Penetración profunda en manufactura, administración, comercio, logística; monetización débil</td><td>Mitad cada uno</td></tr>
+        <tr><td><strong>Capital</td><td>Profundidad de capital privado y formación de valoración, sin rival a corto plazo</td><td>Crédito estatal y bajo coste de capital; puede absorber largos periodos sin beneficio</td><td>EE. UU. a corto, China a largo</td></tr>
+        <tr><td><strong>Talento</td><td>Atrae la élite global</td><td>Unos 100.000 posgraduados anuales en ciencia y tecnología inteligente (base citada en la pieza anterior)</td><td>Flujo bidireccional, lo más difícil de cuantificar</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="swipe">← Desliza para ver la comparación completa →</p>
+
+  <blockquote class="pull">De siete ejes, EE. UU. gana tres, China gana dos, dos se reparten y uno no se puede cuantificar. Cualquier palabra única — «por delante» o «por detrás» — se deshace en esta tabla.</blockquote>
+
+  <h2>5. El eje decisivo es la energía, no los chips</h2>
+  <p>La capacidad instalada de China alcanzó <strong>4,16 mil millones de kilovatios</strong> a finales de octubre de 2026, +10,9% interanual, incluidos 1,33 TW solares y 710 GW eólicos. Para 2026 se prevén unos 400 GW de adiciones; la carga punta llegó a 1.551 millones de kilovatios el 14 de julio.</p>
+  <p>La cifra más reveladora rara vez se cita: la utilización media del equipo generador de enero a octubre fue de <strong>2.406 horas</strong>, <strong>214 horas menos</strong> que un año antes. La capacidad crece más rápido que la demanda. Eso es holgura, y la holgura es justo lo que la IA necesita: no electricidad barata, sino capacidad que se pueda enchufar ya.</p>
+  <p>Del lado estadounidense, un campus de 1 GW no carece de dinero; carece de transformadores, subestaciones, posiciones en la cola de conexión y permisos locales. La cola se mide en años mientras los modelos iteran en meses. Treinta mil millones compran el edificio, no la energía.</p>
+  <p>Por eso «todo centro de datos está limitado por la energía» está más cerca de la verdad que todo lo dicho en la audiencia junto: una frase para la institución, otra para los ingenieros.</p>
+
+  <h2>6. Dos lecturas erróneas</h2>
+  <p>La burbuja estallará en el <strong>libro financiero</strong>, no en el <strong>libro de capacidades</strong>: los edificios, la red, los modelos y la experiencia de ingeniería sobreviven. Aquí es exactamente donde los dos libros se confunden.</p>
+  <p>Así conviven dos lecturas erróneas. EE. UU. lee la fragilidad del libro financiero como prueba de que su capacidad también colapsará, y responde con más controles y más narrativa, encerrando recursos en el esqueleto viejo. China lee el grosor del libro físico como prueba de que ya lidera técnicamente, y subestima la brecha de cómputo de frontera, el bloqueo del ecosistema y su propia debilidad de monetización.</p>
+
+  <h2>7. La única pregunta que vale</h2>
+  <p>No quién gana, sino: <strong>quién puede convertir el cómputo en infraestructura pública que funcione sin subsidio.</strong></p>
+  <p>La respuesta hoy está partida: EE. UU. tiene poder de fijación de precios sin energía; China tiene energía sin poder de fijación de precios. Quien cierre su brecha primero es quien tiene una IA que no es burbuja.</p>
+
+  <div class="oneline">
+    <div class="lbl">En una línea</div>
+    <p>La burbuja estalla en el balance; la capacidad se queda en la red y en las naves. Ambos lados leen los dos libros como uno.</p>
+  </div>
+
+  <div class="sources">
+    <h3>Fuentes</h3>
+    <ol>
+      <li>Guía de capex 2026 de los hiperescaladores: <a href="https://valueaddvc.com/ai-spending">Value Add VC</a>, <a href="https://www.yieldtheory.app/research/hyperscaler-ai-capex-tracker-2026">Yield Theory</a></li>
+      <li>~30.000 millones por centro de datos de 1 GW: <a href="https://fourweekmba.com/ai-meta-google-amazon-microsoft-near-750b-of-2026-capex/">FourWeekMBA (citando Bloomberg)</a></li>
+      <li>Ingresos FY2026 de Nvidia y 500.000 millones de visibilidad de pedidos (no ingreso realizado): <a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Fourth-Quarter-and-Fiscal-2026/">Nvidia IR</a>, <a href="https://www.inferencechips.com/companies/nvidia/">InferenceChips</a></li>
+      <li>«Todo centro de datos está limitado por la energía»: <a href="https://www.fortune.com/company/nvidia/earnings/q4-2026/">transcripción de la llamada de resultados Q4 FY2026</a></li>
+      <li>China 4,16 TW instalados y 2.406 horas de utilización: <a href="https://arabic.peopledaily.com.cn/n3/2026/1126/c31659-20523515.html">Xinhua / People's Daily (datos de la NEA)</a>; ~400 GW de adiciones en 2026: <a href="http://www.nea.gov.cn/20260731/4e73cddec49c40138e7cdef459535738/c.html">Administración Nacional de Energía</a></li>
+      <li>Cuota de Nvidia en China 95%→34%, cómputo inteligente chino 2.592 EFLOPS, +146%: datos citados en la pieza anterior de esta serie.</li>
+    </ol>
+  </div>
+
+  <div class="foot"><span>GFI · GL FRAMEWORK</span><a href="https://gfiintel.com/index.html">← INDEX</a></div>
+
+</article>
+
+<footer>
+  Governance Flow Intelligence · GL Framework
+  <div class="footlinks">
+    <a href="https://gfiintel.com/index.html">← 首頁 / Home</a>
+    <a href="https://gfiintel.com/it-cannot-be-sealed.html">07 不是封不住，是不肯認</a>
+    <a href="https://gfiintel.com/chip-control-scapegoat.html">01 晶片管制的替罪羊</a>
+    <a href="https://gfiintel.com/index.html">全部文章</a>
+  </div>
+</footer>
+
+<script>
+  var ALIAS = { 'tw':'zh-Hant', 'cn':'zh-Hans', 'zh-tw':'zh-Hant', 'zh-cn':'zh-Hans',
+                'zh-Hant':'zh-Hant', 'zh-Hans':'zh-Hans', 'en':'en', 'es':'es' };
+  var STORE = { 'zh-Hant':'tw', 'zh-Hans':'cn', 'en':'en', 'es':'es' };
+  var TITLES = {
+  "zh-Hant": "泡沫的骨架：AI 敘事、場面話，與中美的兩本帳 | GFI",
+  "zh-Hans": "泡沫的骨架：AI 叙事、场面话，与中美的两本账 | GFI",
+  "en": "The Backbone of the Bubble: AI Narrative, Stage Lines, and Two Ledgers | GFI",
+  "es": "El esqueleto de la burbuja: narrativa, frases de escenario y dos libros | GFI"
+};
+
+  function setLang(code, remember) {
+    var target = ALIAS[code] || 'zh-Hant';
+    var key = STORE[target];
+    document.querySelectorAll('[data-lang-btn]').forEach(function(b) {
+      b.classList.toggle('on', b.getAttribute('data-lang-btn') === key);
+    });
+    document.querySelectorAll('article[data-lang]').forEach(function(a) {
+      a.classList.toggle('show', a.dataset.lang === target);
+    });
+    document.documentElement.lang = target;
+    document.title = TITLES[target] || document.title;
+    document.querySelectorAll('.series-nav a, .series-strip a').forEach(function(a) {
+      var base = a.getAttribute('href').split('?')[0];
+      a.setAttribute('href', base + '?lang=' + key);
+    });
+    if (remember !== false) {
+      try { localStorage.setItem('gfi_lang', key); } catch (e) {}
+    }
+  }
+
+  document.querySelectorAll('[data-lang-btn]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var target = ALIAS[this.getAttribute('data-lang-btn')] || 'zh-Hant';
+      setLang(target);
+      var url = new URL(window.location.href);
+      url.searchParams.set('lang', STORE[target]);
+      try { history.replaceState(null, '', url.toString()); } catch (e) {}
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  (function() {
+    var q = (location.search.match(/[?&]lang=([A-Za-z-]+)/) || [])[1];
+    var saved = null;
+    try { saved = localStorage.getItem('gfi_lang'); } catch (e) {}
+    setLang(q || saved || 'zh-Hant', false);
+  })();
+</script>
+</body>
+</html>
