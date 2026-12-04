@@ -46,6 +46,26 @@
   }
   .topnav a:hover{background:rgba(159,232,112,.1); border-color:#9FE870;}
   .topnav-title{font-family:"SF Mono","DM Mono",ui-monospace,monospace; font-size:11px; letter-spacing:.1em; color:#9fb0c8; opacity:.65;}
+  .series-nav{display:flex; align-items:center; gap:3px;}
+  .series-nav a{
+    font-family:"SF Mono","DM Mono",ui-monospace,monospace; font-size:10px; letter-spacing:.08em;
+    text-decoration:none; color:#9fb0c8; padding:5px 10px; border-radius:14px;
+    border:1px solid transparent; opacity:.82; transition:all .18s ease;
+  }
+  .series-nav a:hover{color:#fff; opacity:1; border-color:rgba(255,255,255,.18);}
+  .series-nav a.cur{background:var(--accent); color:#fff; border-color:var(--accent); opacity:1;}
+  .series-strip{display:none;}
+  @media (max-width:699px){
+    .series-nav{display:none;}
+    .series-strip{display:flex; gap:6px; flex-wrap:wrap; max-width:720px; margin:66px auto 0; padding:0 24px;}
+    .series-strip a{
+      font-family:"SF Mono","DM Mono",ui-monospace,monospace; font-size:11px; letter-spacing:.06em;
+      text-decoration:none; color:var(--muted); padding:6px 11px; border-radius:14px;
+      border:1px solid var(--line);
+    }
+    .series-strip a.cur{background:var(--accent); border-color:var(--accent); color:#fff;}
+  }
+  @media (min-width:700px) and (max-width:1099px){ .topnav-title{display:none;} }
   .lang-switch{
     position:fixed; top:68px; right:20px; z-index:1000; display:flex; gap:3px; padding:5px 6px;
     background:rgba(11,18,32,.95); backdrop-filter:blur(10px);
@@ -83,10 +103,23 @@
 
 <div class="topnav">
   <a href="/index.html">← Home</a>
+  <div class="series-nav">
+    <a href="/chip-control-scapegoat.html" class="s-link">01 CHIP</a>
+    <a href="/huang-senate-hearing-2026.html" class="s-link cur">02 HEARING</a>
+    <a href="/the-lawyers-trap.html" class="s-link">03 LAWYER</a>
+    <a href="/ritual-of-procedural-justice.html" class="s-link">04 RITUAL</a>
+  </div>
   <div class="topnav-title">GFI · SENATE HEARING 2026</div>
 </div>
 
 <div class="lang-switch" id="langSwitch"><button data-lang-btn="en">EN</button><button data-lang-btn="tw" class="on">繁</button><button data-lang-btn="cn">簡</button><button data-lang-btn="es">ES</button></div>
+
+<div class="series-strip">
+  <a href="/chip-control-scapegoat.html" class="s-link">01 CHIP</a>
+  <a href="/huang-senate-hearing-2026.html" class="s-link cur">02 HEARING</a>
+  <a href="/the-lawyers-trap.html" class="s-link">03 LAWYER</a>
+  <a href="/ritual-of-procedural-justice.html" class="s-link">04 RITUAL</a>
+</div>
 
 <article data-lang="zh-Hant" class="show">
   <h1>參議院聽證與合規體系的裂痕：一則事件觀測</h1>
@@ -278,6 +311,7 @@
     <a href="/index.html">← 首頁 / Home</a>
     <a href="/chip-control-scapegoat.html">晶片管制的替罪羊</a>
     <a href="/us-overseas-bases.html">美國海外軍事基地</a>
+    <a href="/the-lawyers-trap.html">律師的陷阱</a>
     <a href="/gl-framework-origin.html">GL Framework 起源</a>
   </div>
 </footer>
@@ -304,6 +338,10 @@
     });
     document.documentElement.lang = target;
     document.title = TITLES[target] || document.title;
+    document.querySelectorAll('.series-nav a, .series-strip a').forEach(function(a) {
+      var base = a.getAttribute('href').split('?')[0];
+      a.setAttribute('href', base + '?lang=' + key);
+    });
     if (remember !== false) {
       try { localStorage.setItem('gfi_lang', key); } catch (e) {}
     }
