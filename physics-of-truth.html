@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>物理現實的真相：當工程師拆穿 AI 恐慌 | GFI</title>
+<meta name="description" content="馬西用數學拆掉整場 AI 恐慌：你沒法禁止數學，晶片不是核彈，而「防中國」的敘事，其實是在防你自己。">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;700&display=swap">
+<style>
+  :root{
+    --bg:#0b1220; --card:#111a2b; --ink:#f8fbff; --muted:#c7d2e3; --soft:#9fb0c8;
+    --accent:#9fe870; --link:#7DD3FC; --line:rgba(255,255,255,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans TC","Noto Sans SC",sans-serif;
+    line-height:1.9; padding:56px 0 80px;
+  }
+  article{max-width:720px; margin:72px auto 0; padding:0 24px;}
+  .kicker{
+    font-family:ui-monospace,"SF Mono",monospace; font-size:10px; letter-spacing:.14em;
+    color:var(--accent); text-transform:uppercase; margin-bottom:14px;
+  }
+  h1{font-size:clamp(26px,4vw,38px); line-height:1.35; margin-bottom:10px; letter-spacing:.5px;}
+  .subtitle{color:var(--soft); font-size:14px; margin-bottom:34px; line-height:1.7; font-family:ui-monospace,"SF Mono",monospace;}
+  h2{font-size:clamp(19px,2.6vw,24px); margin:42px 0 14px; padding-left:12px; border-left:4px solid var(--accent);}
+  p{margin-bottom:18px; text-align:justify;}
+  strong{color:var(--link);}
+
+  .figrow{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line); margin:28px 0 26px;
+  }
+  .figrow>div{background:var(--card); padding:16px 14px;}
+  .figrow .v{
+    display:block; font-family:ui-monospace,"SF Mono",monospace; font-size:16px; line-height:1.2;
+    color:var(--accent); letter-spacing:-.01em; margin-bottom:8px;
+  }
+  .figrow .k{display:block; font-size:11.5px; line-height:1.65; color:var(--soft);}
+  @media (max-width:640px){ .figrow{grid-template-columns:repeat(2,1fr);} }
+
+  .stake{background:var(--card); border-left:3px solid var(--accent); padding:18px 20px; margin:26px 0;}
+  .stake .lbl{
+    font-family:ui-monospace,"SF Mono",monospace; font-size:9.5px; letter-spacing:.14em;
+    color:var(--soft); text-transform:uppercase; margin-bottom:10px; display:block;
+  }
+  .stake p{font-size:14.5px; line-height:1.8; color:#dbe6f6; margin-bottom:10px;}
+  .stake p:last-child{margin-bottom:0;}
+
+  blockquote.pull{
+    border-left:4px solid var(--link); background:rgba(125,211,252,.07); font-style:italic;
+    padding:16px 20px; margin:26px 0; border-radius:0 6px 6px 0; font-size:16px; color:var(--ink);}
+  blockquote.pull .who{
+    display:block; margin-top:10px; font-style:normal; font-size:11.5px;
+    color:var(--soft); font-family:ui-monospace,"SF Mono",monospace;
+  }
+
+  .table-wrap{overflow-x:auto; margin:26px 0; border:1px solid var(--line);}
+  table{width:100%; border-collapse:collapse; min-width:680px; font-size:12.5px;}
+  thead th{
+    background:rgba(255,255,255,.055); color:#dfe9fb; text-align:left; font-weight:600;
+    padding:10px 12px; border-bottom:1px solid var(--line); font-size:12px; letter-spacing:.02em;
+  }
+  tbody td{padding:11px 12px; border-bottom:1px solid rgba(255,255,255,.06); color:var(--muted); line-height:1.65; vertical-align:top;}
+  tbody tr:last-child td{border-bottom:none;}
+  .swipe{display:none;}
+  @media (max-width:759px){
+    .swipe{display:block; font-size:11px; color:var(--soft); margin:-8px 0 20px;}
+  }
+
+  .tri{background:var(--card); border:1px solid var(--line); padding:18px 20px 20px; margin:26px 0;}
+  .tri .lbl{
+    display:block; font-family:ui-monospace,"SF Mono",monospace; font-size:9.5px;
+    letter-spacing:.14em; color:var(--soft); text-transform:uppercase; margin-bottom:14px;
+  }
+  .tri ol{list-style:none;}
+  .tri li{position:relative; padding-left:22px; margin-bottom:12px; font-size:14.5px; line-height:1.75;}
+  .tri li::before{content:"○"; position:absolute; left:0; color:var(--accent); font-size:13px;}
+  .tri .res{
+    display:block; margin-top:10px; padding-top:12px; border-top:1px solid var(--line);
+    font-size:14px; line-height:1.75; color:#dbe6f6;
+  }
+
+  .watch{margin:24px 0; border-top:1px solid var(--line);}
+  .watch>div{display:flex; gap:14px; padding:14px 0; border-bottom:1px solid rgba(255,255,255,.06); align-items:flex-start;}
+  .watch .n{
+    font-family:ui-monospace,"SF Mono",monospace; font-size:10px; color:var(--accent);
+    min-width:20px; padding-top:5px; letter-spacing:.06em;
+  }
+  .watch .t{font-size:14px; line-height:1.75; color:var(--muted);}
+
+  .oneline{margin:34px 0; padding:22px 24px; background:rgba(255,255,255,.045); border:1px solid var(--line); border-left:3px solid var(--accent);}
+  .oneline .lbl{
+    display:block; font-family:ui-monospace,"SF Mono",monospace; font-size:9.5px;
+    letter-spacing:.14em; color:var(--accent); text-transform:uppercase; margin-bottom:12px;
+  }
+  .oneline p{font-size:17px; line-height:1.72; color:var(--ink); margin:0;}
+
+  .citebox{margin:34px 0 0; padding:16px 18px; border:1px solid var(--line); background:var(--card);}
+  .citebox .lbl{
+    display:block; font-family:ui-monospace,"SF Mono",monospace; font-size:9.5px;
+    letter-spacing:.14em; color:var(--soft); text-transform:uppercase; margin-bottom:10px;
+  }
+  .citebox p{font-family:ui-monospace,"SF Mono",monospace; font-size:11.5px; line-height:1.9; color:var(--soft); margin:0;}
+
+  .sources{margin:48px 0 0; padding-top:22px; border-top:1px solid var(--line);}
+  .sources h3{
+    font-family:ui-monospace,"SF Mono",monospace; font-size:10px; letter-spacing:.14em;
+    color:var(--soft); text-transform:uppercase; font-weight:500; margin:0 0 14px;
+  }
+  .sources ol{padding-left:20px;}
+  .sources li{font-size:12px; line-height:1.7; color:var(--soft); margin-bottom:8px;}
+  .sources a{color:var(--link); text-decoration:none; border-bottom:1px solid rgba(125,211,252,.28); word-break:break-all;}
+  .sources a:hover{background:rgba(125,211,252,.08);}
+  a.inline{color:var(--link); text-decoration:none; border-bottom:1px solid rgba(125,211,252,.28);}
+
+  [data-lang]{display:none;}
+  [data-lang].show{display:block; animation:fade .35s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+
+  .topnav{
+    position:fixed; top:0; left:0; right:0; z-index:1000; height:56px;
+    padding:0 clamp(16px,4vw,40px); display:flex; align-items:center; justify-content:space-between;
+    background:rgba(11,18,32,.94); backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .topnav a{
+    color:var(--soft); text-decoration:none; font-size:12px; padding:6px 12px;
+    border-radius:16px; border:1px solid transparent; transition:all .18s ease;
+    font-family:ui-monospace,"SF Mono",monospace; letter-spacing:.04em;
+  }
+  .topnav a:hover{color:#fff; border-color:rgba(255,255,255,.22);}
+  .series-nav{display:flex; align-items:center; gap:3px;}
+  .series-nav a{
+    font-family:"SF Mono","DM Mono",ui-monospace,monospace; font-size:10px; letter-spacing:.08em;
+    text-decoration:none; color:#9fb0c8; padding:5px 10px; border-radius:14px;
+    border:1px solid transparent; opacity:.82; transition:all .18s ease;
+  }
+  .series-nav a:hover{color:#fff; opacity:1; border-color:rgba(255,255,255,.18);}
+  .series-nav a.cur{background:var(--accent); color:#fff; border-color:var(--accent); opacity:1;}
+  .series-strip{display:none;}
+  @media (max-width:699px){
+    .series-nav{display:none;}
+    .series-strip{display:flex; gap:6px; flex-wrap:wrap; max-width:720px; margin:66px auto 0; padding:0 24px;}
+    .series-strip a{
+      font-family:"SF Mono","DM Mono",ui-monospace,monospace; font-size:11px; letter-spacing:.06em;
+      text-decoration:none; color:var(--soft); padding:6px 11px; border-radius:14px;
+      border:1px solid var(--line);
+    }
+    .series-strip a.cur{background:var(--accent); border-color:var(--accent); color:#fff;}
+  }
+  @media (min-width:700px) and (max-width:1099px){ .topnav-title{display:none;} }
+  .lang-switch{
+    position:fixed; top:68px; right:20px; z-index:1000; display:flex; gap:3px; padding:5px 6px;
+    background:rgba(11,18,32,.95); backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.1); border-radius:20px;
+    box-shadow:0 2px 10px rgba(0,0,0,.28); user-select:none;
+  }
+  .lang-switch button{
+    background:transparent; border:none; cursor:pointer; font-family:inherit;
+    font-size:13px; font-weight:600; letter-spacing:.04em; color:#9fb0c8;
+    padding:4px 10px; border-radius:14px; transition:all .18s ease;
+  }
+  .lang-switch button:hover{color:#fff;}
+  .lang-switch button.on{background:var(--accent); color:#fff;}
+  .topnav-title{
+    color:var(--soft); font-size:10px; letter-spacing:.12em; font-family:ui-monospace,"SF Mono",monospace;
+  }
+  @media (max-width:699px){ .topnav-title{display:none;} }
+
+  footer{
+    max-width:720px; margin:56px auto 0; padding:26px 24px 0;
+    border-top:1px solid var(--line); color:var(--soft);
+    font-size:11px; font-family:ui-monospace,"SF Mono",monospace; line-height:1.9;
+  }
+  .footlinks{display:flex; flex-wrap:wrap; gap:6px 16px; margin-top:14px;}
+  .footlinks a{color:var(--link); text-decoration:none; font-size:11px;}
+  .footlinks a:hover{text-decoration:underline;}
+@media (min-width:760px){
+    thead th:last-child{white-space:nowrap;}
+    thead th:nth-child(1){width:17%}
+    thead th:nth-child(2){width:22%}
+    thead th:nth-child(3){width:52%}
+    thead th:nth-child(4){width:9%}
+    .table-wrap table{min-width:0;}
+  }
+
+  /* article-specific: real subheads + quote */
+  h3.sec{
+    font-family:inherit; font-size:16px; line-height:1.6; font-weight:600;
+    color:var(--accent); text-transform:none; letter-spacing:0; margin:32px 0 10px;
+  }
+  blockquote.pull{font-size:16px; line-height:1.85;}
+</style>
+</head>
+<body>
+
+<div class="topnav">
+  <a href="https://gfiintel.com/index.html">← Home</a>
+  <div class="series-nav">
+    <a href="https://gfiintel.com/the-hearing-dossier.html" class="s-link">⌂ INDEX</a>
+    <a href="https://gfiintel.com/chip-control-scapegoat.html" class="s-link">01 CHIP</a>
+    <a href="https://gfiintel.com/huang-senate-hearing-2026.html" class="s-link">02 HEARING</a>
+    <a href="https://gfiintel.com/the-lawyers-trap.html" class="s-link">03 LAWYER</a>
+    <a href="https://gfiintel.com/ritual-of-procedural-justice.html" class="s-link">04 RITUAL</a>
+    <a href="https://gfiintel.com/hearing-anachronism.html" class="s-link">05 ANACHRON</a>
+    <a href="https://gfiintel.com/institutional-checks-on-procedural-bias.html" class="s-link">06 CHECKS</a>
+    <a href="https://gfiintel.com/it-cannot-be-sealed.html" class="s-link">07 DEFINITION</a>
+    <a href="https://gfiintel.com/ai-bubble-physical-ledger.html" class="s-link">08 TWO LEDGERS</a>
+  </div>
+  <div class="topnav-title">GFI · PHYSICS OF TRUTH</div>
+</div>
+
+<div class="lang-switch" id="langSwitch"><button data-lang-btn="en">EN</button><button data-lang-btn="tw" class="on">繁</button><button data-lang-btn="cn">簡</button><button data-lang-btn="es">ES</button></div>
+
+<div class="series-strip">
+  <a href="https://gfiintel.com/the-hearing-dossier.html" class="s-link">⌂ INDEX</a>
+  <a href="https://gfiintel.com/chip-control-scapegoat.html" class="s-link">01 CHIP</a>
+  <a href="https://gfiintel.com/huang-senate-hearing-2026.html" class="s-link">02 HEARING</a>
+  <a href="https://gfiintel.com/the-lawyers-trap.html" class="s-link">03 LAWYER</a>
+  <a href="https://gfiintel.com/ritual-of-procedural-justice.html" class="s-link">04 RITUAL</a>
+  <a href="https://gfiintel.com/hearing-anachronism.html" class="s-link">05 ANACHRON</a>
+  <a href="https://gfiintel.com/institutional-checks-on-procedural-bias.html" class="s-link">06 CHECKS</a>
+  <a href="https://gfiintel.com/it-cannot-be-sealed.html" class="s-link">07 DEFINITION</a>
+  <a href="https://gfiintel.com/ai-bubble-physical-ledger.html" class="s-link">08 TWO LEDGERS</a>
+</div>
+
+<article data-lang="zh-Hant" class="show">
+  <h1>物理現實的真相：當工程師拆穿 AI 恐慌</h1>
+<div class="kicker">數學現實與舊文明政治劇場的碰撞。</div>
+<p>近期，美國民主黨眾議員托馬斯·馬西（Thomas Massie，擁有 MIT 工程學位）的一段訪問視頻爆火。面對記者「黃仁勳賣晶片給中國是國安醜聞」的咄咄逼問，馬西沒有用政治話術，而是用最冷酷的物理與數學邏輯，把這套敘事給拆了個精光。</p>
+<h2>1. 「你沒法禁止數學」</h2>
+<p>當記者指責他「在幫助對手」時，馬西的回答極具殺傷力：「覺得你能阻止中國開發出和我們一樣好的 AI，純粹是個笑話。他們的腦子比我們小嗎？沒有，而且他們人口更多，還都鑽研數學和科學。」</p>
+<p>他指出 AI 歸根結底只是數學，而現在最好的開源模型就來自中國。這是對「技術封鎖」幻覺的終極駁斥：<strong>你無法用立法去禁止數學。</strong></p>
+<h2>2. 晶片不是核彈</h2>
+<p>馬西嘲諷了出口管制的邏輯，指出有些晶片在百思買（Best Buy）的遊戲機裡就能買到，過兩年在 eBay 上就是白菜價。把消費電子產品當成大規模殺傷性武器，是對物理現實的拒絕承認。</p>
+<h2>3. 終極真相：「他們不是在防中國，是在防你」</h2>
+<p>這是視頻中最鋒利的一刀。馬西點破，那些 AI 公司和政客故意渲染「AI 會毀滅人類」的恐慌，好讓你覺得這東西太危險、你不能在家裡擁有它。重點根本不是防著中國，而是權力集中。如果他們有權阻止科技先鋒賣晶片，那麼最終，他們就會試圖阻止你在他們伺服器以外的任何地方使用 AI——這一切，都是為了把權力維持在少數人手中。</p>
+<blockquote class="pull">
+「他們以為法律能決定物理的價格。但真相是，1+1=2 從不理會美國參議院管轄權的喧囂。」
+</blockquote>
+<p>這段視頻之所以引發如此深遠的共鳴，是因為它揭穿了一個最根本的真相：<strong>舊文明的律師政客，用「安全」的幌子，幹著「權力集中」的勾當。</strong> 他們試圖壟斷科技，決定誰才有資格使用它。但數學是無法被禁止的。知識的自由流動與開源代碼，總會找到突破那些因為害怕失去控制而築起的高牆。</p>
+</article>
+
+<article data-lang="zh-Hans">
+  <h1>物理现实的真相：当工程师拆穿 AI 恐慌</h1>
+<div class="kicker">数学现实与旧文明政治剧场的碰撞。</div>
+<p>近期，美国民主党众议员托马斯·马西（Thomas Massie，拥有 MIT 工程学位）的一段访问视频爆火。面对记者“黄仁勋卖芯片给中国是国安丑闻”的咄咄逼问，马西没有用政治话术，而是用最冷酷的物理与数学逻辑，把这套叙事给拆了个精光。</p>
+<h2>1. “你没法禁止数学”</h2>
+<p>当记者指责他“在帮助对手”时，马西的回答极具杀伤力：“觉得你能阻止中国开发出和我们一样好的 AI，纯粹是个笑话。他们的脑子比我们小吗？没有，而且他们人口更多，还都钻研数学和科学。”</p>
+<p>他指出 AI 归根结底只是数学，而现在最好的开源模型就来自中国。这是对“技术封锁”幻觉的终极驳斥：<strong>你无法用立法去禁止数学。</strong></p>
+<h2>2. 芯片不是核弹</h2>
+<p>马西嘲讽了出口管制的逻辑，指出有些芯片在百思买（Best Buy）的游戏机里就能买到，过两年在 eBay 上就是白菜价。把消费电子产品当成大规模杀伤性武器，是对物理现实的拒绝承认。</p>
+<h2>3. 终极真相：“他们不是在防中国，是在防你”</h2>
+<p>这是视频中最锋利的一刀。马西点破，那些 AI 公司和政客故意渲染“AI 会毁灭人类”的恐慌，好让你觉得这东西太危险、你不能在家里拥有它。重点根本不是防着中国，而是权力集中。如果他们有权力阻止科技先锋卖芯片，那么最终，他们就会试图阻止你在他们服务器以外的任何地方使用 AI——这一切，都是为了把权力维持在少数人手中。</p>
+<blockquote class="pull">
+“他们以为法律能决定物理的价格。但真相是，1+1=2 从不会理会美国参议院管辖权的喧嚣。”
+</blockquote>
+<p>这段视频之所以引发如此深远的共鸣，是因为它揭穿了一个最根本的真相：<strong>旧文明的律师政客，用“安全”的幌子，干着“权力集中”的勾当。</strong> 他们试图垄断科技，决定谁才有资格使用它。但数学是无法被禁止的。知识的自由流动与开源代码，总会找到突破那些因为害怕失去控制而筑起的高墙。</p>
+</article>
+
+<article data-lang="en">
+  <h1>The Physics of Truth: When an Engineer Dismantles the AI Panic</h1>
+<div class="kicker">The collision between mathematical reality and the political theater of the old civilization.</div>
+<p>Recently, a video of U.S. Congressman Thomas Massie (who holds an MIT engineering degree) went viral. Facing a journalist's aggressive interrogation about "Nvidia selling chips to China being a national security scandal," Massie didn't use political rhetoric. He used the cold, hard logic of physics and mathematics to dismantle the entire narrative.</p>
+<h2>1. "You Cannot Ban Math"</h2>
+<p>When the journalist accused him of "helping the opponent," Massie's response was devastating: "The idea that you can prevent China from developing AI as good as ours is a joke. Are their brains smaller than ours? No, they have more people, and they are all studying math and science."</p>
+<p>He pointed out that AI is fundamentally just math, and the best open-source models are already coming from China. This is the ultimate rebuttal to the illusion of technological blockade: <strong>You cannot legislate against mathematics.</strong></p>
+<h2>2. Chips are Not Nuclear Bombs</h2>
+<p>Massie mocked the logic of export controls by pointing out that some advanced chips can be bought in Best Buy gaming consoles, and in two years, they will be cheap on eBay. Treating consumer electronics as weapons of mass destruction is a refusal to accept physical reality.</p>
+<h2>3. The Ultimate Truth: "They are not guarding against China; they are guarding against YOU."</h2>
+<p>This is the most piercing insight of the video. Massie pointed out that the AI companies and politicians deliberately hype the "AI will destroy humanity" narrative so that you will believe this technology is too dangerous for you to own. The goal is not to stop China, but to centralize power. If they have the right to stop tech pioneers from selling chips, they will eventually try to stop you from using AI anywhere outside their servers—all to keep power in the hands of the few.</p>
+<blockquote class="pull">
+"They think the law can set the price of physics. The truth is, 1+1=2 does not care about the jurisdiction of a US Senate committee."
+</blockquote>
+<p>The reason this video resonates so deeply is because it exposes a fundamental truth: <strong>The old civilization's lawyer-politicians use the guise of "security" to hoard power.</strong> They try to monopolize technology and dictate who gets to use it. But mathematics is a universal language that cannot be banned. The free flow of knowledge and open-source code will always find a way through the barriers erected by those who fear losing control.</p>
+</article>
+
+<article data-lang="es">
+  <h1>La Física de la Verdad: Cuando un Ingeniero Desmantela el Pánico de la IA</h1>
+<div class="kicker">La colisión entre la realidad matemática y el teatro político de la vieja civilización.</div>
+<p>Recientemente, un video del congresista estadounidense Thomas Massie (quien tiene un título en ingeniería del MIT) se volvió viral. Ante el agresivo interrogatorio de un periodista sobre "el escándalo de seguridad nacional de Nvidia vendiendo chips a China", Massie no utilizó retórica política, sino la fría lógica de la física y las matemáticas para desmantelar toda la narrativa.</p>
+<h2>1. "No puedes prohibir las matemáticas"</h2>
+<p>Cuando el periodista lo acusó de "ayudar al oponente", la respuesta de Massie fue devastadora: "La idea de que puedes evitar que China desarrolle una IA tan buena como la nuestra es un chiste. ¿Son sus cerebros más pequeños que los nuestros? No, tienen más gente y todos estudian matemáticas y ciencias".</p>
+<p>Señaló que la IA es fundamentalmente solo matemáticas, y los mejores modelos de código abierto ya vienen de China. Esta es la refutación definitiva a la ilusión del bloqueo tecnológico: <strong>No se puede legislar contra las matemáticas.</strong></p>
+<h2>2. Los chips no son bombas nucleares</h2>
+<p>Massie se burló de la lógica de los controles de exportación al señalar que algunos chips avanzados se pueden comprar en las consolas de videojuegos de Best Buy, y en dos años serán baratos en eBay. Tratar la electrónica de consumo como armas de destrucción masiva es una negativa a aceptar la realidad física.</p>
+<h2>3. La Verdad Definitiva: "No se están protegiendo de China; se están protegiendo de TI"</h2>
+<p>Esta es la visión más penetrante del video. Massie señaló que las empresas de IA y los políticos exageran deliberadamente la narrativa de que "la IA destruirá a la humanidad" para que usted crea que esta tecnología es demasiado peligrosa para que usted la posea. El objetivo no es detener a China, sino centralizar el poder. Si tienen derecho a impedir que los pioneros tecnológicos vendan chips, eventualmente intentarán impedirle que use la IA en cualquier lugar fuera de sus servidores, todo para mantener el poder en manos de unos pocos.</p>
+<blockquote class="pull">
+"Ellos creen que la ley puede fijar el precio de la física. La verdad es que 1+1=2 no le importa la jurisdicción de un comité del Senado de EE. UU."
+</blockquote>
+<p>La razón por la que este video resuena tan profundamente es porque expone una verdad fundamental: <strong>Los políticos abogados de la vieja civilización usan la fachada de la "seguridad" para acaparar el poder.</strong> Intentan monopolizar la tecnología y dictar quién puede usarla. Pero las matemáticas son un lenguaje universal que no se puede prohibir. El libre flujo del conocimiento y el código de código abierto siempre encontrarán una manera de atravesar las barreras erigidas por aquellos que temen perder el control.</p>
+</article>
+
+<footer>
+  Governance Flow Intelligence · GL Framework
+  <div class="footlinks">
+    <a href="https://gfiintel.com/index.html">← 首頁 / Home</a>
+    <a href="https://gfiintel.com/it-cannot-be-sealed.html">07 不是封不住</a>
+    <a href="https://gfiintel.com/chip-control-scapegoat.html">01 晶片管制的替罪羊</a>
+    <a href="https://gfiintel.com/political-lynching-of-physics.html">物理現實的政治獵巫</a>
+  </div>
+</footer>
+
+<script>
+  var ALIAS = { 'tw':'zh-Hant', 'cn':'zh-Hans', 'zh-tw':'zh-Hant', 'zh-cn':'zh-Hans',
+                'zh-Hant':'zh-Hant', 'zh-Hans':'zh-Hans', 'en':'en', 'es':'es' };
+  var STORE = { 'zh-Hant':'tw', 'zh-Hans':'cn', 'en':'en', 'es':'es' };
+  var TITLES = {
+  "zh-Hant": "物理現實的真相：當工程師拆穿 AI 恐慌 | GFI",
+  "zh-Hans": "物理现实的真相：当工程师拆穿 AI 恐慌 | GFI",
+  "en": "The Physics of Truth: When an Engineer Dismantles the AI Panic | GFI",
+  "es": "La Física de la Verdad: Cuando un Ingeniero Desmantela el Pánico de la IA | GFI"
+};
+
+  function setLang(code, remember) {
+    var target = ALIAS[code] || 'zh-Hant';
+    var key = STORE[target];
+    document.querySelectorAll('[data-lang-btn]').forEach(function(b) {
+      b.classList.toggle('on', b.getAttribute('data-lang-btn') === key);
+    });
+    document.querySelectorAll('article[data-lang]').forEach(function(a) {
+      a.classList.toggle('show', a.dataset.lang === target);
+    });
+    document.documentElement.lang = target;
+    document.title = TITLES[target] || document.title;
+    document.querySelectorAll('.series-nav a, .series-strip a').forEach(function(a) {
+      var base = a.getAttribute('href').split('?')[0];
+      a.setAttribute('href', base + '?lang=' + key);
+    });
+    if (remember !== false) {
+      try { localStorage.setItem('gfi_lang', key); } catch (e) {}
+    }
+  }
+
+  document.querySelectorAll('[data-lang-btn]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var target = ALIAS[this.getAttribute('data-lang-btn')] || 'zh-Hant';
+      setLang(target);
+      var url = new URL(window.location.href);
+      url.searchParams.set('lang', STORE[target]);
+      try { history.replaceState(null, '', url.toString()); } catch (e) {}
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  (function() {
+    var q = (location.search.match(/[?&]lang=([A-Za-z-]+)/) || [])[1];
+    var saved = null;
+    try { saved = localStorage.getItem('gfi_lang'); } catch (e) {}
+    setLang(q || saved || 'zh-Hant', false);
+  })();
+</script>
+</body>
+</html>
