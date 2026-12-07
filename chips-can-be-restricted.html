@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>晶片可以限制，知識不能封鎖 | GFI</title>
+<meta name="description" content="馬西在 MIT 人工智慧實驗室待過六年。他用這句話拆掉整場管制敘事：清單能列到型號，列不到 1+1=2。">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;700&display=swap">
+<style>
+  :root{
+    --bg:#0b1220; --card:#111a2b; --ink:#f8fbff; --muted:#c7d2e3; --soft:#9fb0c8;
+    --accent:#ec4899; --link:#7DD3FC; --line:rgba(255,255,255,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans TC","Noto Sans SC",sans-serif;
+    line-height:1.9; padding:56px 0 80px;
+  }
+  article{max-width:720px; margin:72px auto 0; padding:0 24px;}
+  .kicker{
+    font-family:ui-monospace,"SF Mono",monospace; font-size:10px; letter-spacing:.14em;
+    color:var(--accent); text-transform:uppercase; margin-bottom:14px;
+  }
+  h1{font-size:clamp(26px,4vw,38px); line-height:1.35; margin-bottom:10px; letter-spacing:.5px;}
+  .subtitle{color:var(--soft); font-size:14px; margin-bottom:34px; line-height:1.7; font-family:ui-monospace,"SF Mono",monospace;}
+  h2{font-size:clamp(19px,2.6vw,24px); margin:42px 0 14px; padding-left:12px; border-left:4px solid var(--accent);}
+  p{margin-bottom:18px; text-align:justify;}
+  strong{color:var(--link);}
+
+  .figrow{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line); margin:28px 0 26px;
+  }
+  .figrow>div{background:var(--card); padding:16px 14px;}
+  .figrow .v{
+    display:block; font-family:ui-monospace,"SF Mono",monospace; font-size:16px; line-height:1.2;
+    color:var(--accent); letter-spacing:-.01em; margin-bottom:8px;
+  }
+  .figrow .k{display:block; font-size:11.5px; line-height:1.65; color:var(--soft);}
+  @media (max-width:640px){ .figrow{grid-template-columns:repeat(2,1fr);} }
+
+  .stake{background:var(--card); border-left:3px solid var(--accent); padding:18px 20px; margin:26px 0;}
+  .stake .lbl{
+    font-family:ui-monospace,"SF Mono",monospace; font-size:9.5px; letter-spacing:.14em;
+    color:var(--soft); text-transform:uppercase; margin-bottom:10px; display:block;
+  }
+  .stake p{font-size:14.5px; line-height:1.8; color:#dbe6f6; margin-bottom:10px;}
+  .stake p:last-child{margin-bottom:0;}
+
+  blockquote.pull{
+    border-left:4px solid var(--link); background:rgba(125,211,252,.07); font-style:italic;
+    padding:16px 20px; margin:26px 0; border-radius:0 6px 6px 0; font-size:16px; color:var(--ink);}
+  blockquote.pull .who{
+    display:block; margin-top:10px; font-style:normal; font-size:11.5px;
+    color:var(--soft); font-family:ui-monospace,"SF Mono",monospace;
+  }
+
+  .table-wrap{overflow-x:auto; margin:26px 0; border:1px solid var(--line);}
+  table{width:100%; border-collapse:collapse; min-width:680px; font-size:12.5px;}
+  thead th{
+    background:rgba(255,255,255,.055); color:#dfe9fb; text-align:left; font-weight:600;
+    padding:10px 12px; border-bottom:1px solid var(--line); font-size:12px; letter-spacing:.02em;
+  }
+  tbody td{padding:11px 12px; border-bottom:1px solid rgba(255,255,255,.06); color:var(--muted); line-height:1.65; vertical-align:top;}
+  tbody tr:last-child td{border-bottom:none;}
+  .swipe{display:none;}
+  @media (max-width:759px){
+    .swipe{display:block; font-size:11px; color:var(--soft); margin:-8px 0 20px;}
+  }
+
+  .tri{background:var(--card); border:1px solid var(--line); padding:18px 20px 20px; margin:26px 0;}
+  .tri .lbl{
+    display:block; font-family:ui-monospace,"SF Mono",monospace; font-size:9.5px;
+    letter-spacing:.14em; color:var(--soft); text-transform:uppercase; margin-bottom:14px;
+  }
+  .tri ol{list-style:none;}
+  .tri li{position:relative; padding-left:22px; margin-bottom:12px; font-size:14.5px; line-height:1.75;}
+  .tri li::before{content:"○"; position:absolute; left:0; color:var(--accent); font-size:13px;}
+  .tri .res{
+    display:block; margin-top:10px; padding-top:12px; border-top:1px solid var(--line);
+    font-size:14px; line-height:1.75; color:#dbe6f6;
+  }
+
+  .watch{margin:24px 0; border-top:1px solid var(--line);}
+  .watch>div{display:flex; gap:14px; padding:14px 0; border-bottom:1px solid rgba(255,255,255,.06); align-items:flex-start;}
+  .watch .n{
+    font-family:ui-monospace,"SF Mono",monospace; font-size:10px; color:var(--accent);
+    min-width:20px; padding-top:5px; letter-spacing:.06em;
+  }
+  .watch .t{font-size:14px; line-height:1.75; color:var(--muted);}
+
+  .oneline{margin:34px 0; padding:22px 24px; background:rgba(255,255,255,.045); border:1px solid var(--line); border-left:3px solid var(--accent);}
+  .oneline .lbl{
+    display:block; font-family:ui-monospace,"SF Mono",monospace; font-size:9.5px;
+    letter-spacing:.14em; color:var(--accent); text-transform:uppercase; margin-bottom:12px;
+  }
+  .oneline p{font-size:17px; line-height:1.72; color:var(--ink); margin:0;}
+
+  .citebox{margin:34px 0 0; padding:16px 18px; border:1px solid var(--line); background:var(--card);}
+  .citebox .lbl{
+    display:block; font-family:ui-monospace,"SF Mono",monospace; font-size:9.5px;
+    letter-spacing:.14em; color:var(--soft); text-transform:uppercase; margin-bottom:10px;
+  }
+  .citebox p{font-family:ui-monospace,"SF Mono",monospace; font-size:11.5px; line-height:1.9; color:var(--soft); margin:0;}
+
+  .sources{margin:48px 0 0; padding-top:22px; border-top:1px solid var(--line);}
+  .sources h3{
+    font-family:ui-monospace,"SF Mono",monospace; font-size:10px; letter-spacing:.14em;
+    color:var(--soft); text-transform:uppercase; font-weight:500; margin:0 0 14px;
+  }
+  .sources ol{padding-left:20px;}
+  .sources li{font-size:12px; line-height:1.7; color:var(--soft); margin-bottom:8px;}
+  .sources a{color:var(--link); text-decoration:none; border-bottom:1px solid rgba(125,211,252,.28); word-break:break-all;}
+  .sources a:hover{background:rgba(125,211,252,.08);}
+  a.inline{color:var(--link); text-decoration:none; border-bottom:1px solid rgba(125,211,252,.28);}
+
+  [data-lang]{display:none;}
+  [data-lang].show{display:block; animation:fade .35s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+
+  .topnav{
+    position:fixed; top:0; left:0; right:0; z-index:1000; height:56px;
+    padding:0 clamp(16px,4vw,40px); display:flex; align-items:center; justify-content:space-between;
+    background:rgba(11,18,32,.94); backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .topnav a{
+    color:var(--soft); text-decoration:none; font-size:12px; padding:6px 12px;
+    border-radius:16px; border:1px solid transparent; transition:all .18s ease;
+    font-family:ui-monospace,"SF Mono",monospace; letter-spacing:.04em;
+  }
+  .topnav a:hover{color:#fff; border-color:rgba(255,255,255,.22);}
+  .series-nav{display:flex; align-items:center; gap:3px;}
+  .series-nav a{
+    font-family:"SF Mono","DM Mono",ui-monospace,monospace; font-size:10px; letter-spacing:.08em;
+    text-decoration:none; color:#9fb0c8; padding:5px 10px; border-radius:14px;
+    border:1px solid transparent; opacity:.82; transition:all .18s ease;
+  }
+  .series-nav a:hover{color:#fff; opacity:1; border-color:rgba(255,255,255,.18);}
+  .series-nav a.cur{background:var(--accent); color:#fff; border-color:var(--accent); opacity:1;}
+  .series-strip{display:none;}
+  @media (max-width:699px){
+    .series-nav{display:none;}
+    .series-strip{display:flex; gap:6px; flex-wrap:wrap; max-width:720px; margin:66px auto 0; padding:0 24px;}
+    .series-strip a{
+      font-family:"SF Mono","DM Mono",ui-monospace,monospace; font-size:11px; letter-spacing:.06em;
+      text-decoration:none; color:var(--soft); padding:6px 11px; border-radius:14px;
+      border:1px solid var(--line);
+    }
+    .series-strip a.cur{background:var(--accent); border-color:var(--accent); color:#fff;}
+  }
+  @media (min-width:700px) and (max-width:1099px){ .topnav-title{display:none;} }
+  .lang-switch{
+    position:fixed; top:68px; right:20px; z-index:1000; display:flex; gap:3px; padding:5px 6px;
+    background:rgba(11,18,32,.95); backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.1); border-radius:20px;
+    box-shadow:0 2px 10px rgba(0,0,0,.28); user-select:none;
+  }
+  .lang-switch button{
+    background:transparent; border:none; cursor:pointer; font-family:inherit;
+    font-size:13px; font-weight:600; letter-spacing:.04em; color:#9fb0c8;
+    padding:4px 10px; border-radius:14px; transition:all .18s ease;
+  }
+  .lang-switch button:hover{color:#fff;}
+  .lang-switch button.on{background:var(--accent); color:#fff;}
+  .topnav-title{
+    color:var(--soft); font-size:10px; letter-spacing:.12em; font-family:ui-monospace,"SF Mono",monospace;
+  }
+  @media (max-width:699px){ .topnav-title{display:none;} }
+
+  footer{
+    max-width:720px; margin:56px auto 0; padding:26px 24px 0;
+    border-top:1px solid var(--line); color:var(--soft);
+    font-size:11px; font-family:ui-monospace,"SF Mono",monospace; line-height:1.9;
+  }
+  .footlinks{display:flex; flex-wrap:wrap; gap:6px 16px; margin-top:14px;}
+  .footlinks a{color:var(--link); text-decoration:none; font-size:11px;}
+  .footlinks a:hover{text-decoration:underline;}
+@media (min-width:760px){
+    thead th:last-child{white-space:nowrap;}
+    thead th:nth-child(1){width:17%}
+    thead th:nth-child(2){width:22%}
+    thead th:nth-child(3){width:52%}
+    thead th:nth-child(4){width:9%}
+    .table-wrap table{min-width:0;}
+  }
+
+  /* article-specific: real subheads + quote */
+  h3.sec{
+    font-family:inherit; font-size:16px; line-height:1.6; font-weight:600;
+    color:var(--accent); text-transform:none; letter-spacing:0; margin:32px 0 10px;
+  }
+  blockquote.pull{font-size:16px; line-height:1.85;}
+</style>
+</head>
+<body>
+
+<div class="topnav">
+  <a href="https://gfiintel.com/index.html">← Home</a>
+  <div class="series-nav">
+    <a href="https://gfiintel.com/the-hearing-dossier.html" class="s-link">⌂ INDEX</a>
+    <a href="https://gfiintel.com/chip-control-scapegoat.html" class="s-link">01 CHIP</a>
+    <a href="https://gfiintel.com/huang-senate-hearing-2026.html" class="s-link">02 HEARING</a>
+    <a href="https://gfiintel.com/the-lawyers-trap.html" class="s-link">03 LAWYER</a>
+    <a href="https://gfiintel.com/ritual-of-procedural-justice.html" class="s-link">04 RITUAL</a>
+    <a href="https://gfiintel.com/hearing-anachronism.html" class="s-link">05 ANACHRON</a>
+    <a href="https://gfiintel.com/institutional-checks-on-procedural-bias.html" class="s-link">06 CHECKS</a>
+    <a href="https://gfiintel.com/it-cannot-be-sealed.html" class="s-link">07 DEFINITION</a>
+    <a href="https://gfiintel.com/ai-bubble-physical-ledger.html" class="s-link">08 TWO LEDGERS</a>
+  </div>
+  <div class="topnav-title">GFI · CHIPS VS KNOWLEDGE</div>
+</div>
+
+<div class="lang-switch" id="langSwitch"><button data-lang-btn="en">EN</button><button data-lang-btn="tw" class="on">繁</button><button data-lang-btn="cn">簡</button><button data-lang-btn="es">ES</button></div>
+
+<div class="series-strip">
+  <a href="https://gfiintel.com/the-hearing-dossier.html" class="s-link">⌂ INDEX</a>
+  <a href="https://gfiintel.com/chip-control-scapegoat.html" class="s-link">01 CHIP</a>
+  <a href="https://gfiintel.com/huang-senate-hearing-2026.html" class="s-link">02 HEARING</a>
+  <a href="https://gfiintel.com/the-lawyers-trap.html" class="s-link">03 LAWYER</a>
+  <a href="https://gfiintel.com/ritual-of-procedural-justice.html" class="s-link">04 RITUAL</a>
+  <a href="https://gfiintel.com/hearing-anachronism.html" class="s-link">05 ANACHRON</a>
+  <a href="https://gfiintel.com/institutional-checks-on-procedural-bias.html" class="s-link">06 CHECKS</a>
+  <a href="https://gfiintel.com/it-cannot-be-sealed.html" class="s-link">07 DEFINITION</a>
+  <a href="https://gfiintel.com/ai-bubble-physical-ledger.html" class="s-link">08 TWO LEDGERS</a>
+</div>
+
+<article data-lang="zh-Hant" class="show">
+  <div class="kicker">GL 框架 · 出貨清單與等式</div>
+  <h1>晶片可以限制，知識不能封鎖</h1>
+  <p class="subtitle">華盛頓能管制清單上的每一個型號，卻管制不了 1+1=2。這不是道德判斷，是物理事實。</p>
+
+  <p>2026 年 12 月，一段街頭訪問在網路上傳開。受訪者是美國眾議員托馬斯·馬西（Thomas Massie），肯塔基州選出的共和黨人。訪談原本圍繞黃仁勳與英偉達的爭議，話鋒一轉變成兩個更基本的問題：華盛頓能不能阻止中國做出自己的 AI？以及，當 AI 的使用權集中在少數公司手裡，誰受益？</p>
+  <p>馬西的資格不是來自職位，而是來自訓練——他在 MIT 的人工智慧實驗室待過六年。當記者把「賣晶片給中國」描述成國安醜聞，他的回答沒有用政治語言：「覺得你能阻止中國開發出和我們一樣好的 AI，純粹是個笑話。他們的腦子比我們小嗎？」</p>
+  <h2>清單能列到型號，列不到等式</h2>
+  <p>出口管制是一份清單：型號、算力門檻、封裝形式、最終用途。清單的邏輯是稀缺——把某個具體物件從對手手裡拿走。數學不是這種物件。它不因使用而減少，也無法在海關被攔下；一份權重檔案複製一萬次，成本趨近於零。</p>
+  <p>馬西把這件事說得很直白：AI 歸根結底只是數學，而目前最好的開源模型有不少來自中國。這是管制體系最不願面對的一句話——它假定自己在管理瓶頸，實際上只管理了兩年左右的時間差。</p>
+  <h2>封鎖的副作用：替對手造出市場</h2>
+  <p>管制真正改變的不是中國能不能做出模型，而是誰有動機去做。當取得美國晶片變得不確定、昂貴、且附帶政治條件，替代路線的回報就被拉高了：自研、國產替代、把訓練效率變成核心競爭力。</p>
+  <p>這條線在 2026 年已經有具體形狀：DeepSeek、Qwen、Kimi、GLM 這幾組開源權重被全球開發者大量採用。它們的共同點不是跑分領先，而是可以下載、可以改、可以在本地跑。對一個買不起封閉 API 的國家，這比排行榜名次重要得多。</p>
+  <h2>全球南方買的是「能自己跑」的東西</h2>
+  <p>從華盛頓的角度，擴散是風險；從雅加達、開羅、聖保羅的角度，擴散是議價能力。一個只能透過境外伺服器使用的模型，等於把本國的公部門、教育、醫療資料放進別人的管轄權底下；一個能下載到自己機房的權重，則是可以談判的資產。</p>
+  <p>所以真正被開源模型改變的，不是矽谷的排行榜，而是那些過去根本不在 AI 供應鏈上的國家。它們第一次有機會用可負擔的算力，把 AI 裝進自己的稅務、土地登記、公共衛生系統裡。</p>
+  <h2>「太危險，所以你不能擁有」</h2>
+  <p>訪談裡最鋒利的一段，是馬西把恐慌敘事與權力集中放在一起看：如果一項技術被描述成足以毀滅人類，那麼「誰有資格使用它」就自然變成一個可以由少數人回答的問題。安全論述於是不再是保護公眾，而是一道護城河。</p>
+  <p>這件事與你有什麼關係，可以算得很清楚：當使用權被集中，價格、條件、可用性都由別人決定；當知識是開放的，成本下降，選擇權回到使用者手上。管制清單保護的是前者，工程師的等式指向的是後者。</p>
+  <p>美國能限制晶片，這一點不必否認，它現在也確實在做。但它限制不了知識——不是因為決心不夠，而是因為知識不遵守管轄權。政策可以決定誰先拿到算力，決定不了誰最後學會數學。</p>
+  <blockquote class="pull">清單可以封住一個型號，封不住一條等式。</blockquote>
+</article>
+
+<article data-lang="zh-Hans">
+  <div class="kicker">GL 框架 · 出货清单与等式</div>
+  <h1>芯片可以限制，知识不能封锁</h1>
+  <p class="subtitle">华盛顿能管制清单上的每一个型号，却管制不了 1+1=2。这不是道德判断，是物理事实。</p>
+
+  <p>2026 年 12 月，一段街头访问在网络上传开。受访者是美国众议员托马斯·马西（Thomas Massie），肯塔基州选出的共和党人。访谈原本围绕黄仁勋与英伟达的争议，话锋一转变成两个更基本的问题：华盛顿能不能阻止中国做出自己的 AI？以及，当 AI 的使用权集中在少数公司手里，谁受益？</p>
+  <p>马西的资格不是来自职位，而是来自训练——他在 MIT 的人工智慧实验室待过六年。当记者把“卖芯片给中国”描述成国安丑闻，他的回答没有用政治语言：“觉得你能阻止中国开发出和我们一样好的 AI，纯粹是个笑话。他们的脑子比我们小吗？”</p>
+  <h2>清单能列到型号，列不到等式</h2>
+  <p>出口管制是一份清单：型号、算力门槛、封装形式、最终用途。清单的逻辑是稀缺——把某个具体物件从对手手里拿走。数学不是这种物件。它不因使用而减少，也无法在海关被拦下；一份权重档案复制一万次，成本趋近于零。</p>
+  <p>马西把这件事说得很直白：AI 归根结底只是数学，而目前最好的开源模型有不少来自中国。这是管制体系最不愿面对的一句话——它假定自己在管理瓶颈，实际上只管理了两年左右的时间差。</p>
+  <h2>封锁的副作用：替对手造出市场</h2>
+  <p>管制真正改变的不是中国能不能做出模型，而是谁有动机去做。当取得美国芯片变得不确定、昂贵、且附带政治条件，替代路线的回报就被拉高了：自研、国产替代、把训练效率变成核心竞争力。</p>
+  <p>这条线在 2026 年已经有具体形状：DeepSeek、Qwen、Kimi、GLM 这几组开源权重被全球开发者大量采用。它们的共同点不是跑分领先，而是可以下载、可以改、可以在本地跑。对一个买不起封闭 API 的国家，这比排行榜名次重要得多。</p>
+  <h2>全球南方买的是“能自己跑”的东西</h2>
+  <p>从华盛顿的角度，扩散是风险；从雅加达、开罗、圣保罗的角度，扩散是议价能力。一个只能透过境外服务器使用的模型，等于把本国的公部门、教育、医疗资料放进别人的管辖权底下；一个能下载到自己机房的权重，则是可以谈判的资产。</p>
+  <p>所以真正被开源模型改变的，不是矽谷的排行榜，而是那些过去根本不在 AI 供应链上的国家。它们第一次有机会用可负担的算力，把 AI 装进自己的税务、土地登记、公共卫生系统里。</p>
+  <h2>“太危险，所以你不能拥有”</h2>
+  <p>访谈里最锋利的一段，是马西把恐慌叙事与权力集中放在一起看：如果一项技术被描述成足以毁灭人类，那么“谁有资格使用它”就自然变成一个可以由少数人回答的问题。安全论述于是不再是保护公众，而是一道护城河。</p>
+  <p>这件事与你有什么关系，可以算得很清楚：当使用权被集中，价格、条件、可用性都由别人决定；当知识是开放的，成本下降，选择权回到使用者手上。管制清单保护的是前者，工程师的等式指向的是后者。</p>
+  <p>美国能限制芯片，这一点不必否认，它现在也确实在做。但它限制不了知识——不是因为决心不够，而是因为知识不遵守管辖权。政策可以决定谁先拿到算力，决定不了谁最后学会数学。</p>
+  <blockquote class="pull">清单可以封住一个型号，封不住一条等式。</blockquote>
+</article>
+
+<article data-lang="en">
+  <div class="kicker">GL FRAMEWORK · EXPORT LISTS AND EQUATIONS</div>
+  <h1>Chips Can Be Restricted. Knowledge Cannot Be Blocked.</h1>
+  <p class="subtitle">Washington can control every model number on a list. It cannot control 1+1=2. That is not a moral judgment — it is a physical fact.</p>
+
+  <p>In December 2026, a street interview circulated online. The subject was US Congressman Thomas Massie, a Republican from Kentucky. The conversation started on the Jensen Huang and Nvidia controversy and turned into two more basic questions: can Washington stop China from building its own AI? And when access to AI is concentrated in a handful of companies, who benefits?</p>
+  <p>Massie's authority does not come from his office but from his training: he spent six years in MIT's artificial intelligence laboratory. When the interviewer framed selling chips to China as a national security scandal, his answer carried no political language: "The idea that you can prevent China from developing AI as good as ours is a joke. Are their brains smaller than ours?"</p>
+  <h2>A List Reaches Model Numbers, Not Equations</h2>
+  <p>Export control is a list: model numbers, compute thresholds, packaging, end use. The logic of a list is scarcity — take a specific object out of an opponent's hands. Mathematics is not that kind of object. It does not deplete with use, and it cannot be stopped at customs; copy a set of weights ten thousand times and the cost approaches zero.</p>
+  <p>Massie put it plainly: AI is, at bottom, just mathematics, and many of the best open models now come from China. That is the sentence the control system least wants to hear — it assumes it is managing a bottleneck, when in fact it is managing a time lag of roughly two years.</p>
+  <h2>The Side Effect of Controls: Building Your Rival's Market</h2>
+  <p>What the controls actually change is not whether China can build models, but who has an incentive to. Once American chips become uncertain, expensive and politically conditional, the return on an alternative route rises: in-house design, domestic substitution, and training efficiency as the core competitive edge.</p>
+  <p>By 2026 that line has taken concrete shape: the open-weight families DeepSeek, Qwen, Kimi and GLM are widely adopted by developers worldwide. What they share is not a lead on benchmarks but the fact that they can be downloaded, modified and run locally. For a country that cannot afford a closed API, that matters far more than a ranking.</p>
+  <h2>What the Global South Buys Is Something It Can Run Itself</h2>
+  <p>From Washington's vantage point, diffusion is risk. From Jakarta, Cairo or São Paulo, diffusion is bargaining power. A model reachable only through overseas servers puts a country's public sector, schools and health data under someone else's jurisdiction; weights that fit on a machine in your own building are an asset you can negotiate with.</p>
+  <p>So what open models actually change is not the leaderboard in Silicon Valley but the countries that were never on the AI supply chain at all. For the first time they have a chance to put AI into their own tax administration, land registries and public health systems with compute they can afford.</p>
+  <h2>"Too Dangerous, So You Cannot Have It"</h2>
+  <p>The sharpest passage in the interview is where Massie puts the panic narrative next to the concentration of power: if a technology is described as capable of ending humanity, then "who is entitled to use it" naturally becomes a question a few people get to answer. The safety argument stops being public protection and becomes a moat.</p>
+  <p>What this means for you can be counted plainly: when access is concentrated, price, terms and availability are decided by someone else; when knowledge is open, cost falls and choice returns to the user. The control list protects the first arrangement. The engineer's equation points to the second.</p>
+  <p>America can restrict chips. There is no point denying it — it is doing so now. But it cannot restrict knowledge, not because its resolve is insufficient, but because knowledge does not observe jurisdiction. Policy can decide who gets compute first. It cannot decide who ends up learning the mathematics.</p>
+  <blockquote class="pull">A list can seal a model number. It cannot seal an equation.</blockquote>
+</article>
+
+<article data-lang="es">
+  <div class="kicker">MARCO GL · LISTAS DE EXPORTACIÓN Y ECUACIONES</div>
+  <h1>Los chips se pueden restringir. El conocimiento no se puede bloquear.</h1>
+  <p class="subtitle">Washington puede controlar cada número de modelo de una lista. No puede controlar 1+1=2. No es un juicio moral: es un hecho físico.</p>
+
+  <p>En diciembre de 2026 circuló en línea una entrevista callejera. El entrevistado era el congresista estadounidense Thomas Massie, republicano por Kentucky. La conversación empezó en la polémica sobre Jensen Huang y Nvidia y derivó hacia dos preguntas más básicas: ¿puede Washington impedir que China construya su propia IA? Y cuando el acceso a la IA se concentra en unas pocas empresas, ¿quién gana?</p>
+  <p>La autoridad de Massie no viene del cargo sino de su formación: pasó seis años en el laboratorio de inteligencia artificial del MIT. Cuando el entrevistador presentó la venta de chips a China como un escándalo de seguridad nacional, su respuesta no llevaba lenguaje político: «La idea de que se puede impedir que China desarrolle una IA tan buena como la nuestra es un chiste. ¿Tienen el cerebro más pequeño que el nuestro?»</p>
+  <h2>La lista llega a los números de modelo, no a las ecuaciones</h2>
+  <p>El control de exportaciones es una lista: números de modelo, umbrales de cómputo, formatos de empaque, uso final. La lógica de una lista es la escasez: quitarle al rival un objeto concreto. Las matemáticas no son ese tipo de objeto. No se agotan con el uso y no se detienen en la aduana; copiar un conjunto de pesos diez mil veces lleva el costo hacia cero.</p>
+  <p>Massie lo dijo sin rodeos: la IA, en el fondo, son sólo matemáticas, y muchos de los mejores modelos abiertos vienen hoy de China. Es la frase que el sistema de control menos quiere oír: cree que gestiona un cuello de botella cuando en realidad gestiona un desfase de unos dos años.</p>
+  <h2>El efecto secundario: construirle el mercado al rival</h2>
+  <p>Lo que los controles cambian de verdad no es si China puede construir modelos, sino quién tiene incentivo para hacerlo. Cuando el chip estadounidense se vuelve incierto, caro y condicionado políticamente, sube el retorno de la ruta alternativa: diseño propio, sustitución nacional y eficiencia de entrenamiento como ventaja central.</p>
+  <p>Para 2026 esa línea ya tiene forma concreta: las familias de pesos abiertos DeepSeek, Qwen, Kimi y GLM son adoptadas masivamente por desarrolladores de todo el mundo. Lo que comparten no es un liderazgo en benchmarks, sino que se pueden descargar, modificar y ejecutar localmente. Para un país que no puede pagar una API cerrada, eso pesa mucho más que un ranking.</p>
+  <h2>Lo que compra el Sur Global es algo que puede ejecutar solo</h2>
+  <p>Desde Washington, la difusión es riesgo. Desde Yakarta, El Cairo o São Paulo, la difusión es poder de negociación. Un modelo al que sólo se llega por servidores extranjeros deja el sector público, las escuelas y los datos de salud de un país bajo jurisdicción ajena; unos pesos que caben en una máquina de tu propio edificio son un activo con el que se negocia.</p>
+  <p>Así que lo que los modelos abiertos cambian no es la tabla de posiciones de Silicon Valley, sino los países que nunca estuvieron en la cadena de suministro de la IA. Por primera vez tienen la oportunidad de meter IA en su administración tributaria, sus registros de tierra y su salud pública con cómputo que pueden pagar.</p>
+  <h2>«Demasiado peligroso, así que no puedes tenerlo»</h2>
+  <p>El pasaje más afilado de la entrevista es donde Massie pone la narrativa del pánico junto a la concentración de poder: si una tecnología se describe como capaz de acabar con la humanidad, entonces «quién tiene derecho a usarla» se vuelve naturalmente una pregunta que unos pocos responden. El argumento de seguridad deja de proteger al público y se convierte en foso.</p>
+  <p>Lo que esto significa para ti se puede contar sin adornos: cuando el acceso se concentra, el precio, las condiciones y la disponibilidad los decide otro; cuando el conocimiento es abierto, el costo baja y la elección vuelve al usuario. La lista de control protege lo primero. La ecuación del ingeniero apunta a lo segundo.</p>
+  <p>Estados Unidos puede restringir chips. No tiene sentido negarlo: lo está haciendo ahora. Pero no puede restringir el conocimiento, no porque le falte determinación, sino porque el conocimiento no respeta jurisdicción. La política puede decidir quién recibe cómputo primero. No puede decidir quién termina aprendiendo las matemáticas.</p>
+  <blockquote class="pull">Una lista puede sellar un número de modelo. No puede sellar una ecuación.</blockquote>
+</article>
+
+<footer>
+  Governance Flow Intelligence · GL Framework
+  <div class="footlinks">
+    <a href="https://gfiintel.com/index.html">← 首頁 / Home</a>
+    <a href="https://gfiintel.com/physics-of-truth.html">物理現實的真相</a>
+    <a href="https://gfiintel.com/it-cannot-be-sealed.html">07 不是封不住</a>
+    <a href="https://gfiintel.com/chip-control-scapegoat.html">01 晶片管制的替罪羊</a>
+  </div>
+</footer>
+
+<script>
+  var ALIAS = { 'tw':'zh-Hant', 'cn':'zh-Hans', 'zh-tw':'zh-Hant', 'zh-cn':'zh-Hans',
+                'zh-Hant':'zh-Hant', 'zh-Hans':'zh-Hans', 'en':'en', 'es':'es' };
+  var STORE = { 'zh-Hant':'tw', 'zh-Hans':'cn', 'en':'en', 'es':'es' };
+  var TITLES = {
+  "zh-Hant": "晶片可以限制，知識不能封鎖 | GFI",
+  "zh-Hans": "芯片可以限制，知识不能封锁 | GFI",
+  "en": "Chips Can Be Restricted. Knowledge Cannot Be Blocked. | GFI",
+  "es": "Los chips se pueden restringir. El conocimiento no se puede bloquear. | GFI"
+};
+
+  function setLang(code, remember) {
+    var target = ALIAS[code] || 'zh-Hant';
+    var key = STORE[target];
+    document.querySelectorAll('[data-lang-btn]').forEach(function(b) {
+      b.classList.toggle('on', b.getAttribute('data-lang-btn') === key);
+    });
+    document.querySelectorAll('article[data-lang]').forEach(function(a) {
+      a.classList.toggle('show', a.dataset.lang === target);
+    });
+    document.documentElement.lang = target;
+    document.title = TITLES[target] || document.title;
+    document.querySelectorAll('.series-nav a, .series-strip a').forEach(function(a) {
+      var base = a.getAttribute('href').split('?')[0];
+      a.setAttribute('href', base + '?lang=' + key);
+    });
+    if (remember !== false) {
+      try { localStorage.setItem('gfi_lang', key); } catch (e) {}
+    }
+  }
+
+  document.querySelectorAll('[data-lang-btn]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var target = ALIAS[this.getAttribute('data-lang-btn')] || 'zh-Hant';
+      setLang(target);
+      var url = new URL(window.location.href);
+      url.searchParams.set('lang', STORE[target]);
+      try { history.replaceState(null, '', url.toString()); } catch (e) {}
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  (function() {
+    var q = (location.search.match(/[?&]lang=([A-Za-z-]+)/) || [])[1];
+    var saved = null;
+    try { saved = localStorage.getItem('gfi_lang'); } catch (e) {}
+    setLang(q || saved || 'zh-Hant', false);
+  })();
+</script>
+</body>
+</html>
