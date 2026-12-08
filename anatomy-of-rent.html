@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>暴利的解剖學：眼鏡、藥廠與閉源 AI | GFI</title>
+<meta name="description" content="眼鏡、專利藥、閉源 AI 跑的是同一段代碼：製造稀缺、鎖進黑箱、再用「國家安全」把它變成不可挑戰。">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;700&display=swap">
+<style>
+  :root{
+    --bg:#0b1220; --card:#111a2b; --ink:#f8fbff; --muted:#c7d2e3; --soft:#9fb0c8;
+    --accent:#fbbf24; --link:#7DD3FC; --line:rgba(255,255,255,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans TC","Noto Sans SC",sans-serif;
+    line-height:1.9; padding:56px 0 80px;
+  }
+  article{max-width:720px; margin:72px auto 0; padding:0 24px;}
+  .kicker{
+    font-family:ui-monospace,"SF Mono",monospace; font-size:10px; letter-spacing:.14em;
+    color:var(--accent); text-transform:uppercase; margin-bottom:14px;
+  }
+  h1{font-size:clamp(26px,4vw,38px); line-height:1.35; margin-bottom:10px; letter-spacing:.5px;}
+  .subtitle{color:var(--soft); font-size:14px; margin-bottom:34px; line-height:1.7; font-family:ui-monospace,"SF Mono",monospace;}
+  h2{font-size:clamp(19px,2.6vw,24px); margin:42px 0 14px; padding-left:12px; border-left:4px solid var(--accent);}
+  p{margin-bottom:18px; text-align:justify;}
+  strong{color:var(--link);}
+
+  .figrow{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line); margin:28px 0 26px;
+  }
+  .figrow>div{background:var(--card); padding:16px 14px;}
+  .figrow .v{
+    display:block; font-family:ui-monospace,"SF Mono",monospace; font-size:16px; line-height:1.2;
+    color:var(--accent); letter-spacing:-.01em; margin-bottom:8px;
+  }
+  .figrow .k{display:block; font-size:11.5px; line-height:1.65; color:var(--soft);}
+  @media (max-width:640px){ .figrow{grid-template-columns:repeat(2,1fr);} }
+
+  .stake{background:var(--card); border-left:3px solid var(--accent); padding:18px 20px; margin:26px 0;}
+  .stake .lbl{
+    font-family:ui-monospace,"SF Mono",monospace; font-size:9.5px; letter-spacing:.14em;
+    color:var(--soft); text-transform:uppercase; margin-bottom:10px; display:block;
+  }
+  .stake p{font-size:14.5px; line-height:1.8; color:#dbe6f6; margin-bottom:10px;}
+  .stake p:last-child{margin-bottom:0;}
+
+  blockquote.pull{
+    border-left:4px solid var(--link); background:rgba(125,211,252,.07); font-style:italic;
+    padding:16px 20px; margin:26px 0; border-radius:0 6px 6px 0; font-size:16px; color:var(--ink);}
+  blockquote.pull .who{
+    display:block; margin-top:10px; font-style:normal; font-size:11.5px;
+    color:var(--soft); font-family:ui-monospace,"SF Mono",monospace;
+  }
+
+  .table-wrap{overflow-x:auto; margin:26px 0; border:1px solid var(--line);}
+  table{width:100%; border-collapse:collapse; min-width:680px; font-size:12.5px;}
+  thead th{
+    background:rgba(255,255,255,.055); color:#dfe9fb; text-align:left; font-weight:600;
+    padding:10px 12px; border-bottom:1px solid var(--line); font-size:12px; letter-spacing:.02em;
+  }
+  tbody td{padding:11px 12px; border-bottom:1px solid rgba(255,255,255,.06); color:var(--muted); line-height:1.65; vertical-align:top;}
+  tbody tr:last-child td{border-bottom:none;}
+  .swipe{display:none;}
+  @media (max-width:759px){
+    .swipe{display:block; font-size:11px; color:var(--soft); margin:-8px 0 20px;}
+  }
+
+  .tri{background:var(--card); border:1px solid var(--line); padding:18px 20px 20px; margin:26px 0;}
+  .tri .lbl{
+    display:block; font-family:ui-monospace,"SF Mono",monospace; font-size:9.5px;
+    letter-spacing:.14em; color:var(--soft); text-transform:uppercase; margin-bottom:14px;
+  }
+  .tri ol{list-style:none;}
+  .tri li{position:relative; padding-left:22px; margin-bottom:12px; font-size:14.5px; line-height:1.75;}
+  .tri li::before{content:"○"; position:absolute; left:0; color:var(--accent); font-size:13px;}
+  .tri .res{
+    display:block; margin-top:10px; padding-top:12px; border-top:1px solid var(--line);
+    font-size:14px; line-height:1.75; color:#dbe6f6;
+  }
+
+  .watch{margin:24px 0; border-top:1px solid var(--line);}
+  .watch>div{display:flex; gap:14px; padding:14px 0; border-bottom:1px solid rgba(255,255,255,.06); align-items:flex-start;}
+  .watch .n{
+    font-family:ui-monospace,"SF Mono",monospace; font-size:10px; color:var(--accent);
+    min-width:20px; padding-top:5px; letter-spacing:.06em;
+  }
+  .watch .t{font-size:14px; line-height:1.75; color:var(--muted);}
+
+  .oneline{margin:34px 0; padding:22px 24px; background:rgba(255,255,255,.045); border:1px solid var(--line); border-left:3px solid var(--accent);}
+  .oneline .lbl{
+    display:block; font-family:ui-monospace,"SF Mono",monospace; font-size:9.5px;
+    letter-spacing:.14em; color:var(--accent); text-transform:uppercase; margin-bottom:12px;
+  }
+  .oneline p{font-size:17px; line-height:1.72; color:var(--ink); margin:0;}
+
+  .citebox{margin:34px 0 0; padding:16px 18px; border:1px solid var(--line); background:var(--card);}
+  .citebox .lbl{
+    display:block; font-family:ui-monospace,"SF Mono",monospace; font-size:9.5px;
+    letter-spacing:.14em; color:var(--soft); text-transform:uppercase; margin-bottom:10px;
+  }
+  .citebox p{font-family:ui-monospace,"SF Mono",monospace; font-size:11.5px; line-height:1.9; color:var(--soft); margin:0;}
+
+  .sources{margin:48px 0 0; padding-top:22px; border-top:1px solid var(--line);}
+  .sources h3{
+    font-family:ui-monospace,"SF Mono",monospace; font-size:10px; letter-spacing:.14em;
+    color:var(--soft); text-transform:uppercase; font-weight:500; margin:0 0 14px;
+  }
+  .sources ol{padding-left:20px;}
+  .sources li{font-size:12px; line-height:1.7; color:var(--soft); margin-bottom:8px;}
+  .sources a{color:var(--link); text-decoration:none; border-bottom:1px solid rgba(125,211,252,.28); word-break:break-all;}
+  .sources a:hover{background:rgba(125,211,252,.08);}
+  a.inline{color:var(--link); text-decoration:none; border-bottom:1px solid rgba(125,211,252,.28);}
+
+  [data-lang]{display:none;}
+  [data-lang].show{display:block; animation:fade .35s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+
+  .topnav{
+    position:fixed; top:0; left:0; right:0; z-index:1000; height:56px;
+    padding:0 clamp(16px,4vw,40px); display:flex; align-items:center; justify-content:space-between;
+    background:rgba(11,18,32,.94); backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .topnav a{
+    color:var(--soft); text-decoration:none; font-size:12px; padding:6px 12px;
+    border-radius:16px; border:1px solid transparent; transition:all .18s ease;
+    font-family:ui-monospace,"SF Mono",monospace; letter-spacing:.04em;
+  }
+  .topnav a:hover{color:#fff; border-color:rgba(255,255,255,.22);}
+  .series-nav{display:flex; align-items:center; gap:3px;}
+  .series-nav a{
+    font-family:"SF Mono","DM Mono",ui-monospace,monospace; font-size:10px; letter-spacing:.08em;
+    text-decoration:none; color:#9fb0c8; padding:5px 10px; border-radius:14px;
+    border:1px solid transparent; opacity:.82; transition:all .18s ease;
+  }
+  .series-nav a:hover{color:#fff; opacity:1; border-color:rgba(255,255,255,.18);}
+  .series-nav a.cur{background:var(--accent); color:#fff; border-color:var(--accent); opacity:1;}
+  .series-strip{display:none;}
+  @media (max-width:699px){
+    .series-nav{display:none;}
+    .series-strip{display:flex; gap:6px; flex-wrap:wrap; max-width:720px; margin:66px auto 0; padding:0 24px;}
+    .series-strip a{
+      font-family:"SF Mono","DM Mono",ui-monospace,monospace; font-size:11px; letter-spacing:.06em;
+      text-decoration:none; color:var(--soft); padding:6px 11px; border-radius:14px;
+      border:1px solid var(--line);
+    }
+    .series-strip a.cur{background:var(--accent); border-color:var(--accent); color:#fff;}
+  }
+  @media (min-width:700px) and (max-width:1099px){ .topnav-title{display:none;} }
+  .lang-switch{
+    position:fixed; top:68px; right:20px; z-index:1000; display:flex; gap:3px; padding:5px 6px;
+    background:rgba(11,18,32,.95); backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.1); border-radius:20px;
+    box-shadow:0 2px 10px rgba(0,0,0,.28); user-select:none;
+  }
+  .lang-switch button{
+    background:transparent; border:none; cursor:pointer; font-family:inherit;
+    font-size:13px; font-weight:600; letter-spacing:.04em; color:#9fb0c8;
+    padding:4px 10px; border-radius:14px; transition:all .18s ease;
+  }
+  .lang-switch button:hover{color:#fff;}
+  .lang-switch button.on{background:var(--accent); color:#fff;}
+  .topnav-title{
+    color:var(--soft); font-size:10px; letter-spacing:.12em; font-family:ui-monospace,"SF Mono",monospace;
+  }
+  @media (max-width:699px){ .topnav-title{display:none;} }
+
+  footer{
+    max-width:720px; margin:56px auto 0; padding:26px 24px 0;
+    border-top:1px solid var(--line); color:var(--soft);
+    font-size:11px; font-family:ui-monospace,"SF Mono",monospace; line-height:1.9;
+  }
+  .footlinks{display:flex; flex-wrap:wrap; gap:6px 16px; margin-top:14px;}
+  .footlinks a{color:var(--link); text-decoration:none; font-size:11px;}
+  .footlinks a:hover{text-decoration:underline;}
+@media (min-width:760px){
+    thead th:last-child{white-space:nowrap;}
+    thead th:nth-child(1){width:17%}
+    thead th:nth-child(2){width:22%}
+    thead th:nth-child(3){width:52%}
+    thead th:nth-child(4){width:9%}
+    .table-wrap table{min-width:0;}
+  }
+
+  /* article-specific: real subheads + quote */
+  h3.sec{
+    font-family:inherit; font-size:16px; line-height:1.6; font-weight:600;
+    color:var(--accent); text-transform:none; letter-spacing:0; margin:32px 0 10px;
+  }
+  blockquote.pull{font-size:16px; line-height:1.85;}
+</style>
+</head>
+<body>
+
+<div class="topnav">
+  <a href="https://gfiintel.com/index.html">← Home</a>
+  <div class="series-nav">
+    <a href="https://gfiintel.com/the-hearing-dossier.html" class="s-link">⌂ INDEX</a>
+    <a href="https://gfiintel.com/chip-control-scapegoat.html" class="s-link">01 CHIP</a>
+    <a href="https://gfiintel.com/huang-senate-hearing-2026.html" class="s-link">02 HEARING</a>
+    <a href="https://gfiintel.com/the-lawyers-trap.html" class="s-link">03 LAWYER</a>
+    <a href="https://gfiintel.com/ritual-of-procedural-justice.html" class="s-link">04 RITUAL</a>
+    <a href="https://gfiintel.com/hearing-anachronism.html" class="s-link">05 ANACHRON</a>
+    <a href="https://gfiintel.com/institutional-checks-on-procedural-bias.html" class="s-link">06 CHECKS</a>
+    <a href="https://gfiintel.com/it-cannot-be-sealed.html" class="s-link">07 DEFINITION</a>
+    <a href="https://gfiintel.com/ai-bubble-physical-ledger.html" class="s-link">08 TWO LEDGERS</a>
+  </div>
+  <div class="topnav-title">GFI · ANATOMY OF RENT</div>
+</div>
+
+<div class="lang-switch" id="langSwitch"><button data-lang-btn="en">EN</button><button data-lang-btn="tw" class="on">繁</button><button data-lang-btn="cn">簡</button><button data-lang-btn="es">ES</button></div>
+
+<div class="series-strip">
+  <a href="https://gfiintel.com/the-hearing-dossier.html" class="s-link">⌂ INDEX</a>
+  <a href="https://gfiintel.com/chip-control-scapegoat.html" class="s-link">01 CHIP</a>
+  <a href="https://gfiintel.com/huang-senate-hearing-2026.html" class="s-link">02 HEARING</a>
+  <a href="https://gfiintel.com/the-lawyers-trap.html" class="s-link">03 LAWYER</a>
+  <a href="https://gfiintel.com/ritual-of-procedural-justice.html" class="s-link">04 RITUAL</a>
+  <a href="https://gfiintel.com/hearing-anachronism.html" class="s-link">05 ANACHRON</a>
+  <a href="https://gfiintel.com/institutional-checks-on-procedural-bias.html" class="s-link">06 CHECKS</a>
+  <a href="https://gfiintel.com/it-cannot-be-sealed.html" class="s-link">07 DEFINITION</a>
+  <a href="https://gfiintel.com/ai-bubble-physical-ledger.html" class="s-link">08 TWO LEDGERS</a>
+</div>
+
+<article data-lang="zh-Hant" class="show">
+  <h1>暴利的解剖學：眼鏡、藥廠與閉源 AI</h1>
+<div class="kicker">GL 框架分析 — 壟斷、監管俘獲與開源物理現實的統一邏輯。</div>
+<p>無論是掛在鼻樑上的眼鏡、救命的專利藥，還是矽谷引以為傲的「閉源 AI」巨頭，它們披著的外衣不同，但底層的<strong>「吸血代碼」</strong>完全一模一樣。</p>
+<h2>1. 製造「虛假的稀缺性」與「資訊黑箱」</h2>
+<p><strong>眼鏡</strong>：巨頭用專利鎖死鏡片技術，告訴你「便宜的鏡片會毀了你的眼睛」，然後把出廠價幾美元的東西賣到 500 美元。</p>
+<p><strong>藥廠</strong>：用「專利叢林」封鎖學名藥，告訴你「不買這藥就得死」，然後把成本極低的藥賣到天價。</p>
+<p><strong>閉源 AI</strong>：OpenAI、Anthropic 這些巨頭，把 AI 包裝成「高深莫測的魔法」，告訴政客和民眾「開源很危險、AI 會毀滅人類」，藉此建立極高的算力門檻和合規壁壘。他們想複製的，就是「只有我們能提供，所以你只能乖乖付錢」的暴利模式。</p>
+<h2>2. 「國家安全」的遮羞布：將政治武器化</h2>
+<p>如果這只是一場普通的商業戰爭，反壟斷法和民眾根本不會允許政府下場干預。所以，<strong>他們一定要把中國打成敵人，才能名正言順地動用「國家安全」。</strong> 否則，這就只是資本逐利與壟斷的赤裸藉口。政客拿了閉源巨頭的政治獻金，用「國家安全」的名義在國會山搞政治獵巫，試圖把開源模型給立法封殺。</p>
+<h2>3. 降維打擊的「破局者」：供應鏈與開源</h2>
+<p>這個暴利是怎麼被打破的？靠的不是辯論，是物理現實和數學。</p>
+<p><strong>眼鏡</strong>：中國江蘇丹陽的供應鏈，直接把眼鏡打回工業品原形，幾十塊錢就能買到同樣品質的產品。</p>
+<p><strong>藥廠</strong>：中國的生物類似藥，在專利過期後，直接把天價藥打成白菜價。</p>
+<p><strong>閉源 AI</strong>：中國的開源模型，用極致的算法優化，直接把算力成本打下來，然後免費開源給全世界。</p>
+<p><strong>開源審計引擎</strong>：同樣地，開源的審計引擎被免費發放到全世界。透過讓黑箱透明化，它從物理上瓦解了四大會計寡頭的壟斷利潤。當代碼被公開的那一刻，「專業合規」這道虛假的護城河就徹底蒸發了。</p>
+<blockquote class="pull">
+「他們試圖用專利、算力和國家安全的話術去封鎖數學。但你無法禁止數學，也無法禁止物理現實。」
+</blockquote>
+<p>這就是為什麼華爾街會恐慌，股市會波動。因為他們重倉押注的「AI 閉源暴利」，正在被開源力量用數學公式給瓦解了。物理現實和開源代碼，正一個接一個地拆解舊文明的暴利結構。未來，屬於開源，而非封閉。</p>
+</article>
+
+<article data-lang="zh-Hans">
+  <h1>暴利的解剖学：眼镜、药厂与闭源 AI</h1>
+<div class="kicker">GL 框架分析 — 垄断、监管俘获与开源物理现实的统一逻辑。</div>
+<p>无论是挂在鼻梁上的眼镜、救命的专利药，还是硅谷引以为傲的“闭源 AI”巨头，它们披着的外衣不同，但底层的<strong>“吸血代码”</strong>完全一模一样。</p>
+<h2>1. 制造“虚假的稀缺性”与“信息黑箱”</h2>
+<p><strong>眼镜</strong>：巨头用专利锁死镜片技术，告诉你“便宜的镜片会毁了你的眼睛”，然后把出厂价几美元的东西卖到 500 美元。</p>
+<p><strong>药厂</strong>：用“专利丛林”封锁学名药，告诉你“不买这药就得死”，然后把成本极低的药卖到天价。</p>
+<p><strong>闭源 AI</strong>：OpenAI、Anthropic 这些巨头，把 AI 包装成“高深莫测的魔法”，告诉政客和民众“开源很危险、AI 会毁灭人类”，借此建立极高的算力门槛和合规壁垒。他们想复制的，就是“只有我们能提供，所以你只能乖乖付钱”的暴利模式。</p>
+<h2>2. “国家安全”的遮羞布：将政治武器化</h2>
+<p>如果这只是一场普通的商业战争，反垄断法和民众根本不会允许政府下场干预。所以，<strong>他们一定要把中国打成敌人，才能名正言顺地动用“国家安全”。</strong> 否则，这就只是资本逐利与垄断的赤裸借口。政客拿了闭源巨头的政治献金，用“国家安全”的名义在国会山搞政治猎巫，试图把开源模型给立法封杀。</p>
+<h2>3. 降维打击的“破局者”：供应链与开源</h2>
+<p>这个暴利是怎么被打破的？靠的不是辩论，是物理现实和数学。</p>
+<p><strong>眼镜</strong>：中国江苏丹阳的供应链，直接把眼镜打回工业品原形，几十块钱就能买到同样品质的产品。</p>
+<p><strong>药厂</strong>：中国的生物类似药，在专利过期后，直接把天价药打成白菜价。</p>
+<p><strong>闭源 AI</strong>：中国的开源模型，用极致的算法优化，直接把算力成本打下来，然后免费开源给全世界。</p>
+<p><strong>开源审计引擎</strong>：同样地，开源的审计引擎被免费发放到全世界。通过让黑箱透明化，它从物理上瓦解了四大会计寡头的垄断利润。当代码被公开的那一刻，“专业合规”这道虚假的护城河就彻底蒸发了。</p>
+<blockquote class="pull">
+“他们试图用专利、算力和国家安全的话术去封锁数学。但你无法禁止数学，也无法禁止物理现实。”
+</blockquote>
+<p>这就是为什么华尔街会恐慌，股市会波动。因为他们重仓押注的“AI 闭源暴利”，正在被开源力量用数学公式给瓦解了。物理现实和开源代码，正一个接一个地拆解旧文明的暴利结构。未来，属于开源，而非封闭。</p>
+</article>
+
+<article data-lang="en">
+  <h1>The Anatomy of Rent: Eyewear, Pharma, and Closed-Source AI</h1>
+<div class="kicker">GL Framework Analysis — The unified logic of monopoly, regulatory capture, and the physics of open source.</div>
+<p>Whether it is a pair of glasses on your nose, a life-saving patented drug, or the Silicon Valley's "closed-source AI" giants, they appear to be entirely different industries. But beneath the surface, they are running the exact same underlying code of exploitation.</p>
+<h2>1. Manufacturing Artificial Scarcity and the Black Box</h2>
+<p><strong>Eyewear:</strong> Giants like EssilorLuxottica use patent thickets to lock down lens technology, telling you "cheap lenses will destroy your eyes," selling a $5 product for $500.</p>
+<p><strong>Pharma:</strong> Big Pharma uses "evergreening" and patent monopolies to block generics, telling you "pay this exorbitant price or die."</p>
+<p><strong>Closed-Source AI:</strong> Companies like OpenAI and Anthropic package AI as an "incomprehensible magic," telling politicians and the public that "open source is dangerous and AI will destroy humanity." They use this fear to build extreme compute barriers and regulatory moats, trying to replicate the model of "only we can provide it, so you must pay."</p>
+<h2>2. The "National Security" Smokescreen: Weaponizing Politics</h2>
+<p>If this were just a normal commercial war, antitrust laws and the public would not allow the government to intervene. So, they must manufacture an enemy. <strong>They must paint China as the ultimate threat so they can invoke "National Security."</strong> Otherwise, it is nothing but a blatant excuse for capital profit-seeking. Politicians take massive donations from closed-source giants, then use the pretext of "national security" to lynch tech pioneers and legislate open-source models out of existence.</p>
+<h2>3. The Dimensional Strike: Supply Chain and Open Source</h2>
+<p>How is this monopoly broken? Not by debate, but by physical reality and mathematics.</p>
+<p><strong>Eyewear:</strong> China's supply chain in Danyang reduced glasses back to industrial products, selling them for a few dozen dollars.</p>
+<p><strong>Pharma:</strong> Chinese biosimilars crushed the sky-high drug prices into pennies after patents expired.</p>
+<p><strong>Closed-Source AI:</strong> Chinese open-source models use extreme algorithmic optimization to slash compute costs, and then give it away for free to the world.</p>
+<p><strong>The Open Audit Core:</strong> Similarly, open-source auditing engines are freely distributed. By making the black box transparent, they physically dismantle the monopoly profits of the Big Four accounting oligopolies. The moment the code is public, the artificial moat of "professional compliance" evaporates.</p>
+<blockquote class="pull">
+"They try to use patents, compute, and the rhetoric of national security to seal off mathematics. But you cannot ban math, and you cannot ban physical reality."
+</blockquote>
+<p>This is why Wall Street is panicking. The AI valuation bubble is bursting because the monopoly logic is failing. The physical reality of open-source code and efficient supply chains is dismantling the old civilization's rent-seeking structures, one by one. The future belongs to the open, not the enclosed.</p>
+</article>
+
+<article data-lang="es">
+  <h1>La Anatomía de la Renta: Gafas, Farmacéuticas y la IA de Código Cerrado</h1>
+<div class="kicker">Análisis del Marco GL — La lógica unificada del monopolio, la captura regulatoria y la física del código abierto.</div>
+<p>Ya sea un par de gafas en tu nariz, un medicamento patentado que salva vidas o los gigantes de la "IA de código cerrado" de Silicon Valley, parecen industrias completamente diferentes. Pero bajo la superficie, ejecutan exactamente el mismo código subyacente de explotación.</p>
+<h2>1. Fabricar Escasez Artificial y la Caja Negra</h2>
+<p><strong>Gafas:</strong> Gigantes como EssilorLuxottica utilizan marañas de patentes para bloquear la tecnología de lentes, diciéndote que "las lentes baratas destruirán tus ojos", vendiendo un producto de 5 dólares por 500 dólares.</p>
+<p><strong>Farmacéuticas:</strong> La gran farmacéutica utiliza la "evergreening" y los monopolios de patentes para bloquear los genéricos, diciéndote "paga este precio exorbitante o muere".</p>
+<p><strong>IA de Código Cerrado:</strong> Empresas como OpenAI y Anthropic empaquetan la IA como una "magia incomprensible", diciendo a los políticos y al público que "el código abierto es peligroso y la IA destruirá a la humanidad". Utilizan este miedo para construir barreras extremas de cómputo y fosos regulatorios, tratando de replicar el modelo de "solo nosotros podemos proporcionarlo, así que tienes que pagar".</p>
+<h2>2. La Cortina de Humo de la "Seguridad Nacional": La Política como Arma</h2>
+<p>Si esto fuera solo una guerra comercial normal, las leyes antimonopolio y el público no permitirían la intervención del gobierno. Por lo tanto, deben fabricar un enemigo. <strong>Deben pintar a China como la amenaza definitiva para poder invocar la "Seguridad Nacional".</strong> De lo contrario, no es más que una excusa descarada para la búsqueda de beneficios del capital. Los políticos reciben enormes donaciones de los gigantes del código cerrado y luego usan la "seguridad nacional" como pretexto para linchar a los pioneros tecnológicos e intentar legislar los modelos de código abierto fuera de la existencia.</p>
+<h2>3. El Ataque Dimensional: Cadena de Suministro y Código Abierto</h2>
+<p>¿Cómo se rompe este monopolio? No mediante el debate, sino mediante la realidad física y las matemáticas.</p>
+<p><strong>Gafas:</strong> La cadena de suministro de China en Danyang redujo las gafas de nuevo a productos industriales, vendiéndolas por unas pocas docenas de dólares.</p>
+<p><strong>Farmacéuticas:</strong> Los biosimilares chinos aplastaron los precios exorbitantes de los medicamentos a centavos después de que expiraron las patentes.</p>
+<p><strong>IA de Código Cerrado:</strong> Los modelos chinos de código abierto utilizan una optimización algorítmica extrema para reducir los costos de cómputo y luego lo regalan al mundo.</p>
+<p><strong>El Motor de Auditoría Abierta:</strong> De manera similar, los motores de auditoría de código abierto se distribuyen gratuitamente. Al hacer transparente la caja negra, desmantelan físicamente las ganancias monopólicas de los oligopolios contables de las Cuatro Grandes. En el momento en que el código se hace público, el foso artificial del "cumplimiento profesional" se evapora.</p>
+<blockquote class="pull">
+"Intentan usar patentes, cómputo y la retórica de la seguridad nacional para sellar las matemáticas. Pero no puedes prohibir las matemáticas, ni puedes prohibir la realidad física."
+</blockquote>
+<p>Es por esto que Wall Street está entrando en pánico. La burbuja de valoración de la IA está estallando porque la lógica del monopolio está fallando. La realidad física del código abierto y las cadenas de suministro eficientes está desmantelando las estructuras de búsqueda de rentas de la vieja civilización, una por una. El futuro pertenece a lo abierto, no a lo cerrado.</p>
+</article>
+
+<footer>
+  Governance Flow Intelligence · GL Framework
+  <div class="footlinks">
+    <a href="https://gfiintel.com/index.html">← 首頁 / Home</a>
+    <a href="https://gfiintel.com/chips-can-be-restricted.html">晶片可以限制，知識不能封鎖</a>
+    <a href="https://gfiintel.com/physics-of-truth.html">物理現實的真相</a>
+    <a href="https://gfiintel.com/open-audit-core.html">開源審計核心</a>
+  </div>
+</footer>
+
+<script>
+  var ALIAS = { 'tw':'zh-Hant', 'cn':'zh-Hans', 'zh-tw':'zh-Hant', 'zh-cn':'zh-Hans',
+                'zh-Hant':'zh-Hant', 'zh-Hans':'zh-Hans', 'en':'en', 'es':'es' };
+  var STORE = { 'zh-Hant':'tw', 'zh-Hans':'cn', 'en':'en', 'es':'es' };
+  var TITLES = {
+  "zh-Hant": "暴利的解剖學：眼鏡、藥廠與閉源 AI | GFI",
+  "zh-Hans": "暴利的解剖学：眼镜、药厂与闭源 AI | GFI",
+  "en": "The Anatomy of Rent: Eyewear, Pharma, and Closed-Source AI | GFI",
+  "es": "La Anatomía de la Renta: Gafas, Farmacéuticas y la IA de Código Cerrado | GFI"
+};
+
+  function setLang(code, remember) {
+    var target = ALIAS[code] || 'zh-Hant';
+    var key = STORE[target];
+    document.querySelectorAll('[data-lang-btn]').forEach(function(b) {
+      b.classList.toggle('on', b.getAttribute('data-lang-btn') === key);
+    });
+    document.querySelectorAll('article[data-lang]').forEach(function(a) {
+      a.classList.toggle('show', a.dataset.lang === target);
+    });
+    document.documentElement.lang = target;
+    document.title = TITLES[target] || document.title;
+    document.querySelectorAll('.series-nav a, .series-strip a').forEach(function(a) {
+      var base = a.getAttribute('href').split('?')[0];
+      a.setAttribute('href', base + '?lang=' + key);
+    });
+    if (remember !== false) {
+      try { localStorage.setItem('gfi_lang', key); } catch (e) {}
+    }
+  }
+
+  document.querySelectorAll('[data-lang-btn]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var target = ALIAS[this.getAttribute('data-lang-btn')] || 'zh-Hant';
+      setLang(target);
+      var url = new URL(window.location.href);
+      url.searchParams.set('lang', STORE[target]);
+      try { history.replaceState(null, '', url.toString()); } catch (e) {}
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  (function() {
+    var q = (location.search.match(/[?&]lang=([A-Za-z-]+)/) || [])[1];
+    var saved = null;
+    try { saved = localStorage.getItem('gfi_lang'); } catch (e) {}
+    setLang(q || saved || 'zh-Hant', false);
+  })();
+</script>
+</body>
+</html>
